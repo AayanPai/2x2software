@@ -555,3 +555,11 @@ body { font-family: var(--sans); letter-spacing: -.003em; }
 .foot-legal { display: flex; gap: 20px; font-size: 14px; }
 .foot-legal a { color: var(--muted); }
 .foot-legal a:hover { color: var(--ink); }
+
+/* ---------- capsule UI: pills for controls, soft corners for panels ---------- */
+.btn, .chips button, .soon, .matrix:not(.moved) .puck::after { border-radius: 999px; }
+.theme, .nav .theme { border-radius: 50%; }
+.matrix, .grid4 { border-radius: 22px; }
+.screen, .win { border-radius: 16px; }
+.cad-banner { border-radius: 24px; }
+#bifrost .product { border-radius: 28px; margin-inline: 0; padding: clamp(28px, 5vw, 72px); }
