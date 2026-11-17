@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=33">
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -23,7 +23,7 @@
 
 <header class="nav" id="nav">
   <a class="brand" href="index.html" aria-label="2×2 Software, home">
-    <img class="mark" src="assets/2x2-mark.png" alt="" width="30" height="30">
+    <img class="mark" src="assets/2x2-mark.png" alt="" width="28" height="28">
     <span>2×2 <em>Software</em></span>
   </a>
   <nav class="nav-links" aria-label="Main">
@@ -31,6 +31,11 @@
     <a href="privacy.html">Privacy</a>
   </nav>
   <div class="nav-end">
+    <button class="cmd-open" id="cmd-open" type="button" aria-label="Jump to a section" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      <span class="w">Jump to</span><span class="m">Menu</span>
+      <kbd class="cmd-key">Ctrl K</kbd>
+    </button>
     <button class="theme" id="theme" type="button" aria-label="Switch colour theme">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="8.5"/>
@@ -43,7 +48,7 @@
 <main id="top" class="wrap legal">
   <p class="eyebrow"><span class="idx">01</span>Legal</p>
   <h1 class="h-lg">Terms of Service</h1>
-  <p class="legal-date">Last updated 14 November 2026</p>
+  <p class="legal-date">Last updated 17 November 2026</p>
 
   <p class="legal-lede">These terms cover your use of this website, 2x2software.com. They're short because the site is simple: it tells you who we are and what we're building. Please read them before using the site.</p>
 
@@ -54,13 +59,17 @@
   <p>By using this website you agree to these terms and to our <a href="privacy.html">Privacy Policy</a>. If you don't agree, please don't use the site.</p>
 
   <h2>3. What this site is</h2>
-  <p>This is an information site about 2×2 Software and our products. You don't need an account to use it, and you can't buy anything here.</p>
+  <p>This is an information site about 2×2 Software and our products, plus a free tool, the 2×2 Maker. You don't need an account to use it, and you can't buy anything here.</p>
 
-  <h2>4. Our products have their own terms</h2>
+  <h2>4. The 2×2 Maker</h2>
+  <p>The <a href="maker.html">2×2 Maker</a> is free to use. It runs entirely in your browser. What you put on a board, and the images you download, are yours to use however you like. The "Made with the 2×2 Maker" line on downloaded images is there to credit the tool; you may crop it out.</p>
+  <p>Please don't use it to make content that is unlawful, or that harasses or harms anyone. If you share a board's link, anyone with that link can see what's on the board, so don't put private information on it.</p>
+
+  <h2>5. Our products have their own terms</h2>
   <p>Our products, including Bifrost and Cadencely, are separate services. When you use one of them, that product's own terms and privacy policy apply, not these. Descriptions of our products on this site are a summary only.</p>
   <p>Cadencely is not available yet. The plans, prices and features shown for it are a preview. They may change before launch, and they are not an offer you can accept.</p>
 
-  <h2>5. Using the site</h2>
+  <h2>6. Using the site</h2>
   <p>You may browse, read and share links to this site for any lawful purpose. Please don't:</p>
   <ul>
     <li>try to break, overload or get unauthorised access to the site or the systems it runs on;</li>
@@ -68,40 +77,47 @@
     <li>use the site in a way that breaks the law or harms anyone.</li>
   </ul>
 
-  <h2>6. Our content</h2>
+  <h2>7. Our content</h2>
   <p>The text, design, code, logos and images on this site, including the 2×2 Software, Bifrost and Cadencely names and logos, belong to us or are used with permission. You may not reuse them without our written permission, except for quoting short parts with a credit and a link back.</p>
 
-  <h2>7. Links to other sites</h2>
+  <h2>8. Links to other sites</h2>
   <p>This site links to websites we don't control. We aren't responsible for their content or how they handle your data.</p>
 
-  <h2>8. No guarantees</h2>
+  <h2>9. No guarantees</h2>
   <p>We try to keep this site accurate and available, but we provide it "as is". We don't promise it will always be available, error-free or up to date.</p>
 
-  <h2>9. Limits on our liability</h2>
+  <h2>10. Limits on our liability</h2>
   <p>As far as the law allows, we aren't liable for any loss or damage that comes from using, or not being able to use, this website. Nothing in these terms limits any liability that cannot legally be limited.</p>
 
-  <h2>10. Changes to these terms</h2>
+  <h2>11. Changes to these terms</h2>
   <p>We may update these terms from time to time. When we do, we'll change the date at the top of this page. If you keep using the site after a change, you accept the updated terms.</p>
 
-  <h2>11. Law</h2>
+  <h2>12. Law</h2>
   <p>These terms are governed by the laws of India, and the courts there have jurisdiction over any dispute about them.</p>
 
-  <h2>12. Contact</h2>
+  <h2>13. Contact</h2>
   <p>Questions about these terms? Email <a href="mailto:2x2software.com@gmail.com">2x2software.com@gmail.com</a>.</p>
 </main>
 
 <footer class="foot wrap">
-  <a class="brand" href="index.html">
-    <img class="mark" src="assets/2x2-mark.png" alt="" width="30" height="30">
-    <span>2×2 <em>Software</em></span>
-  </a>
-  <nav class="foot-map" aria-label="Site map">
-    <div><p class="fm-h">Products</p><a href="index.html#bifrost">Bifrost</a><a href="cadencely.html">Cadencely</a></div>
-    <div><p class="fm-h">Legal</p><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></div>
-  </nav>
-  <p class="foot-note">© 2026 2×2 Software. Made with care, one release at a time.</p>
+  <div class="foot-top">
+    <a class="brand" href="index.html">
+      <img class="mark" src="assets/2x2-mark.png" alt="" width="28" height="28">
+      <span>2×2 <em>Software</em></span>
+    </a>
+    <nav class="foot-map" aria-label="Site map">
+      <div><p class="fm-h">Products</p><a href="index.html#bifrost">Bifrost</a><a href="cadencely.html">Cadencely</a><a href="maker.html">2×2 Maker</a></div>
+      <div><p class="fm-h">Studio</p><a href="index.html#idea">How we choose</a><a href="index.html#how">How we work</a><a href="index.html#next">What's next</a></div>
+      <div><p class="fm-h">Legal</p><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></div>
+    </nav>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 2×2 Software. Made with care, one release at a time.</span>
+    <a class="up" href="#top">Back to top ↑</a>
+  </div>
 </footer>
 
-<script src="page.js"></script>
+<script src="cmd.js?v=2"></script>
+<script src="page.js?v=2"></script>
 </body>
 </html>

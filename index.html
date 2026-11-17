@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>2×2 Software — We build products</title>
-  <meta name="description" content="2×2 Software is a small independent studio building its own products. Currently in beta: Bifrost, a home for your gaming life.">
+  <meta name="description" content="2×2 Software is a small independent studio building its own products. In public beta: Bifrost, a home for your gaming life. Coming soon: Cadencely.">
   <meta name="theme-color" content="#f7f7f5">
   <link rel="icon" href="assets/2x2-mark.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=22">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=33">
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -19,22 +19,27 @@
     } catch (e) {}
   </script>
 </head>
-<body>
+<body data-home="1">
 
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="2×2 Software, back to top">
-    <img class="mark" src="assets/2x2-mark.png" alt="" width="30" height="30">
+    <img class="mark" src="assets/2x2-mark.png" alt="" width="28" height="28">
     <span>2×2 <em>Software</em></span>
   </a>
   <nav class="nav-links" aria-label="Main">
     <a href="#idea">How we decide</a>
     <a href="#bifrost">Bifrost</a>
     <a href="#cadencely">Cadencely</a>
-    <a href="#next">What's next</a>
+    <a href="maker.html">2×2 Maker</a>
   </nav>
   <div class="nav-end">
+    <button class="cmd-open" id="cmd-open" type="button" aria-label="Jump to a section" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      <span class="w">Jump to</span><span class="m">Menu</span>
+      <kbd class="cmd-key">Ctrl K</kbd>
+    </button>
     <button class="theme" id="theme" type="button" aria-label="Switch colour theme">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="8.5"/>
         <path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/>
       </svg>
@@ -49,9 +54,9 @@
   <section class="hero wrap">
     <div class="hero-copy">
       <p class="tag"><i class="dot"></i> A small studio. Our own software.</p>
-      <h1 class="h-xl">
+      <h1 class="h-xl type" id="type">
         <span class="line"><span>We make software</span></span>
-        <span class="line muted"><span>people come back to.</span></span>
+        <span class="line muted"><span>people come back to.<i class="caret" aria-hidden="true"></i></span></span>
       </h1>
       <p class="lede reveal">We build what we wish existed. Sweat the details. Ship it. Then see what people do with it.</p>
       <div class="actions reveal">
@@ -61,7 +66,9 @@
     </div>
 
     <div class="hero-art" id="art" title="Click to turn it">
-      <img class="art-mark" src="assets/2x2-mark.png" alt="2×2 Software logo: four diamonds, two of them with a 2 inside">
+      <div class="sel" id="sel">
+        <img class="art-mark" src="assets/2x2-mark.png" alt="2×2 Software logo: four diamonds, two of them with a 2 inside">
+      </div>
     </div>
   </section>
 
@@ -71,15 +78,18 @@
     <li><span>Rule</span> Ship it. Then make it better.</li>
   </ul>
 
-  <!-- SORTER -->
+  <!-- 01 SORTER -->
   <section class="section wrap" id="idea">
-    <div class="split">
-      <div class="split-copy reveal">
-        <p class="eyebrow"><span class="idx">01</span>How we choose</p>
-        <h2 class="h-lg">Two questions before we build anything.</h2>
-        <p class="body"><strong>Is it worth it? Is it a lot of work?</strong> Where an idea lands on this grid decides what happens next. Pick one, or drag the dot anywhere.</p>
+    <div class="head reveal">
+      <p class="eyebrow"><span class="idx">01</span>How we choose</p>
+      <h2 class="h-lg">Two questions before we build anything.</h2>
+    </div>
 
-        <p class="step">Pick an idea</p>
+    <div class="sorter reveal">
+      <div class="split-copy">
+        <p class="body" style="margin-top:0"><strong>Is it worth it? Is it a lot of work?</strong> Where an idea lands on this grid decides what happens next. Pick one, or drag the dot anywhere.</p>
+
+        <p class="step" style="margin-top:28px">Pick an idea</p>
         <div class="chips" id="chips" role="radiogroup" aria-label="Example ideas">
           <button type="button" role="radio" aria-checked="true"  data-x="80" data-y="68" data-name="A gaming journal">A gaming journal</button>
           <button type="button" role="radio" aria-checked="false" data-x="24" data-y="70" data-name="A tool we'd use daily">A tool we'd use daily</button>
@@ -93,9 +103,15 @@
           <p class="readout-verdict" id="ro-verdict">Build it properly</p>
           <p class="readout-note" id="ro-note">A lot of work, worth it. This is how Bifrost started.</p>
         </div>
+
+        <dl class="coords" aria-hidden="true">
+          <div><dt>Payoff</dt><dd id="c-y">68</dd><dd class="meter"><i id="m-y"></i></dd></div>
+          <div><dt>Work</dt><dd id="c-x">80</dd><dd class="meter"><i id="m-x"></i></dd></div>
+        </dl>
+        <p class="hint">Or select the dot and use <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></p>
       </div>
 
-      <div class="matrix-wrap reveal">
+      <div class="matrix-wrap">
         <span class="axis ay-t">More valuable ↑</span>
         <span class="axis ay-b">Less valuable</span>
         <div class="matrix" id="matrix">
@@ -109,17 +125,27 @@
         <span class="axis ax-r">More work →</span>
       </div>
     </div>
+
+    <div class="maker-cta reveal">
+      <div>
+        <span class="pill"><i class="dot"></i> Free tool</span>
+        <h3>Make your own 2×2.</h3>
+        <p>Sort your ideas, your backlog or your next posts. Download a clean image or share a link. No sign-up.</p>
+      </div>
+      <a class="btn btn-light" href="maker.html">Open the 2×2 Maker <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
-  <!-- BIFROST -->
+  <!-- 02 BIFROST -->
   <section class="section wrap" id="bifrost">
     <div class="product reveal">
       <div class="product-head">
-        <img class="b-mark" src="assets/bifrost-mark.png" alt="Bifrost logo" width="64" height="64">
+        <img class="b-mark" src="assets/bifrost-mark.png" alt="Bifrost logo" width="56" height="56">
         <div>
-          <p class="eyebrow light">Product 001 · Public beta</p>
+          <p class="eyebrow light"><span class="idx">02</span>Product 001</p>
           <h2 class="h-lg">Bifrost.<br><span>Your gaming life, in one place.</span></h2>
         </div>
+        <span class="pill"><i class="dot"></i> Public beta</span>
       </div>
 
       <div class="product-body">
@@ -129,26 +155,30 @@
             <span>bifrostd.netlify.app</span>
           </div>
           <div class="screen-stage">
-            <img class="shot on" src="assets/bifrost-home.jpg"        alt="Bifrost home screen with a welcome banner and recommended games" data-i="0">
-            <img class="shot"    src="assets/bifrost-profile.jpg"     alt="Bifrost player profile with a top five games row" data-i="1">
-            <img class="shot"    src="assets/bifrost-game-detail.png" alt="Bifrost game page with a verdict gauge for rating" data-i="2">
-            <img class="shot"    src="assets/bifrost-blend.jpg"       alt="Bifrost Blend showing shared taste between two players" data-i="3">
-            <img class="shot"    src="assets/bifrost-analytics.png"   alt="Bifrost taste analytics with genre breakdowns" data-i="4">
+            <img class="shot on" src="assets/bf-home.webp" alt="Bifrost home: Every game. Your verdict. With buttons to spin the wheel, see deals and open your lists, and a row of recommended games">
+            <img class="shot" src="assets/bf-foryou.webp" alt="Rows of game covers recommended because you liked God of War Ragnarök, and top rated games" loading="lazy">
+            <img class="shot" src="assets/bf-spin.webp" alt="The Spin the wheel page: a wheel with modes for surprise me, genre, playtime and difficulty, and a max price slider" loading="lazy">
+            <img class="shot" src="assets/bf-game.webp" alt="A game page for God of War Laufey with add to library, wishlist, can I run it, and a hype meter" loading="lazy">
+            <img class="shot fit" src="assets/bf-canirun.webp" alt="Can I run it: detect your PC, enter your rig, and get a verdict like meets minimum" loading="lazy">
+            <img class="shot" src="assets/bf-profile.webp" alt="A player profile with stats, top five games and recent activity" loading="lazy">
+            <img class="shot" src="assets/bifrost-blend.jpg" alt="Bifrost Blend showing shared taste between two players" loading="lazy">
+            <img class="shot" src="assets/bf-taste.webp" alt="Your gaming taste: games rated, completed, average rating, most played genres and recent decisions" loading="lazy">
+            <img class="shot" src="assets/bf-backlog.webp" alt="The backlog page: hours of games waiting, when you'd finish, and a pick one for me button" loading="lazy">
           </div>
         </div>
 
-        <ol class="feats" id="feats">
-          <li class="on"><button type="button" data-i="0"><span class="n">01</span><span class="t">Home</span></button>
-            <p>A welcome banner, quick actions and games picked for you.</p><i class="bar"></i></li>
-          <li><button type="button" data-i="1"><span class="n">02</span><span class="t">Profile</span></button>
-            <p>Your top five, your platforms and what you played lately, on the record.</p><i class="bar"></i></li>
-          <li><button type="button" data-i="2"><span class="n">03</span><span class="t">Verdicts</span></button>
-            <p>Rate on a gauge from bad to masterpiece. More personality than another row of stars.</p><i class="bar"></i></li>
-          <li><button type="button" data-i="3"><span class="n">04</span><span class="t">Blend</span></button>
-            <p>Compare taste with another player, find common ground and get games to try together.</p><i class="bar"></i></li>
-          <li><button type="button" data-i="4"><span class="n">05</span><span class="t">Taste</span></button>
-            <p>Your most-played genres, recent decisions and the shape of your gaming history.</p><i class="bar"></i></li>
-        </ol>
+        <div class="feats" id="feats" role="tablist" aria-label="Bifrost features">
+          <button class="feat on" type="button" role="tab" aria-selected="true" data-note="Every game, your verdict. Picks for you the moment you open it."><span class="n">01</span><span class="t">Home</span><i class="bar"></i></button>
+          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Liked something? Here's what to play next, and what everyone rates highest."><span class="n">02</span><span class="t">For you</span><i class="bar"></i></button>
+          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Can't decide? Spin for it, by genre, playtime, difficulty or price."><span class="n">03</span><span class="t">Spin</span><i class="bar"></i></button>
+          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Every game gets a page. Add it, list it, wishlist it, and say how hyped you are."><span class="n">04</span><span class="t">Games</span><i class="bar"></i></button>
+          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Will your PC handle it? Bifrost checks your rig and gives you a straight answer."><span class="n">05</span><span class="t">Can I run it?</span><i class="bar"></i></button>
+          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Your top five, your platforms and everything you've played, on the record."><span class="n">06</span><span class="t">Profile</span><i class="bar"></i></button>
+          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Compare taste with another player and find games to play together."><span class="n">07</span><span class="t">Blend</span><i class="bar"></i></button>
+          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Your genres, your ratings and your recent decisions, turned into a picture of your taste."><span class="n">08</span><span class="t">Taste</span><i class="bar"></i></button>
+          <button class="feat" type="button" role="tab" aria-selected="false" data-note="How long your backlog really is, when you'd finish it, and one to start tonight."><span class="n">09</span><span class="t">Backlog</span><i class="bar"></i></button>
+        </div>
+        <p class="feat-note" id="feat-note" aria-live="polite">Every game, your verdict. Picks for you the moment you open it.</p>
       </div>
 
       <div class="product-foot">
@@ -158,14 +188,14 @@
     </div>
   </section>
 
-  <!-- CADENCELY -->
+  <!-- 03 CADENCELY -->
   <section class="section wrap" id="cadencely">
     <div class="cad-feature reveal">
       <a class="cad-banner" href="cadencely.html" aria-label="Cadencely">
         <div class="cad-logo big"><img src="assets/cadencely-logo.webp" alt="Cadencely" loading="lazy"></div>
       </a>
       <div class="cad-feature-copy">
-        <p class="eyebrow">Product 002 · Coming soon</p>
+        <p class="eyebrow"><span class="idx">03</span>Product 002 · Coming soon</p>
         <h2 class="h-lg">Cadencely.<br><span>Your posts, made and published on time.</span></h2>
         <p class="body">We plan, design and publish posts and reels for your brand. Pick a plan. Tell us about your business. Your feed stays alive while you run it.</p>
         <ul class="facts mini">
@@ -177,10 +207,10 @@
     </div>
   </section>
 
-  <!-- PRINCIPLES -->
+  <!-- 04 HOW WE WORK -->
   <section class="section wrap" id="how">
     <div class="head reveal">
-      <p class="eyebrow"><span class="idx">02</span>How we work</p>
+      <p class="eyebrow"><span class="idx">04</span>How we work</p>
       <h2 class="h-lg">Idea to product in four steps.<br><span>No skipping.</span></h2>
     </div>
     <div class="grid4">
@@ -191,15 +221,16 @@
     </div>
   </section>
 
-  <!-- NEXT -->
+  <!-- 05 NEXT -->
   <section class="section wrap" id="next">
     <div class="head reveal">
-      <p class="eyebrow"><span class="idx">03</span>And this is only the start</p>
+      <p class="eyebrow"><span class="idx">05</span>And this is only the start</p>
       <h2 class="h-lg">Two products so far.<br><span>More coming.</span></h2>
     </div>
     <div class="grid4 slots">
       <a class="cell slot filled reveal" href="#bifrost">
         <span class="n">001</span>
+        <span class="here"><i class="dot"></i> Live</span>
         <img src="assets/bifrost-mark.png" alt="" width="56" height="56">
         <h3>Bifrost</h3>
         <p>In public beta.</p>
@@ -217,19 +248,25 @@
 </main>
 
 <footer class="foot wrap">
-  <a class="brand" href="#top">
-    <img class="mark" src="assets/2x2-mark.png" alt="" width="30" height="30">
-    <span>2×2 <em>Software</em></span>
-  </a>
-  <nav class="foot-map" aria-label="Site map">
-    <div><p class="fm-h">Products</p><a href="#bifrost">Bifrost</a><a href="cadencely.html">Cadencely</a></div>
-    <div><p class="fm-h">Studio</p><a href="#idea">How we choose</a><a href="#how">How we work</a><a href="#next">What's next</a></div>
-    <div><p class="fm-h">Legal</p><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></div>
-  </nav>
-  <p class="foot-note">© 2026 2×2 Software. Made with care, one release at a time.</p>
-  <a class="up" href="#top">Back to top ↑</a>
+  <div class="foot-top">
+    <a class="brand" href="#top">
+      <img class="mark" src="assets/2x2-mark.png" alt="" width="28" height="28">
+      <span>2×2 <em>Software</em></span>
+    </a>
+    <nav class="foot-map" aria-label="Site map">
+      <div><p class="fm-h">Products</p><a href="#bifrost">Bifrost</a><a href="cadencely.html">Cadencely</a><a href="maker.html">2×2 Maker</a></div>
+      <div><p class="fm-h">Studio</p><a href="#idea">How we choose</a><a href="#how">How we work</a><a href="#next">What's next</a></div>
+      <div><p class="fm-h">Legal</p><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></div>
+    </nav>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 2×2 Software. Made with care, one release at a time.</span>
+    <a class="up" href="#top">Back to top ↑</a>
+  </div>
 </footer>
 
-<script src="script.js?v=6"></script>
+<script src="cmd.js?v=2"></script>
+<script src="lightbox.js?v=1"></script>
+<script src="script.js?v=9"></script>
 </body>
 </html>

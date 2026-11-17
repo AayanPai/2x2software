@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The 2×2 Maker — a free tool from 2×2 Software</title>
+  <meta name="description" content="Sort anything into four boxes. Add your ideas, drag them where they belong, then download a clean image or share a link. Free, no sign-up. From 2×2 Software.">
+  <meta name="theme-color" content="#f7f7f5">
+  <link rel="icon" href="assets/2x2-mark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=33">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('2x2-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+</head>
+<body class="maker-page">
+
+<header class="nav" id="nav">
+  <a class="brand" href="index.html" aria-label="2×2 Software, home">
+    <img class="mark" src="assets/2x2-mark.png" alt="" width="28" height="28">
+    <span>2×2 <em>Software</em></span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="index.html#idea">How we decide</a>
+    <a href="index.html#bifrost">Bifrost</a>
+    <a href="index.html#cadencely">Cadencely</a>
+    <a href="maker.html" aria-current="page">2×2 Maker</a>
+  </nav>
+  <div class="nav-end">
+    <button class="cmd-open" id="cmd-open" type="button" aria-label="Jump to a section" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      <span class="w">Jump to</span><span class="m">Menu</span>
+      <kbd class="cmd-key">Ctrl K</kbd>
+    </button>
+    <button class="theme" id="theme" type="button" aria-label="Switch colour theme">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5"/>
+        <path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/>
+      </svg>
+    </button>
+    <a class="btn btn-ghost btn-sm" href="index.html">← Home</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap maker-hero">
+    <p class="tag"><i class="dot"></i> Free tool · No sign-up</p>
+    <h1 class="h-xl">
+      <span class="line"><span>The 2×2 Maker.</span></span>
+      <span class="line muted"><span>Sort anything into four boxes.</span></span>
+    </h1>
+    <p class="lede reveal">The same grid we use to decide what to build. Add your ideas, drag them where they belong, then download a clean image or share a link.</p>
+  </section>
+
+  <section class="wrap maker reveal" aria-label="2×2 Maker">
+    <!-- the board -->
+    <div class="mk-main">
+      <div class="mk-titlebar">
+        <label class="sr" for="mk-title">Board title</label>
+        <input class="mk-title" id="mk-title" type="text" maxlength="48" spellcheck="false">
+        <span class="mk-count" id="mk-count">0 / 24</span>
+      </div>
+
+      <div class="matrix-wrap mk-wrap">
+        <span class="axis ay-t" id="ax-yt"></span>
+        <span class="axis ay-b" id="ax-yb"></span>
+        <div class="matrix mk-board" id="board">
+          <div class="q" data-q="hl"><b></b><span class="cnt"></span></div>
+          <div class="q" data-q="hh"><b></b><span class="cnt"></span></div>
+          <div class="q" data-q="ll"><b></b><span class="cnt"></span></div>
+          <div class="q" data-q="lh"><b></b><span class="cnt"></span></div>
+          <p class="mk-empty" id="mk-empty">Add something below, then drag it where it belongs.</p>
+        </div>
+        <span class="axis ax-l" id="ax-xl"></span>
+        <span class="axis ax-r" id="ax-xr"></span>
+      </div>
+
+      <form class="mk-add" id="mk-add" autocomplete="off">
+        <label class="sr" for="mk-new">Add an item</label>
+        <input id="mk-new" type="text" maxlength="40" placeholder="Add something…" spellcheck="false">
+        <button class="btn btn-solid" type="submit">Add <span aria-hidden="true">+</span></button>
+      </form>
+
+      <div class="mk-actions">
+        <button class="btn btn-solid" id="mk-png" type="button">Download image <span aria-hidden="true">↓</span></button>
+        <button class="btn btn-ghost" id="mk-link" type="button">Copy share link</button>
+        <button class="btn btn-ghost" id="mk-clear" type="button">Clear items</button>
+      </div>
+      <p class="mk-status" id="mk-status" aria-live="polite"></p>
+    </div>
+
+    <!-- the controls -->
+    <aside class="mk-side">
+      <div class="mk-block">
+        <p class="step">Start from a template</p>
+        <div class="chips mk-presets" id="mk-presets" role="radiogroup" aria-label="Templates">
+          <button type="button" role="radio" aria-checked="true" data-p="build"><img src="assets/2x2-mark.png" alt="" width="16" height="16" class="pm inv"> Should we build it?</button>
+          <button type="button" role="radio" aria-checked="false" data-p="play"><img src="assets/bifrost-mark.png" alt="" width="16" height="16" class="pm"> What to play next</button>
+          <button type="button" role="radio" aria-checked="false" data-p="post"><img src="assets/cadencely-mark.webp" alt="" width="16" height="16" class="pm round"> What to post</button>
+          <button type="button" role="radio" aria-checked="false" data-p="blank">Blank</button>
+        </div>
+        <p class="mk-from" id="mk-from"></p>
+      </div>
+
+      <details class="mk-block mk-custom">
+        <summary>Rename the axes and boxes</summary>
+        <div class="mk-fields">
+          <label>Left<input data-f="x0" maxlength="24"></label>
+          <label>Right<input data-f="x1" maxlength="24"></label>
+          <label>Bottom<input data-f="y0" maxlength="24"></label>
+          <label>Top<input data-f="y1" maxlength="24"></label>
+          <label>Top left box<input data-f="hl" maxlength="28"></label>
+          <label>Top right box<input data-f="hh" maxlength="28"></label>
+          <label>Bottom left box<input data-f="ll" maxlength="28"></label>
+          <label>Bottom right box<input data-f="lh" maxlength="28"></label>
+        </div>
+      </details>
+
+      <div class="mk-block">
+        <p class="step">Your board, box by box</p>
+        <div class="mk-sum" id="mk-sum"></div>
+      </div>
+
+      <p class="mk-note">Your board stays in this browser. Nothing is uploaded. A share link carries the board inside the link itself.</p>
+    </aside>
+  </section>
+
+  <section class="section wrap">
+    <div class="head reveal">
+      <p class="eyebrow"><span class="idx">→</span>Why a 2×2</p>
+      <h2 class="h-lg">Two questions sort almost anything.<br><span>So we use it for everything.</span></h2>
+    </div>
+    <div class="grid4 g3">
+      <article class="cell reveal"><span class="n">2×2 Software</span><h3>Should we build it?</h3><p>Work against payoff. It's how we pick what to make, and how Bifrost got made.</p></article>
+      <article class="cell reveal"><span class="n">Bifrost</span><h3>What to play next</h3><p>Time to beat against hype. Bifrost does this for your whole library, with your real backlog.</p></article>
+      <article class="cell reveal"><span class="n">Cadencely</span><h3>What to post</h3><p>Effort against reach. Or let Cadencely plan, design and publish it for you.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot-top">
+    <a class="brand" href="index.html">
+      <img class="mark" src="assets/2x2-mark.png" alt="" width="28" height="28">
+      <span>2×2 <em>Software</em></span>
+    </a>
+    <nav class="foot-map" aria-label="Site map">
+      <div><p class="fm-h">Products</p><a href="index.html#bifrost">Bifrost</a><a href="cadencely.html">Cadencely</a><a href="maker.html">2×2 Maker</a></div>
+      <div><p class="fm-h">Studio</p><a href="index.html#idea">How we choose</a><a href="index.html#how">How we work</a><a href="index.html#next">What's next</a></div>
+      <div><p class="fm-h">Legal</p><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></div>
+    </nav>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 2×2 Software. Made with care, one release at a time.</span>
+    <a class="up" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="cmd.js?v=2"></script>
+<script src="page.js?v=2"></script>
+<script src="maker.js?v=2"></script>
+</body>
+</html>

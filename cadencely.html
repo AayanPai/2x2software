@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=33">
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -32,6 +32,11 @@
     <a href="#inside">Inside</a>
   </nav>
   <div class="nav-end">
+    <button class="cmd-open" id="cmd-open" type="button" aria-label="Jump to a section" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      <span class="w">Jump to</span><span class="m">Menu</span>
+      <kbd class="cmd-key">Ctrl K</kbd>
+    </button>
     <button class="theme" id="theme" type="button" aria-label="Switch colour theme">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="8.5"/>
@@ -68,7 +73,7 @@
 
   <section class="section wrap" id="how">
     <div class="head reveal">
-      <p class="eyebrow">How it works</p>
+      <p class="eyebrow"><span class="idx">01</span>How it works</p>
       <h2 class="h-lg">Three steps. Then your feed runs itself.</h2>
     </div>
     <div class="grid4 g3">
@@ -80,7 +85,7 @@
 
   <section class="section wrap" id="plans">
     <div class="head reveal">
-      <p class="eyebrow">Plans</p>
+      <p class="eyebrow"><span class="idx">02</span>Plans</p>
       <h2 class="h-lg">Three plans.<br><span>Priced per month.</span></h2>
     </div>
     <div class="grid4 g3 plans3">
@@ -108,7 +113,7 @@
 
   <section class="section wrap" id="inside">
     <div class="head reveal">
-      <p class="eyebrow">Inside Cadencely</p>
+      <p class="eyebrow"><span class="idx">03</span>Inside Cadencely</p>
       <h2 class="h-lg">Booking takes two minutes.</h2>
     </div>
     <div class="shots">
@@ -135,15 +140,25 @@
 </main>
 
 <footer class="foot wrap">
-  <a class="brand" href="index.html">
-    <img class="mark" src="assets/2x2-mark.png" alt="" width="30" height="30">
-    <span>2×2 <em>Software</em></span>
-  </a>
-  <p>© 2026 2×2 Software. Made with care, one release at a time.</p>
-  <p class="foot-legal"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></p>
-  <a class="up" href="#top">Back to top ↑</a>
+  <div class="foot-top">
+    <a class="brand" href="index.html">
+      <img class="mark" src="assets/2x2-mark.png" alt="" width="28" height="28">
+      <span>2×2 <em>Software</em></span>
+    </a>
+    <nav class="foot-map" aria-label="Site map">
+      <div><p class="fm-h">Products</p><a href="index.html#bifrost">Bifrost</a><a href="cadencely.html">Cadencely</a><a href="maker.html">2×2 Maker</a></div>
+      <div><p class="fm-h">Studio</p><a href="index.html#idea">How we choose</a><a href="index.html#how">How we work</a><a href="index.html#next">What's next</a></div>
+      <div><p class="fm-h">Legal</p><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></div>
+    </nav>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 2×2 Software. Made with care, one release at a time.</span>
+    <a class="up" href="#top">Back to top ↑</a>
+  </div>
 </footer>
 
-<script src="page.js"></script>
+<script src="cmd.js?v=2"></script>
+<script src="lightbox.js?v=1"></script>
+<script src="page.js?v=2"></script>
 </body>
 </html>
