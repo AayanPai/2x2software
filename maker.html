@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The 2×2 Maker — a free tool from 2×2 Software</title>
   <meta name="description" content="Sort anything into four boxes. Add your ideas, drag them where they belong, then download a clean image or share a link. Free, no sign-up. From 2×2 Software.">
-  <meta name="theme-color" content="#f7f7f5">
+  <meta name="theme-color" content="#f4f4f1">
   <link rel="icon" href="assets/2x2-mark.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=33">
+  <link rel="stylesheet" href="style.css?v=44">
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -19,34 +19,34 @@
     } catch (e) {}
   </script>
 </head>
-<body class="maker-page">
+<body class="maker-page" data-dock="maker">
 
-<header class="nav" id="nav">
+<header class="top" id="nav">
   <a class="brand" href="index.html" aria-label="2×2 Software, home">
-    <img class="mark" src="assets/2x2-mark.png" alt="" width="28" height="28">
+    <img class="mark" src="assets/2x2-mark.png" alt="" width="26" height="26">
     <span>2×2 <em>Software</em></span>
   </a>
-  <nav class="nav-links" aria-label="Main">
-    <a href="index.html#idea">How we decide</a>
-    <a href="index.html#bifrost">Bifrost</a>
-    <a href="index.html#cadencely">Cadencely</a>
-    <a href="maker.html" aria-current="page">2×2 Maker</a>
-  </nav>
-  <div class="nav-end">
+  <div class="top-end">
+    <a class="back" href="index.html">← Home</a>
     <button class="cmd-open" id="cmd-open" type="button" aria-label="Jump to a section" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
-      <span class="w">Jump to</span><span class="m">Menu</span>
+      <span class="w">Jump to</span><span class="m">Search</span>
       <kbd class="cmd-key">Ctrl K</kbd>
     </button>
     <button class="theme" id="theme" type="button" aria-label="Switch colour theme">
-      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="8.5"/>
-        <path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/>
-      </svg>
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg>
     </button>
-    <a class="btn btn-ghost btn-sm" href="index.html">← Home</a>
   </div>
 </header>
+
+<nav class="dock" id="dock" aria-label="Main">
+  <a class="dk" href="index.html#work" data-s="work"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"/></svg><span>Work</span></a>
+  <a class="dk" href="index.html#method" data-s="method"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4v16h16"/><circle cx="15" cy="9" r="2.6" fill="currentColor" stroke="none"/></svg><span>Method</span></a>
+  <a class="dk" href="index.html#next" data-s="next"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></svg><span>Next</span></a>
+  <a class="dk" href="maker.html" data-s="maker"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5h4l10-10-4-4-10 10z"/><path d="m12.5 7.5 4 4"/></svg><span>Maker</span></a>
+  <a class="dk" href="index.html#studio" data-s="studio"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M15.2 14.6c2.5-.2 4.6 1.1 5.3 3.9"/></svg><span>Studio</span></a>
+  <i class="dk-ind" aria-hidden="true"></i>
+</nav>
 
 <main id="top">
   <section class="wrap maker-hero">
@@ -146,13 +146,16 @@
 
 <footer class="foot wrap">
   <div class="foot-top">
-    <a class="brand" href="index.html">
-      <img class="mark" src="assets/2x2-mark.png" alt="" width="28" height="28">
-      <span>2×2 <em>Software</em></span>
-    </a>
+    <div>
+      <a class="brand" href="index.html">
+        <img class="mark" src="assets/2x2-mark.png" alt="" width="26" height="26">
+        <span>2×2 <em>Software</em></span>
+      </a>
+      <p class="foot-line">A small studio. Our own software.</p>
+    </div>
     <nav class="foot-map" aria-label="Site map">
       <div><p class="fm-h">Products</p><a href="index.html#bifrost">Bifrost</a><a href="cadencely.html">Cadencely</a><a href="maker.html">2×2 Maker</a></div>
-      <div><p class="fm-h">Studio</p><a href="index.html#idea">How we choose</a><a href="index.html#how">How we work</a><a href="index.html#next">What's next</a></div>
+      <div><p class="fm-h">Studio</p><a href="index.html#method">Method</a><a href="index.html#next">What's next</a><a href="index.html#studio">Contact</a></div>
       <div><p class="fm-h">Legal</p><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></div>
     </nav>
   </div>
@@ -162,8 +165,8 @@
   </div>
 </footer>
 
-<script src="cmd.js?v=2"></script>
-<script src="page.js?v=2"></script>
+<script src="shell.js?v=1"></script>
+<script src="cmd.js?v=3"></script>
 <script src="maker.js?v=2"></script>
 </body>
 </html>

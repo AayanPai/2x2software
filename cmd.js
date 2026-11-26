@@ -10,11 +10,12 @@
 
   const items = [
     ['Go to', 'Home', home + '#top', ''],
-    ['Go to', 'How we choose ideas', home + '#idea', '01'],
-    ['Go to', 'Bifrost', home + '#bifrost', '02'],
-    ['Go to', 'Cadencely', home + '#cadencely', '03'],
-    ['Go to', 'How we work', home + '#how', '04'],
-    ['Go to', "What's next", home + '#next', '05'],
+    ['Go to', 'Work', home + '#work', '01'],
+    ['Go to', 'Bifrost', home + '#bifrost', '01'],
+    ['Go to', 'Cadencely', home + '#cadencely', '01'],
+    ['Go to', 'Method: how we decide', home + '#method', '02'],
+    ['Go to', "Next: what's coming", home + '#next', '03'],
+    ['Go to', 'Studio and contact', home + '#studio', '04'],
     ['Products', 'Open Bifrost', 'https://bifrostd.netlify.app', 'New tab ↗'],
     ['Products', 'Cadencely page', 'cadencely.html', 'Page'],
     ['Free tools', 'The 2×2 Maker', 'maker.html', 'Free'],

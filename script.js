@@ -1,47 +1,9 @@
+/* Home page only. The shared shell (theme, top bar, reveal, dock) lives in shell.js. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-
-  /* ---------- theme ---------- */
-  const isDark = () => {
-    const set = root.getAttribute('data-theme');
-    return set ? set === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  };
-  const meta = $('meta[name="theme-color"]');
-  const syncMeta = () => meta.setAttribute('content', isDark() ? '#111111' : '#f7f7f5');
-  syncMeta();
-  $('#theme').addEventListener('click', () => {
-    const next = isDark() ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('2x2-theme', next); } catch (e) {}
-    syncMeta();
-  });
-
-  /* ---------- nav ---------- */
-  const nav = $('#nav');
-  let lastY = scrollY, ticking = false;
-  addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      const y = scrollY;
-      nav.classList.toggle('hide', y > lastY + 4 && y > 240);
-      if (y < lastY - 4 || y < 240) nav.classList.remove('hide');
-      lastY = y;
-      ticking = false;
-    });
-  }, { passive: true });
-
-  /* ---------- reveal on scroll ---------- */
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  $$('.reveal').forEach((el) => io.observe(el));
 
   /* ---------- headline: typed out, one key at a time ---------- */
   const typed = $('#type');
@@ -81,48 +43,64 @@
     setTimeout(key, 500);
   }
 
-  /* ---------- hero mark: turns a quarter on click ---------- */
-  const art = $('#art');
-  if (art) {
-    const sel = $('#sel');
-    let tx = 0, ty = 0, x = 0, y = 0, lastMove = -1e5, visible = true, raf;
-    let spinTo = 0, spin = 0;
-
-    // click or tap turns it a quarter, like turning a tile
-    art.addEventListener('click', () => {
-      spinTo += 90;
-      if (reduced) sel.style.transform = `rotate(${spinTo}deg)`;
+  /* ---------- the logo where the four tiles meet turns a quarter per click ---------- */
+  const hub = $('#hub');
+  if (hub) {
+    let turn = 0;
+    hub.addEventListener('click', () => {
+      turn += 90;
+      $('img', hub).style.transform = `rotate(${turn}deg)`;
     });
-
-    if (!reduced) {
-      addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        tx = clamp((e.clientX / innerWidth) * 2 - 1, -1, 1);
-        ty = clamp((e.clientY / innerHeight) * 2 - 1, -1, 1);
-        lastMove = performance.now();
-      }, { passive: true });
-
-      new IntersectionObserver(([en]) => {
-        visible = en.isIntersecting;
-        if (visible && !raf) raf = requestAnimationFrame(tick);
-      }).observe(art);
-
-      const tick = (now) => {
-        raf = 0;
-        if (!visible) return;
-        if (now - lastMove > 2500) {
-          tx = Math.sin(now / 2600) * 0.55;
-          ty = Math.cos(now / 3300) * 0.45;
-        }
-        x += (tx - x) * 0.06;
-        y += (ty - y) * 0.06;
-        spin += (spinTo - spin) * 0.08;
-        sel.style.transform = `translate3d(${x * 6}px, ${y * 6}px, 0) rotate(${x * 4 + spin}deg)`;
-        raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    }
   }
+
+  /* ---------- products: one switcher, deep links for each ---------- */
+  const tabs = $$('.seg-b');
+  const panels = Object.fromEntries(tabs.map((t) => [t.dataset.tab, $('#' + t.dataset.tab)]));
+  function select(name, focus) {
+    if (!panels[name]) return;
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === name;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    Object.entries(panels).forEach(([k, p]) => {
+      if (k === name && p.hidden) {
+        p.hidden = false;
+        p.classList.add('in');
+        p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter');
+      } else if (k !== name) p.hidden = true;
+    });
+  }
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    select(t.dataset.tab);
+    history.replaceState(null, '', '#' + t.dataset.tab);
+  }));
+  $('.seg').addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    const i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+    const t = tabs[(i + d + tabs.length) % tabs.length];
+    select(t.dataset.tab, true);
+    history.replaceState(null, '', '#' + t.dataset.tab);
+  });
+  // links to #bifrost or #cadencely open that product, then bring Work into view
+  function route(name, smooth) {
+    select(name);
+    $('#work').scrollIntoView({ behavior: smooth && !reduced ? 'smooth' : 'auto' });
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const name = a.getAttribute('href').slice(1);
+    if (!panels[name]) return;
+    e.preventDefault();
+    history.replaceState(null, '', '#' + name);
+    route(name, true);
+  });
+  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (panels[h]) route(h, true); });
+  if (panels[location.hash.slice(1)]) requestAnimationFrame(() => route(location.hash.slice(1), false));
 
   /* ---------- idea sorter ---------- */
   const matrix = $('#matrix'), puck = $('#puck');
@@ -137,7 +115,6 @@
   };
   const special = { 'A gaming journal': 'A lot of work, worth it. This is how Bifrost started.' };
   let pos = { x: 80, y: 68 }, name = 'A gaming journal', current = '', swapTimer, isCustom = false;
-
   const quadOf = ({ x, y }) => (y >= 50 ? 'h' : 'l') + (x >= 50 ? 'h' : 'l');
 
   function render(animate) {
@@ -150,9 +127,9 @@
     co.my.style.width = pos.y + '%';
     const q = quadOf(pos);
     $$('.q', matrix).forEach((el) => el.classList.toggle('active', el.dataset.q === q));
-    const key = q + '|' + name;
-    if (key === current) return;
-    current = key;
+    const k = q + '|' + name;
+    if (k === current) return;
+    current = k;
     const write = () => {
       ro.idea.textContent = name;
       ro.verdict.textContent = quads[q][0];
@@ -163,7 +140,6 @@
     ro.box.classList.add('swap');
     swapTimer = setTimeout(() => { write(); ro.box.classList.remove('swap'); }, 170);
   }
-
   chips.forEach((c) => c.addEventListener('click', () => {
     chips.forEach((o) => o.setAttribute('aria-checked', o === c));
     isCustom = false;
@@ -171,14 +147,12 @@
     pos = { x: +c.dataset.x, y: +c.dataset.y };
     render(true);
   }));
-
   const custom = () => {
     if (isCustom) return;
     isCustom = true;
     name = 'Your idea';
     chips.forEach((o) => o.setAttribute('aria-checked', 'false'));
   };
-
   const toPos = (e) => {
     const r = matrix.getBoundingClientRect();
     return {
@@ -186,7 +160,6 @@
       y: Math.round(clamp(100 - ((e.clientY - r.top) / r.height) * 100, 4, 96)),
     };
   };
-
   matrix.addEventListener('pointerdown', (e) => {
     if (e.target.closest('.puck')) return;
     custom(); pos = toPos(e); render(true);
@@ -214,10 +187,9 @@
   render(false);
 
   /* ---------- Bifrost screens ---------- */
-  const feats = $('#feats'), tabs = $$('.feat', feats), shots = $$('.shot');
-  const note = $('#feat-note'), body = $('.product-body');
+  const feats = $('#feats'), ftabs = $$('.feat', feats), shots = $$('#bifrost .shot');
+  const note = $('#feat-note'), body = $('#bifrost .product-body');
   let idx = 0, noteTimer;
-
   function show(i) {
     if (i === idx) return;
     const prev = shots[idx], next = shots[i];
@@ -227,10 +199,9 @@
     void next.offsetWidth;
     next.style.transition = '';
     next.classList.add('on');
-    tabs[idx].classList.remove('on'); tabs[idx].setAttribute('aria-selected', 'false');
-    tabs[i].classList.add('on'); tabs[i].setAttribute('aria-selected', 'true');
-    // keep the active tab in view inside the row, without moving the page
-    const t = tabs[i];
+    ftabs[idx].classList.remove('on'); ftabs[idx].setAttribute('aria-selected', 'false');
+    ftabs[i].classList.add('on'); ftabs[i].setAttribute('aria-selected', 'true');
+    const t = ftabs[i];
     if (t.offsetLeft < feats.scrollLeft || t.offsetLeft + t.offsetWidth > feats.scrollLeft + feats.clientWidth) {
       feats.scrollTo({ left: t.offsetLeft - 24, behavior: reduced ? 'auto' : 'smooth' });
     }
@@ -239,8 +210,7 @@
     noteTimer = setTimeout(() => { note.textContent = t.dataset.note; note.classList.remove('swap'); }, 200);
     idx = i;
   }
-
-  tabs.forEach((b, i) => b.addEventListener('click', () => {
+  ftabs.forEach((b, i) => b.addEventListener('click', () => {
     feats.dataset.manual = '1';
     feats.classList.remove('auto');
     show(i);
@@ -249,21 +219,30 @@
     const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (!d) return;
     e.preventDefault();
-    const i = (idx + d + tabs.length) % tabs.length;
-    tabs[i].focus();
-    tabs[i].click();
+    const i = (idx + d + ftabs.length) % ftabs.length;
+    ftabs[i].focus();
+    ftabs[i].click();
   });
-  feats.addEventListener('animationend', (e) => {
-    if (e.animationName === 'fill') show((idx + 1) % tabs.length);
-  });
-
+  feats.addEventListener('animationend', (e) => { if (e.animationName === 'fill') show((idx + 1) % ftabs.length); });
   if (!reduced) {
-    new IntersectionObserver(([en]) => feats.classList.toggle('auto', en.isIntersecting && !feats.dataset.manual))
-      .observe(body);
+    new IntersectionObserver(([en]) => feats.classList.toggle('auto', en.isIntersecting && !feats.dataset.manual)).observe(body);
     body.addEventListener('pointerenter', () => feats.classList.add('paused'));
     body.addEventListener('pointerleave', () => feats.classList.remove('paused'));
   }
 
-  /* ---------- open slots ---------- */
-  $$('.slot:not(.filled)').forEach((s) => s.addEventListener('click', () => s.classList.toggle('flip')));
+  /* ---------- open slots flip to a hint ---------- */
+  $$('.slot.open').forEach((s) => s.addEventListener('click', () => s.classList.toggle('flip')));
+
+  /* ---------- copy the email ---------- */
+  const copy = $('#copy-mail');
+  if (copy) copy.addEventListener('click', async () => {
+    const mail = copy.dataset.mail;
+    try {
+      await navigator.clipboard.writeText(mail);
+      copy.textContent = 'Copied';
+    } catch (e) {
+      window.prompt('Copy this email:', mail);
+    }
+    setTimeout(() => { copy.textContent = 'Copy email'; }, 2000);
+  });
 })();
