@@ -1,18 +1,16 @@
-/* Home page only. The shared shell (theme, top bar, reveal, dock) lives in shell.js. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-  /* ---------- headline: typed out, one key at a time ---------- */
   const typed = $('#type');
   if (typed && !reduced) {
     const caret = $('.caret', typed);
     const lines = $$('.line > span', typed);
     const chars = [];
     typed.setAttribute('aria-label', lines.map((l) => l.textContent.trim()).join(' '));
-    // every letter is laid out from the start (hidden), so nothing jumps while it types
+
     lines.forEach((l) => {
       const text = l.textContent;
       l.textContent = '';
@@ -34,7 +32,7 @@
       const c = chars[i++];
       c.classList.add('on');
       c.after(caret);
-      // uneven, human timing: a beat between words, a longer one at the line break
+
       let d = 42 + Math.random() * 58;
       if (c.textContent === ' ') d += 40;
       if (i === firstLine) { lines[1].prepend(caret); d = 420; }
@@ -43,7 +41,6 @@
     setTimeout(key, 500);
   }
 
-  /* ---------- the logo where the four tiles meet turns a quarter per click ---------- */
   const hub = $('#hub');
   if (hub) {
     let turn = 0;
@@ -53,7 +50,6 @@
     });
   }
 
-  /* ---------- products: one switcher, deep links for each ---------- */
   const tabs = $$('.seg-b');
   const panels = Object.fromEntries(tabs.map((t) => [t.dataset.tab, $('#' + t.dataset.tab)]));
   function select(name, focus) {
@@ -85,7 +81,7 @@
     select(t.dataset.tab, true);
     history.replaceState(null, '', '#' + t.dataset.tab);
   });
-  // links to #bifrost or #cadencely open that product, then bring Work into view
+
   function route(name, smooth) {
     select(name);
     $('#work').scrollIntoView({ behavior: smooth && !reduced ? 'smooth' : 'auto' });
@@ -102,7 +98,6 @@
   addEventListener('hashchange', () => { const h = location.hash.slice(1); if (panels[h]) route(h, true); });
   if (panels[location.hash.slice(1)]) requestAnimationFrame(() => route(location.hash.slice(1), false));
 
-  /* ---------- idea sorter ---------- */
   const matrix = $('#matrix'), puck = $('#puck');
   const chips = $$('#chips button');
   const ro = { box: $('.readout'), idea: $('#ro-idea'), verdict: $('#ro-verdict'), note: $('#ro-note') };
@@ -186,7 +181,6 @@
   });
   render(false);
 
-  /* ---------- Bifrost screens ---------- */
   const feats = $('#feats'), ftabs = $$('.feat', feats), shots = $$('#bifrost .shot');
   const note = $('#feat-note'), body = $('#bifrost .product-body');
   let idx = 0, noteTimer;
@@ -230,10 +224,8 @@
     body.addEventListener('pointerleave', () => feats.classList.remove('paused'));
   }
 
-  /* ---------- open slots flip to a hint ---------- */
   $$('.slot.open').forEach((s) => s.addEventListener('click', () => s.classList.toggle('flip')));
 
-  /* ---------- copy the email ---------- */
   const copy = $('#copy-mail');
   if (copy) copy.addEventListener('click', async () => {
     const mail = copy.dataset.mail;

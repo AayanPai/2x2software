@@ -1,17 +1,13 @@
-/* Full-screen viewer for product screenshots.
-   Click a screenshot (or its "Full screen" button) to open it. Arrows, swipe or the
-   buttons move through the set; Esc, the Close button or a click on the black closes it. */
 (() => {
   if (typeof HTMLDialogElement !== 'function') return;
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const sets = [];
 
-  // Bifrost: the stage holds every screen; open whichever one is showing
   $$('.screen').forEach((screen) => {
     const imgs = $$('.shot', screen);
     if (imgs.length) sets.push({ box: screen, imgs, start: () => Math.max(0, imgs.findIndex((i) => i.classList.contains('on'))) });
   });
-  // Cadencely: each window is one picture; all of them on the page form one set
+
   const wins = $$('.win img');
   wins.forEach((img, n) => sets.push({ box: img.closest('.win'), imgs: wins, start: () => n }));
   if (!sets.length) return;
@@ -61,7 +57,7 @@
 
   sets.forEach((set) => {
     if (set.box.classList.contains('zoomable')) {
-      // a shared set (Cadencely windows): each box still opens at its own picture
+
       set.box.addEventListener('click', (e) => { if (e.target.tagName === 'IMG') open(set); });
       return;
     }
@@ -86,11 +82,11 @@
     if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1, true); }
     if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1, true); }
   });
-  // a click on the black around the picture closes it
+
   dlg.addEventListener('click', (e) => {
     if (e.target === dlg || e.target.classList.contains('lb-stage')) dlg.close();
   });
-  // swipe on touch screens
+
   let sx = null;
   big.addEventListener('pointerdown', (e) => { sx = e.clientX; });
   big.addEventListener('pointerup', (e) => {

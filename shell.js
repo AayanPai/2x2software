@@ -1,10 +1,8 @@
-/* The shell every page shares: theme, the top bar, reveal-on-scroll and the dock. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
 
-  /* ---------- theme ---------- */
   const isDark = () => {
     const set = root.getAttribute('data-theme');
     return set ? set === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
@@ -20,7 +18,6 @@
     syncMeta();
   });
 
-  /* ---------- top bar tucks away on the way down, comes back on the way up ---------- */
   const top = $('#nav');
   if (top) {
     let lastY = scrollY, ticking = false;
@@ -37,7 +34,6 @@
     }, { passive: true });
   }
 
-  /* ---------- reveal on scroll ---------- */
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
@@ -45,15 +41,12 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   $$('.reveal').forEach((el) => io.observe(el));
 
-  /* ---------- pointer: a ring that trails the mouse, buttons that lean in, a ripple where you tap ---------- */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const ring = document.createElement('i');
     ring.className = 'cur';
     ring.setAttribute('aria-hidden', 'true');
     document.body.appendChild(ring);
 
-    // where the browser can bend what sits behind an element (Chrome, Edge), the ring becomes a real lens:
-    // a displacement map pushes the picture out toward the rim, with the colours split a touch at the edge
     const chromium = !!(navigator.userAgentData && navigator.userAgentData.brands.some((b) => /Chromium/.test(b.brand)));
     if (chromium) {
       const S = 46, cv = document.createElement('canvas');
@@ -63,7 +56,7 @@
         const nx = (x + 0.5) / S * 2 - 1, ny = (y + 0.5) / S * 2 - 1, d = Math.hypot(nx, ny);
         let dx = 0, dy = 0;
         if (d < 1) {
-          // a drop of glass: the middle is magnified and the rim is squeezed, smoothly, so nothing folds over
+
           const f = -0.84 * (1 - d * d);
           dx = nx * f; dy = ny * f;
         }
@@ -88,8 +81,7 @@
     const TYPE = 'input, textarea, [contenteditable="true"]';
     let mx = 0, my = 0, rx = 0, ry = 0, seen = false;
 
-    // buttons drift a little toward the mouse, and settle back when it leaves
-    const mags = new Map(); // el -> { x, y, tx, ty }
+    const mags = new Map();
     const MAG = '.btn, .hub, .theme, .cmd-open, .seg-b, .zoom-btn';
 
     let raf = 0;
@@ -98,7 +90,7 @@
       let busy = false;
       const vx = (mx - rx) * 0.2, vy = (my - ry) * 0.2;
       rx += vx; ry += vy;
-      // the drop stretches along the way it is moving, and rounds out again when it stops
+
       const sp = Math.hypot(vx, vy), k = Math.min(0.28, sp / 90);
       const ang = Math.atan2(vy, vx) * 57.2958;
       ring.style.transform = k > 0.01
@@ -118,15 +110,59 @@
     let magEl = null;
     const release = () => { if (magEl) { const m = mags.get(magEl); if (m) { m.tx = 0; m.ty = 0; } magEl = null; } };
 
+    const ISLAND = '.dock, .top';
+    const MEDIA = 'img, svg, video, picture, canvas:not(.warp):not(.cells):not(.forge-cv)';
+    const STOP = new Set(['BODY', 'HTML', 'MAIN', 'SECTION', 'FOOTER']);
+    const textAt = (x, y) => {
+      let node = null, off = 0;
+      if (document.caretPositionFromPoint) {
+        const p = document.caretPositionFromPoint(x, y);
+        if (p) { node = p.offsetNode; off = p.offset; }
+      } else if (document.caretRangeFromPoint) {
+        const r = document.caretRangeFromPoint(x, y);
+        if (r) { node = r.startContainer; off = r.startOffset; }
+      }
+      if (!node || node.nodeType !== 3) return false;
+      const rg = document.createRange();
+      for (const o of [off - 1, off]) {
+        if (o < 0 || o >= node.length || !node.data[o].trim()) continue;
+        rg.setStart(node, o); rg.setEnd(node, o + 1);
+        const b = rg.getBoundingClientRect();
+        if (x >= b.left - 3 && x <= b.right + 3 && y >= b.top - 2 && y <= b.bottom + 2) return true;
+      }
+      return false;
+    };
+    const solid = (el) => {
+      for (; el && !STOP.has(el.tagName) && !el.classList.contains('box') && !el.classList.contains('wrap') && !el.classList.contains('gate'); el = el.parentElement) {
+        const cs = getComputedStyle(el);
+        const bg = cs.backgroundColor;
+        if ((bg && bg !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(bg)) || cs.backgroundImage !== 'none') return true;
+        if (parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none' && !/rgba\([^)]*,\s*0\)$/.test(cs.borderTopColor)) return true;
+      }
+      return false;
+    };
+    const touching = (t, x, y) => !!t && (t.closest(HOT) || t.closest(MEDIA) || textAt(x, y) || solid(t));
+    const sense = (t, x, y) => {
+      const island = !!(t && t.closest(ISLAND));
+      ring.classList.toggle('isl', island);
+      ring.classList.toggle('obj', !island && touching(t, x, y));
+      ring.classList.toggle('hot', !island && !!(t && t.closest(HOT)));
+      ring.classList.toggle('txt', !!(t && t.closest(TYPE)));
+      ring.classList.toggle('dark', !!(t && t.closest('.t-bif, .t-cad, .cad-end, .cad-banner, .lb, .btn-solid, .box-work, .box-next')));
+    };
+    let senseRaf = 0;
+    addEventListener('scroll', () => {
+      if (!seen || senseRaf) return;
+      senseRaf = requestAnimationFrame(() => { senseRaf = 0; sense(document.elementFromPoint(mx, my), mx, my); });
+    }, { passive: true });
+
     addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return;
       mx = e.clientX; my = e.clientY;
       if (!seen) { rx = mx; ry = my; seen = true; }
       ring.classList.add('on');
       const t = e.target instanceof Element ? e.target : null;
-      ring.classList.toggle('hot', !!(t && t.closest(HOT)));
-      ring.classList.toggle('txt', !!(t && t.closest(TYPE)));
-      ring.classList.toggle('dark', !!(t && t.closest('.t-bif, .t-cad, .cad-end, .cad-banner, .lb, .btn-solid, .dock')));
+      sense(t, mx, my);
 
       const el = t && t.closest(MAG);
       if (el !== magEl) release();
@@ -144,7 +180,7 @@
     document.documentElement.addEventListener('mouseleave', () => { ring.classList.remove('on'); release(); kick(); });
     addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse') { ring.classList.add('down'); return; }
-      // touch and pen: a small ring opens where the finger lands
+
       const tap = document.createElement('i');
       tap.className = 'tap';
       tap.setAttribute('aria-hidden', 'true');
@@ -155,7 +191,6 @@
     }, { passive: true });
     addEventListener('pointerup', () => ring.classList.remove('down'), { passive: true });
 
-    // the big diamond on the home page leans toward the mouse, or toward a finger on a phone
     const dia = $('.dia');
     const hero = $('.hero');
     if (dia && hero) {
@@ -175,7 +210,6 @@
     }
   }
 
-  /* ---------- dock: a white capsule slides to where you are ---------- */
   const dock = $('#dock');
   if (!dock) return;
   const ind = $('.dk-ind', dock), links = $$('.dk', dock);
@@ -200,7 +234,6 @@
   addEventListener('resize', () => { const el = links.find((a) => a.dataset.s === current); if (el) place(el); });
   if (document.fonts) document.fonts.ready.then(() => { const el = links.find((a) => a.dataset.s === current); if (el) place(el); });
 
-  // on the home page, follow the section in the middle of the screen
   const spies = $$('[data-spy]');
   if (spies.length) {
     const seen = new Map();
@@ -211,9 +244,40 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     spies.forEach((s) => spy.observe(s));
   } else if (document.body.dataset.dock) {
-    // other pages say which place they belong to
+
     ind.style.transition = 'none';
     mark(document.body.dataset.dock);
     requestAnimationFrame(() => { ind.style.transition = ''; });
   }
+})();
+
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const root = document.documentElement;
+  let target = scrollY, cur = scrollY, raf = 0;
+  const max = () => root.scrollHeight - innerHeight;
+  const inner = (el) => {
+    for (; el && el !== document.body && el !== root; el = el.parentElement) {
+      const o = getComputedStyle(el).overflowY;
+      if ((o === 'auto' || o === 'scroll') && el.scrollHeight > el.clientHeight + 1) return true;
+    }
+    return false;
+  };
+  function step() {
+    cur += (target - cur) * 0.13;
+    if (Math.abs(target - cur) < 0.4) cur = target;
+    scrollTo({ top: cur, behavior: 'instant' });
+    raf = cur !== target ? requestAnimationFrame(step) : 0;
+  }
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (root.style.overflow === 'hidden' || document.querySelector('dialog[open]') || inner(e.target)) return;
+    const d = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
+    e.preventDefault();
+    if (!raf) target = cur = scrollY;
+    target = Math.max(0, Math.min(max(), target + d));
+    if (!raf) raf = requestAnimationFrame(step);
+  }, { passive: false });
+  addEventListener('scroll', () => { if (!raf) target = cur = scrollY; }, { passive: true });
+  addEventListener('keydown', () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } });
 })();

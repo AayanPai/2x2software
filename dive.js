@@ -1,12 +1,3 @@
-/* The dive. A page is the 2×2 logo, and scrolling takes you inside it.
-   Each section marked data-box is one box of the four. Gates sit between them:
-   a screen that stays put while you scroll, where the camera pulls back out,
-   the 2×2 turns a quarter, and dives into the next box. Everything follows the
-   scroll position, so it moves as fast as you scroll and runs backwards too.
-
-   Markup:  <section data-box="Work" data-box-s="Bifrost and Cadencely" data-box-tone="dark" data-box-art="products">
-            <div class="gate"></div>   (before the first box, between boxes, and class="gate gate-out" after the last)
-   Pages with fewer than four sections can fill the other boxes with data-extra on the first gate. */
 (() => {
   const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -14,7 +5,6 @@
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- reading pages: a small 2×2 that fills in as you read ---------- */
   if (document.body.dataset.read !== undefined) {
     const hud = document.createElement('div');
     hud.className = 'hud read show';
@@ -39,8 +29,6 @@
   if (!gates.length || !boxes.length || reduced) return;
   document.documentElement.classList.add('dive-on');
 
-  // where each box sits in the 2×2, in quarter-cell units. A quarter turn clockwise
-  // brings the next one round to the top left, which is where the camera dives in.
   const AT = [[-1, -1], [-1, 1], [1, 1], [1, -1]];
   const CELLS = boxes.map((b, i) => ({
     el: b, id: b.id, n: b.dataset.boxN || String(i + 1).padStart(2, '0'),
@@ -52,7 +40,6 @@
   while (CELLS.length < 4) CELLS.push({ el: null, id: '', n: '', t: '', s: '', tone: 'empty', art: '' });
   CELLS.forEach((c, i) => { c.at = AT[i]; });
 
-  /* ---------- small drawings that say what's inside each box ---------- */
   const img = (src, cls = '') => `<img class="${cls}" src="${src}" alt="" width="40" height="40" loading="lazy" decoding="async">`;
   const ART = {
     products: () => `<span class="art-pair"><span class="art-chip a-bif">${img('assets/bifrost-mark.png')}</span><span class="art-chip a-cad">${img('assets/cadencely-mark.webp', 'round')}</span></span>`,
@@ -72,9 +59,8 @@
   let vw = innerWidth, vh = innerHeight;
   const last = CELLS.filter((c) => c.el).length - 1;
 
-  /* ---------- build a stage inside every gate ---------- */
   const G = gates.map((gate) => {
-    // which box is before this gate, and which comes after
+
     let from = -1, to = -1;
     CELLS.forEach((c, i) => {
       if (!c.el) return;
@@ -93,14 +79,14 @@
     dq.className = 'dq';
     CELLS.forEach((c, i) => {
       const cell = document.createElement(c.id ? 'a' : 'div');
-      // a sealed box stays black until you've been inside it; after that it stays open
+
       const tone = c.tone === 'sealed' ? (from >= i ? 'blue open' : 'dark sealed') : c.tone;
       cell.className = `dc tone-${tone}`;
       if (c.id) { cell.href = '#' + c.id; cell.tabIndex = -1; }
       cell.style.gridArea = `${c.at[1] < 0 ? 1 : 2} / ${c.at[0] < 0 ? 1 : 2}`;
       if (c.t) {
         cell.innerHTML = `<span class="dc-in">${ART[c.art] ? `<span class="dc-art">${ART[c.art]()}</span>` : ''}` +
-          `<span class="dc-n">${c.n}</span><span class="dc-t">${c.t}</span>${c.s ? `<span class="dc-s">${c.s}</span>` : ''}</span>`;
+          `<span class="dc-t">${c.t}</span>${c.s ? `<span class="dc-s">${c.s}</span>` : ''}</span>`;
       }
       dq.appendChild(cell);
     });
@@ -112,7 +98,7 @@
     stage.appendChild(tilt);
     const cap = document.createElement('p');
     cap.className = 'gate-cap';
-    cap.textContent = gate.dataset.cap || (kind === 'in' ? 'Scroll to step inside' : kind === 'out' ? "That's the whole 2×2." : `${CELLS[to].n} / 0${last + 1} · ${CELLS[to].t}`);
+    cap.textContent = gate.dataset.cap || (kind === 'in' ? 'Scroll to step inside' : kind === 'out' ? "That's the whole 2×2." : CELLS[to].t);
     stage.appendChild(cap);
     gate.appendChild(stage);
     if (kind === 'in') gate.classList.add('gate-in');
@@ -127,17 +113,15 @@
       const gap = Math.max(6, Q * 0.03);
       const c = (Q - gap) / 2;
       g.Q = Q;
-      g.d = (c + gap) / 2; // from the middle of the 2×2 to the middle of a cell
+      g.d = (c + gap) / 2;
       g.S = (Math.max(vw, vh) * 1.08) / c;
-      // halfway through a turn the 2×2 is a diamond, wider than a square: shrink enough to fit
+
       g.dip = clamp(1 - (Math.min(vw, vh) * 0.94) / (Q * Math.SQRT2), 0.07, 0.4);
       g.stage.style.setProperty('--q', Q + 'px');
       g.stage.style.setProperty('--g', gap + 'px');
     });
   }
 
-  /* ---------- the camera ---------- */
-  // zoom u: 0 = whole 2×2 in view, 1 = cell `ci` fills the screen
   function cam(g, th, ci, u, base = 1) {
     const r = (th * Math.PI) / 180, co = Math.cos(r), si = Math.sin(r);
     let tx = 0, ty = 0, s = base;
@@ -150,24 +134,23 @@
     return { th, s, tx, ty };
   }
 
-  // what each gate shows at progress p (0 → 1)
   function state(g, p) {
     let st;
     if (g.kind === 'in') {
-      // the logo as a diamond, squares up and turns to face the first box, then dives in
+
       const turn = seg(p, 0.1, 0.42), zin = seg(p, 0.42, 0.94);
       const end = g.to * 90;
-      // turned 45° the 2×2 is wider, so it starts smaller and grows as it squares up
+
       st = cam(g, 45 + (end - 45) * turn, g.to, zin, 0.72 + 0.28 * turn);
       st.cap = 1 - smooth(0.06, 0.2, p);
     } else if (g.kind === 'out') {
-      // back out of the last box, and turn the 2×2 back into the logo
+
       const zout = seg(p, 0.05, 0.42), turn = seg(p, 0.42, 0.78);
       const start = g.from * 90, end = Math.ceil((start + 1) / 360) * 360 + 45;
       st = cam(g, start + (end - start) * turn, g.from, 1 - zout, 1 - 0.28 * turn);
       st.cap = smooth(0.7, 0.86, p);
     } else {
-      // between two boxes: pull back, turn to the next one, dive in
+
       const a = g.from * 90, b = g.to * 90;
       const zout = seg(p, 0.05, 0.37), turn = seg(p, 0.37, 0.63), zin = seg(p, 0.63, 0.95);
       if (p < 0.37) st = cam(g, a, g.from, 1 - zout);
@@ -186,15 +169,14 @@
     g.dq.style.transform = `translate(${st.tx.toFixed(2)}px, ${st.ty.toFixed(2)}px) scale(${st.s.toFixed(4)}) rotate(${st.th.toFixed(3)}deg)`;
     g.stage.style.setProperty('--th', st.th.toFixed(3) + 'deg');
     g.stage.style.setProperty('--lab', (1 - smooth(1.35, 2.4, st.s)).toFixed(3));
-    // when the 2×2 stands as a diamond there's less room in each box, so the words shrink a little
+
     g.stage.style.setProperty('--ds', (1 - 0.2 * Math.abs(Math.sin((st.th * Math.PI) / 90))).toFixed(3));
-    // the dotted floor turns and grows more slowly than the 2×2, so it feels further away
+
     g.dots.style.transform = `rotate(${(st.th * 0.25).toFixed(2)}deg) scale(${(1 + (st.s - 1) * 0.12).toFixed(4)})`;
     g.cap.style.opacity = st.cap.toFixed(3);
     return st;
   }
 
-  /* ---------- the 2×2 leans toward the cursor ---------- */
   let tiltRaf = 0;
   const tiltLoop = () => {
     tiltRaf = 0;
@@ -216,7 +198,6 @@
     g.stage.addEventListener('pointerleave', () => { g.tx = 0; g.ty = 0; if (!tiltRaf) tiltRaf = requestAnimationFrame(tiltLoop); });
   });
 
-  /* ---------- a small 2×2 at the side that turns with you and says where you are ---------- */
   const hud = document.createElement('nav');
   hud.className = 'hud';
   hud.setAttribute('aria-label', 'Sections');
@@ -225,7 +206,7 @@
   const hcs = CELLS.map((c) => {
     const a = document.createElement(c.id ? 'a' : 'i');
     a.className = 'hc' + (c.id ? '' : ' hc-x');
-    if (c.id) { a.href = '#' + c.id; a.title = `${c.n} ${c.t}`; a.innerHTML = `<span class="sr">${c.n} ${c.t}</span>`; }
+    if (c.id) { a.href = '#' + c.id; a.title = c.t; a.innerHTML = `<span class="sr">${c.t}</span>`; }
     a.style.gridArea = `${c.at[1] < 0 ? 1 : 2} / ${c.at[0] < 0 ? 1 : 2}`;
     hq.appendChild(a);
     return a;
@@ -234,7 +215,6 @@
   if (last > 0) document.body.appendChild(hud);
   let hudKey = '';
 
-  /* ---------- the loop ---------- */
   let raf = 0;
   function frame() {
     raf = 0;

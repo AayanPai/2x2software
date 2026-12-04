@@ -1,7 +1,3 @@
-/* The "Next" section is built out of particles as you scroll into it.
-   The particles are sampled from the section's real layout, so when they land, the page swaps
-   in underneath and lines up exactly. Progress follows the scroll position, so they move as fast
-   as you scroll, and come apart again if you scroll back up. */
 (() => {
   const zone = document.getElementById('next');
   if (!zone || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -20,19 +16,18 @@
   const small = () => innerWidth < 700;
   let vw = 0, vh = 0, dpr = 1;
   let pinned = false, pinTop = 0, pinOff = 0, extra = 0;
-  // in the boxes layout the Next box tears open first; the particles wait for that
+
   const start = parseFloat(zone.dataset.forgeStart) || 0;
-  let buckets = [];          // [{ color, size, ps: Float32Array }], per particle: ox, oy, sx, sy, delay, curl, ex, ey, piece
-  let pieces = [], boxes = [], pp = [];  // the heading and each tile build on their own
+  let buckets = [];
+  let pieces = [], boxes = [], pp = [];
   let count = 0;
   let visible = false, raf = 0, forced = false, lastP = -1;
-  let px = -1e4, py = -1e4, pAge = 99; // pointer, for pushing particles about
+  let px = -1e4, py = -1e4, pAge = 99;
 
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-  const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10); // smootherstep
+  const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 
-  /* ---------- 1. draw the real layout into two offscreen layers ---------- */
   function paint(fine, coarse, W, H, rect) {
     const bodyBg = getComputedStyle(document.body).backgroundColor;
     const fc = fine.getContext('2d'), cc = coarse.getContext('2d');
@@ -46,7 +41,6 @@
     };
     const transparent = (c) => !c || c === 'transparent' || /rgba\([^)]*,\s*0\)$/.test(c);
 
-    // boxes: fills, borders, images
     page.querySelectorAll('*').forEach((el) => {
       if (!shown(el)) return;
       const cs = getComputedStyle(el);
@@ -75,7 +69,7 @@
         fc.strokeStyle = cs.borderTopColor; fc.lineWidth = Math.max(bw, 1.5);
         fc.beginPath(); fc.roundRect(x + bw / 2, y + bw / 2, w - bw, h - bw, Math.max(rad - bw / 2, 0)); fc.stroke();
       } else {
-        // single edges, like the line above each heading or the dashes under "Slot open"
+
         [['Top', y], ['Bottom', y + h]].forEach(([side, ly]) => {
           const sw = parseFloat(cs[`border${side}Width`]) || 0;
           if (!sw || cs[`border${side}Style`] === 'none' || transparent(cs[`border${side}Color`])) return;
@@ -87,7 +81,6 @@
       fc.setLineDash([]);
     });
 
-    // words, drawn where the browser actually put them
     const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT);
     const range = document.createRange();
     const hasSpacing = 'letterSpacing' in fc;
@@ -118,7 +111,6 @@
     }
   }
 
-  /* ---------- 2. turn the layers into particles ---------- */
   function sample(layer, W, H, step, fineLayer, map) {
     const data = layer.getContext('2d').getImageData(0, 0, W, H).data;
     let n = 0;
@@ -127,7 +119,7 @@
         const i = (y * W + x) * 4;
         const a = data[i + 3];
         if (a < 90) continue;
-        // a few shared colours keeps drawing fast
+
         const q = (v) => Math.min(255, Math.round(v / 24) * 24);
         const key = `${fineLayer ? 'f' : 'c'}${q(data[i])},${q(data[i + 1])},${q(data[i + 2])},${a > 200 ? 1 : 0.6}`;
         let b = map.get(key);
@@ -144,7 +136,6 @@
     dpr = Math.min(devicePixelRatio || 1, 2);
     cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
 
-    // pin the section in the middle of the screen while it builds, if it fits
     run.style.height = '0px';
     const h = pin.offsetHeight;
     pinned = h < vh - 90;
@@ -153,12 +144,11 @@
     zone.classList.toggle('pinned', pinned);
     pin.style.top = pinned ? pinTop + 'px' : '';
     run.style.height = extra + 'px';
-    // measure where the pin sits unstuck: the page may load already scrolled (reload, back button)
+
     pin.style.position = 'static';
     pinOff = pin.getBoundingClientRect().top - zone.getBoundingClientRect().top;
     pin.style.position = '';
 
-    // paint the layout with the page shown and still, then hide it again
     zone.classList.add('forge-measure');
     pieces = [...page.querySelectorAll(':scope > .head, .slots > .hub, .slots > .tile')];
     pieces.forEach((el) => { el.style.opacity = ''; });
@@ -184,7 +174,6 @@
     } while (n > cap && step < 9);
     const size = step - 1;
 
-    // give each particle somewhere to come from, and when to leave
     count = n;
     buckets = [...map.values()].sort((a, b) => a.fine - b.fine).map((b) => {
       const k = b.pts.length / 2, ps = new Float32Array(k * 9);
@@ -195,11 +184,11 @@
         if (pc < 0) pc = 0;
         const q = boxes[pc] || { x: 0, y: 0, w: W, h: H };
         ps[o] = ox; ps[o + 1] = oy;
-        ps[o + 2] = (Math.random() - 0.5) * vw * 0.9 + (ox - W / 2) * 0.4; // start, relative to target
+        ps[o + 2] = (Math.random() - 0.5) * vw * 0.9 + (ox - W / 2) * 0.4;
         ps[o + 3] = vh * (0.3 + Math.random() * 0.55);
-        ps[o + 4] = ((oy - q.y) / q.h) * 0.28 + ((ox - q.x) / q.w) * 0.1 + Math.random() * 0.14; // when it sets off
-        ps[o + 5] = (Math.random() - 0.5) * 140; // a little sideways drift on the way
-        ps[o + 6] = 0; ps[o + 7] = 0; // pushed by the pointer
+        ps[o + 4] = ((oy - q.y) / q.h) * 0.28 + ((ox - q.x) / q.w) * 0.1 + Math.random() * 0.14;
+        ps[o + 5] = (Math.random() - 0.5) * 140;
+        ps[o + 6] = 0; ps[o + 7] = 0;
         ps[o + 8] = pc;
       }
       return { color: b.color, size: b.fine ? Math.max(size * 0.78, 1.6) : 2, ps };
@@ -209,9 +198,6 @@
     frame();
   }
 
-  /* ---------- 3. scroll position → how built each piece is ---------- */
-  // If the section fits on screen it pins in place and builds as one piece while you scroll.
-  // If it's taller than the screen, each piece builds as it rises into view instead.
   function progress(by) {
     if (forced) return pieces.map(() => 1);
     if (pinned) {
@@ -263,11 +249,11 @@
       for (let o = 0; o < ps.length; o += 9) {
         const pc = ps[o + 8], p = now[pc];
         if (p <= 0 || p >= 1) continue;
-        const k = ease(clamp((p - ps[o + 4]) / (0.88 - ps[o + 4]), 0, 1)); // every particle has landed by 0.88
+        const k = ease(clamp((p - ps[o + 4]) / (0.88 - ps[o + 4]), 0, 1));
         const inv = 1 - k;
         let x = bx + ps[o] + ps[o + 2] * inv + ps[o + 5] * Math.sin(k * Math.PI);
         let y = by + ps[o + 1] + ps[o + 3] * inv;
-        // the pointer nudges particles out of the way, and they drift back
+
         const dx = x - px, dy = y - py, d2 = dx * dx + dy * dy;
         if (d2 < R2) {
           const d = Math.sqrt(d2) || 1;
@@ -288,7 +274,6 @@
   }
   const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
 
-  /* ---------- wiring ---------- */
   new IntersectionObserver((es) => {
     visible = es[0].isIntersecting;
     if (visible) ask();
@@ -300,7 +285,6 @@
   addEventListener('pointerdown', (e) => { px = e.clientX; py = e.clientY; pAge = 0; if (visible) ask(); }, { passive: true });
   document.addEventListener('pointerleave', () => { px = py = -1e4; });
 
-  // keyboard users land on a finished section, never a half-built one
   zone.addEventListener('focusin', () => { forced = true; ask(); });
   zone.addEventListener('focusout', (e) => { if (!zone.contains(e.relatedTarget)) { forced = false; ask(); } });
 
@@ -308,7 +292,7 @@
   const rebuild = () => { clearTimeout(rt); rt = setTimeout(build, 180); };
   let lastW = innerWidth;
   addEventListener('resize', () => {
-    // phones fire resize when the address bar slides; only rebuild on a real width change or a big height change
+
     if (innerWidth !== lastW || Math.abs(innerHeight - vh) > 120) { lastW = innerWidth; rebuild(); }
   });
   new MutationObserver(rebuild).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -317,5 +301,5 @@
 
   const go = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(build);
   if (document.readyState === 'complete') go(); else addEventListener('load', go);
-  build(); // a first pass straight away so nothing flashes, refined once fonts and images are in
+  build();
 })();

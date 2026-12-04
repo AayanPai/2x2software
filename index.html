@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=56">
+  <link rel="stylesheet" href="style.css?v=61">
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -49,7 +49,6 @@
 
 <main id="top">
 
-  <!-- HERO: the words, and the whole site as a 2×2 -->
   <section class="hero wrap">
     <div class="hero-copy">
       <p class="tag"><i class="dot"></i> A small studio. Our own software.</p>
@@ -57,14 +56,13 @@
         <span class="line"><span>We make software</span></span>
         <span class="line muted"><span>people come back to.<i class="caret" aria-hidden="true"></i></span></span>
       </h1>
-      <p class="lede reveal">We build what we wish existed. Sweat the details. Ship it. Then see what people do with it.</p>
+      <p class="lede reveal">We build the apps we wanted and couldn't find, put them out early, and keep working on them.</p>
       <div class="actions reveal">
         <a class="btn btn-solid" href="#work">See our work <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#studio">Say hello</a>
       </div>
     </div>
 
-    <!-- the logo, made big: four diamonds, our two products where the 2s sit -->
     <nav class="dia reveal" aria-label="Our products">
       <div class="dia-quad">
         <span class="tile dia-empty p-top" aria-hidden="true"></span>
@@ -90,14 +88,12 @@
     </nav>
   </section>
 
-  <!-- the dive: scrolling takes you inside the 2×2, one box at a time -->
   <div class="gate" aria-hidden="true"></div>
 
-  <!-- 01 WORK -->
   <section class="box box-work" id="work" data-spy="work" data-box="Work" data-box-s="Bifrost and Cadencely" data-box-tone="dark" data-box-art="products">
    <div class="wrap">
     <div class="head reveal">
-      <p class="eyebrow"><span class="idx">01</span>Work</p>
+      <p class="eyebrow">Work</p>
       <div>
         <h2 class="h-lg">Things we've made.<br><span>Try them. Tell us what's off.</span></h2>
       </div>
@@ -112,12 +108,10 @@
       </button>
     </div>
 
-    <!-- Bifrost -->
     <div class="product reveal" id="bifrost" role="tabpanel" aria-labelledby="tab-bifrost">
       <div class="product-head">
         <img class="b-mark" src="assets/bifrost-mark.png" alt="Bifrost logo" width="56" height="56">
         <div>
-          <p class="eyebrow light">Product 001</p>
           <h2 class="h-lg">Bifrost.<br><span>Your gaming life, in one place.</span></h2>
         </div>
         <span class="pill"><i class="dot"></i> Public beta</span>
@@ -143,15 +137,15 @@
         </div>
 
         <div class="feats" id="feats" role="tablist" aria-label="Bifrost features">
-          <button class="feat on" type="button" role="tab" aria-selected="true" data-note="Every game, your verdict. Picks for you the moment you open it."><span class="n">01</span><span class="t">Home</span><i class="bar"></i></button>
-          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Liked something? Here's what to play next, and what everyone rates highest."><span class="n">02</span><span class="t">For you</span><i class="bar"></i></button>
-          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Can't decide? Spin for it, by genre, playtime, difficulty or price."><span class="n">03</span><span class="t">Spin</span><i class="bar"></i></button>
-          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Every game gets a page. Add it, list it, wishlist it, and say how hyped you are."><span class="n">04</span><span class="t">Games</span><i class="bar"></i></button>
-          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Will your PC handle it? Bifrost checks your rig and gives you a straight answer."><span class="n">05</span><span class="t">Can I run it?</span><i class="bar"></i></button>
-          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Your top five, your platforms and everything you've played, on the record."><span class="n">06</span><span class="t">Profile</span><i class="bar"></i></button>
-          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Compare taste with another player and find games to play together."><span class="n">07</span><span class="t">Blend</span><i class="bar"></i></button>
-          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Your genres, your ratings and your recent decisions, turned into a picture of your taste."><span class="n">08</span><span class="t">Taste</span><i class="bar"></i></button>
-          <button class="feat" type="button" role="tab" aria-selected="false" data-note="How long your backlog really is, when you'd finish it, and one to start tonight."><span class="n">09</span><span class="t">Backlog</span><i class="bar"></i></button>
+          <button class="feat on" type="button" role="tab" aria-selected="true" data-note="Every game, your verdict. Picks for you the moment you open it."><span class="t">Home</span><i class="bar"></i></button>
+          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Liked something? Here's what to play next, and what everyone rates highest."><span class="t">For you</span><i class="bar"></i></button>
+          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Can't decide? Spin for it, by genre, playtime, difficulty or price."><span class="t">Spin</span><i class="bar"></i></button>
+          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Every game gets a page. Add it, list it, wishlist it, and say how hyped you are."><span class="t">Games</span><i class="bar"></i></button>
+          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Will your PC handle it? Bifrost checks your rig and gives you a straight answer."><span class="t">Can I run it?</span><i class="bar"></i></button>
+          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Your top five, your platforms and everything you've played, on the record."><span class="t">Profile</span><i class="bar"></i></button>
+          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Compare taste with another player and find games to play together."><span class="t">Blend</span><i class="bar"></i></button>
+          <button class="feat" type="button" role="tab" aria-selected="false" data-note="Your genres, your ratings and your recent decisions, turned into a picture of your taste."><span class="t">Taste</span><i class="bar"></i></button>
+          <button class="feat" type="button" role="tab" aria-selected="false" data-note="How long your backlog really is, when you'd finish it, and one to start tonight."><span class="t">Backlog</span><i class="bar"></i></button>
         </div>
         <p class="feat-note" id="feat-note" aria-live="polite">Every game, your verdict. Picks for you the moment you open it.</p>
       </div>
@@ -162,13 +156,12 @@
       </div>
     </div>
 
-    <!-- Cadencely -->
     <div class="product cad-prod" id="cadencely" role="tabpanel" aria-labelledby="tab-cadencely" hidden>
       <a class="cad-art" href="cadencely.html" aria-label="Cadencely">
         <div class="cad-logo big"><img src="assets/cadencely-logo.webp" alt="Cadencely" loading="lazy"></div>
       </a>
       <div>
-        <p class="eyebrow light">Product 002 · Coming soon</p>
+        <p class="eyebrow light">Coming soon</p>
         <h2 class="h-lg">Cadencely.<br><span>Your posts, made and published on time.</span></h2>
         <p class="cad-copy">We plan, design and publish posts and reels for your brand. Pick a plan. Tell us about your business. Your feed stays alive while you run it.</p>
         <ul class="plans-mini" aria-label="Plans">
@@ -184,13 +177,12 @@
 
   <div class="gate" aria-hidden="true"></div>
 
-  <!-- 02 METHOD -->
   <section class="box box-method" id="method" data-spy="method" data-box="Method" data-box-s="How we decide what to build" data-box-tone="panel" data-box-art="matrix">
-   <canvas class="warp" aria-hidden="true"></canvas><div class="rift" data-rift="cross" aria-hidden="true"></div>
+   <canvas class="warp" aria-hidden="true"></canvas><canvas class="cells" aria-hidden="true"></canvas>
    <div class="wrap">
     <span id="idea" class="anchor" aria-hidden="true"></span>
     <div class="head reveal">
-      <p class="eyebrow"><span class="idx">02</span>Method</p>
+      <p class="eyebrow">Method</p>
       <div>
         <h2 class="h-lg">Two questions<br><span>before we build anything.</span></h2>
         <p class="body"><strong>Is it worth it? Is it a lot of work?</strong> Where an idea lands on this grid decides what happens next. Pick one, or drag the dot anywhere.</p>
@@ -239,10 +231,10 @@
     <span id="how" class="anchor" aria-hidden="true"></span>
     <h3 class="rail-h reveal">Then four steps. <span>No skipping.</span></h3>
     <ol class="rail reveal">
-      <li><span class="rail-n">01</span><h4>Start with an idea</h4><p>A problem we noticed, or a cool idea we can't shake. Either way, it has to be worth building.</p></li>
-      <li><span class="rail-n">02</span><h4>Keep it simple</h4><p>Build the smallest version that makes the idea real. Then sand it down until it feels obvious.</p></li>
-      <li><span class="rail-n">03</span><h4>Ship it early</h4><p>Put it in front of real people before it's perfect. They teach us more than planning ever will.</p></li>
-      <li><span class="rail-n">04</span><h4>Keep improving</h4><p>Fix what's rough. Build on what works. A launch isn't the finish line. It's the start.</p></li>
+      <li><span class="rail-n" aria-hidden="true"></span><h4>Start with an idea</h4><p>A problem we noticed, or a cool idea we can't shake. Either way, it has to be worth building.</p></li>
+      <li><span class="rail-n" aria-hidden="true"></span><h4>Keep it simple</h4><p>Build the smallest version that works, then cut anything that gets in the way.</p></li>
+      <li><span class="rail-n" aria-hidden="true"></span><h4>Ship it early</h4><p>Put it in front of real people before it's perfect, and listen to what they say.</p></li>
+      <li><span class="rail-n" aria-hidden="true"></span><h4>Keep improving</h4><p>Fix what's rough and build on what works. Most of the work happens after launch.</p></li>
     </ol>
 
     <div class="maker-cta reveal">
@@ -258,14 +250,13 @@
 
   <div class="gate" aria-hidden="true"></div>
 
-  <!-- 03 NEXT: the four slots, as a 2×2 -->
   <section class="box box-next forge" id="next" data-spy="next" data-forge-start=".32" data-box="Next" data-box-s="Two of four slots taken" data-box-tone="sealed" data-box-art="slots">
    <div class="portal" aria-hidden="true"></div><i class="portal-ring" aria-hidden="true" data-hint="scroll to open"></i>
    <div class="wrap">
     <div class="forge-pin">
     <div class="next">
       <div class="head">
-        <p class="eyebrow"><span class="idx">03</span>Next</p>
+        <p class="eyebrow">Next</p>
         <div>
           <h2 class="h-lg">Two products so far.<br><span>More coming.</span></h2>
           <p class="body">Four slots. Two are taken. Tap an open one. We won't tell you much.</p>
@@ -274,7 +265,7 @@
 
       <div class="quad slots">
         <a class="tile slot filled t-bif" href="#bifrost">
-          <span class="tile-top"><span class="n">001</span><span class="st">Live</span></span>
+          <span class="tile-top"><span class="st">Live</span></span>
           <span class="tile-foot">
             <img class="tile-ic" src="assets/bifrost-mark.png" alt="" width="40" height="40">
             <span class="tile-name">Bifrost</span>
@@ -282,19 +273,19 @@
           </span>
         </a>
         <a class="tile slot filled t-cad" href="cadencely.html">
-          <span class="tile-top"><span class="n">002</span><span class="st">Soon</span></span>
+          <span class="tile-top"><span class="st">Soon</span></span>
           <span class="tile-foot">
             <img class="tile-ic round" src="assets/cadencely-mark.webp" alt="" width="40" height="40">
             <span class="tile-name">Cadencely</span>
             <span class="tile-sub">Social media content, on subscription.</span>
           </span>
         </a>
-        <button class="tile slot open" type="button" aria-label="Slot 003, open">
-          <span class="tile-top"><span class="n">003</span></span>
+        <button class="tile slot open" type="button" aria-label="Open slot">
+          <span class="tile-top"></span>
           <span class="face">Slot open</span><span class="back">Not telling yet.</span>
         </button>
-        <button class="tile slot open" type="button" aria-label="Slot 004, open">
-          <span class="tile-top"><span class="n">004</span></span>
+        <button class="tile slot open" type="button" aria-label="Open slot">
+          <span class="tile-top"></span>
           <span class="face">Slot open</span><span class="back">Ask us later.</span>
         </button>
         <span class="hub hub-more" aria-hidden="true"><i class="dot"></i></span>
@@ -307,16 +298,13 @@
 
   <div class="gate" aria-hidden="true"></div>
 
-  <!-- 04 STUDIO -->
   <section class="box box-studio" id="studio" data-spy="studio" data-box="Studio" data-box-s="Who we are. Say hello." data-box-tone="surface" data-box-art="hello">
-   <!-- Two founders, one handshake: an original silhouette scene. It comes up to fill the screen,
-        zooms into the hands as you scroll, and the page opens inside the handshake (fx.js) -->
    <div class="shake">
     <div class="shake-stage">
      <div class="shake-page">
       <div class="wrap">
        <div class="head reveal">
-         <p class="eyebrow"><span class="idx">04</span>Studio</p>
+         <p class="eyebrow">Studio</p>
          <div>
            <h2 class="h-lg">Two founders.<br><span>One small studio.</span></h2>
            <p class="body">We build our own products, put them in front of people early, and keep looking after them once they're out.</p>
@@ -367,8 +355,8 @@
          <circle class="m" cx="336" cy="194" r="16"/>
          <path class="cf-f" d="M330 222l7 15 7-15z"/>
          <path class="m" d="M335.5 225h3l1.5 21-3 5-3-5z"/>
-         <path class="mk" d="M356 238 376 278l18 20"/>
-         <path class="cf" d="M385.6 287.6l4 4.5"/>
+         <path class="mk fa" d="M356 238 376 278l18 20"/>
+         <path class="cf cu" d="M385.6 287.6l4 4.5"/>
          <path class="dt" d="M324 188c3-7 8-10 13-10 6 0 11 3 13 8M331 222l7 40 7-40M312 292h13M349 297h12M338 300v38M325 346l1 100M347 346l-1 100M362 252l14 26M306 250l-2 30M350 452h12M313 453h10"/>
          <circle class="dt-f" cx="339" cy="270" r="1.3"/><circle class="dt-f" cx="339" cy="284" r="1.3"/>
          <path class="dt" d="M346 191c2 0 3 2 3 4s-1 4-3 4"/>
@@ -383,8 +371,8 @@
          <circle class="m" cx="336" cy="194" r="16"/>
          <path class="cf-f" d="M330 222l7 15 7-15z"/>
          <path class="m" d="M335.5 225h3l1.5 21-3 5-3-5z"/>
-         <path class="mk" d="M356 238 376 278l18 20"/>
-         <path class="cf" d="M385.6 287.6l4 4.5"/>
+         <path class="mk fa" d="M356 238 376 278l18 20"/>
+         <path class="cf cu" d="M385.6 287.6l4 4.5"/>
          <path class="dt" d="M324 188c3-7 8-10 13-10 6 0 11 3 13 8M331 222l7 40 7-40M312 292h13M349 297h12M338 300v38M325 346l1 100M347 346l-1 100M362 252l14 26M306 250l-2 30M350 452h12M313 453h10"/>
          <circle class="dt-f" cx="339" cy="270" r="1.3"/><circle class="dt-f" cx="339" cy="284" r="1.3"/>
          <path class="dt" d="M346 191c2 0 3 2 3 4s-1 4-3 4"/>
@@ -404,22 +392,18 @@
          <path class="fl" d="M496 442c12-14 2-28 10-44-12 8-16 18-18 26-4-10-2-20-8-28-4 16-2 32 16 46z"/>
          <path class="fl f2" d="M494 432c6-8 1-16 5-24-6 5-8 10-9 14-2-5-1-10-4-14-2 9 0 18 8 24z"/>
         </g>
-        <text class="lb" x="340" y="152" text-anchor="middle">founder 01</text>
-        <text class="lb" x="446" y="128" text-anchor="middle">founder 02</text>
        </svg>
-       <figcaption class="shake-tag">fig. 01 · the handshake</figcaption>
       </figure>
      </div>
      <div class="shake-cap" aria-hidden="true">
       <p class="sc on">Two founders.</p>
       <p class="sc">One handshake.</p>
-      <p class="sc">Everything starts here.</p>
+      <p class="sc">Meet the studio.</p>
      </div>
     </div>
    </div>
 
    <div class="wrap">
-    <!-- The founders go here once their photos and answers arrive. -->
     <div class="people" id="people" hidden></div>
 
     <div class="studio">
@@ -431,7 +415,7 @@
       </ul>
       <div class="hello reveal">
         <span class="pill"><i class="dot"></i> Say hello</span>
-        <p class="hello-lede">Feedback on Bifrost, questions about Cadencely, or an idea for slot 003.</p>
+        <p class="hello-lede">Feedback on Bifrost, questions about Cadencely, or an idea for one of the open slots.</p>
         <a class="hello-mail" href="mailto:2x2software.com@gmail.com">2x2software.com@gmail.com</a>
         <div class="hello-actions">
           <button class="btn btn-light" id="copy-mail" type="button" data-mail="2x2software.com@gmail.com">Copy email</button>
@@ -461,17 +445,17 @@
     </nav>
   </div>
   <div class="foot-bot">
-    <span>© 2026 2×2 Software. Made with care, one release at a time.</span>
+    <span>© 2026 2×2 Software</span>
     <a class="up" href="#top">Back to top ↑</a>
   </div>
 </footer>
 
-<script src="shell.js?v=7"></script>
-<script src="cmd.js?v=3"></script>
-<script src="lightbox.js?v=2"></script>
-<script src="script.js?v=10"></script>
-<script src="forge.js?v=4"></script>
-<script src="dive.js?v=7"></script>
-<script src="fx.js?v=5"></script>
+<script src="shell.js?v=10"></script>
+<script src="cmd.js?v=4"></script>
+<script src="lightbox.js?v=3"></script>
+<script src="script.js?v=11"></script>
+<script src="forge.js?v=5"></script>
+<script src="dive.js?v=9"></script>
+<script src="fx.js?v=7"></script>
 </body>
 </html>

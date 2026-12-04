@@ -1,14 +1,10 @@
-/* The 2×2 Maker: sort anything into four boxes, then download it or share a link.
-   Everything stays in the browser. The board is saved in localStorage and a share
-   link carries the board inside the link's #fragment, which never reaches a server. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const MAX = 24, KEY = '2x2-maker';
-  const QS = ['hl', 'hh', 'll', 'lh']; // top-left, top-right, bottom-left, bottom-right
+  const QS = ['hl', 'hh', 'll', 'lh'];
 
-  /* templates: one for the studio, one for each product */
   const PRESETS = {
     build: {
       by: '2×2 Software', t: 'Should we build it?',
@@ -44,7 +40,6 @@
   const fields = $$('[data-f]');
   let S, statusTimer;
 
-  /* ---------- state ---------- */
   const fromPreset = (p) => {
     const P = PRESETS[p];
     return { p, t: P.t, x: [...P.x], y: [...P.y], q: { ...P.q }, ex: P.ex.length > 0, i: P.ex.map(([t, x, y]) => ({ t, x, y })) };
@@ -102,7 +97,6 @@
     statusTimer = setTimeout(() => { status.textContent = ''; }, undo ? 8000 : 4000);
   }
 
-  /* ---------- render ---------- */
   const quadOf = (it) => (it.y >= 50 ? 'h' : 'l') + (it.x >= 50 ? 'h' : 'l');
   const label = (v, d) => v.trim() || d;
 
@@ -122,7 +116,6 @@
     $('#mk-from').textContent = PRESETS[S.p].from;
   }
 
-  // keep a pill fully inside the board, even when it sits right at an edge
   function place(el, it) {
     const W = board.clientWidth, H = board.clientHeight, w = el.offsetWidth, h = el.offsetHeight;
     el.style.left = clamp((it.x / 100) * W, w / 2 + 6, W - w / 2 - 6) + 'px';
@@ -189,7 +182,6 @@
   const render = () => { renderLabels(); renderItems(); };
   const commit = () => { save(); render(); };
 
-  /* ---------- editing ---------- */
   function remove(n) {
     const before = JSON.stringify(S);
     const [it] = S.i.splice(n, 1);
@@ -203,7 +195,7 @@
     if (!t) { inp.focus(); return; }
     if (S.ex) { S.i = []; S.ex = false; }
     if (S.i.length >= MAX) { say(`That's ${MAX}. A 2×2 works best with fewer things on it.`); return; }
-    // drop new items near the middle, nudged so they don't stack exactly
+
     const k = S.i.length;
     S.i.push({ t: t.slice(0, 40), x: clamp(50 + ((k * 37) % 30) - 15, 6, 94), y: clamp(50 + ((k * 23) % 26) - 13, 6, 94) });
     inp.value = '';
@@ -234,7 +226,6 @@
     renderSummary();
   }));
 
-  /* ---------- dragging ---------- */
   let drag = null;
   const posOf = (e) => {
     const r = board.getBoundingClientRect();
@@ -288,7 +279,6 @@
     $$('.it', board)[n].focus({ preventScroll: true });
   });
 
-  /* ---------- clear, share ---------- */
   $('#mk-clear').addEventListener('click', () => {
     if (!S.i.length) { say('The board is already empty.'); return; }
     const before = JSON.stringify(S);
@@ -307,7 +297,6 @@
     }
   });
 
-  /* ---------- download as an image ---------- */
   const mark = new Image();
   mark.src = 'assets/2x2-mark.png';
 
@@ -334,13 +323,11 @@
     const ctx = c.getContext('2d');
     ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
 
-    // title
     ctx.fillStyle = MUTED; ctx.font = `500 26px ${M}`;
     ctx.fillText((PRESETS[S.p].by ? PRESETS[S.p].by.toUpperCase() + ' TEMPLATE' : 'A 2×2'), gx, 150);
     ctx.fillStyle = INK; ctx.font = `700 76px ${F}`;
     ctx.fillText(fit(ctx, label(S.t, 'My 2×2'), W - gx - 120), gx, 236);
 
-    // grid
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
     if (ctx.roundRect) ctx.roundRect(gx, gy, G, G, 36); else ctx.rect(gx, gy, G, G);
@@ -352,7 +339,6 @@
     if (ctx.roundRect) ctx.roundRect(gx, gy, G, G, 36); else ctx.rect(gx, gy, G, G);
     ctx.stroke();
 
-    // box names
     ctx.font = `700 34px ${F}`; ctx.fillStyle = INK;
     const pad = 36, half = G / 2;
     ctx.fillText(fit(ctx, S.q.hl, half - pad * 2), gx + pad, gy + pad + 30);
@@ -360,7 +346,6 @@
     ctx.fillText(fit(ctx, S.q.ll, half - pad * 2), gx + pad, gy + G - pad);
     ctx.fillText(fit(ctx, S.q.lh, half - pad * 2), gx + half + pad, gy + G - pad);
 
-    // axes
     ctx.fillStyle = INK; ctx.font = `500 26px ${M}`;
     ctx.fillText(('← ' + label(S.x[0], 'Low')).toUpperCase(), gx, gy + G + 60);
     const xr = (label(S.x[1], 'High') + ' →').toUpperCase();
@@ -373,7 +358,6 @@
     ctx.fillText(label(S.y[0], 'Low').toUpperCase(), -G, 0);
     ctx.restore();
 
-    // items
     ctx.font = `600 28px ${F}`;
     S.i.forEach((it) => {
       const t = fit(ctx, it.t, 440);
@@ -385,7 +369,6 @@
       ctx.fillStyle = '#ffffff'; ctx.fillText(t, x + 50, y + h / 2 + 10);
     });
 
-    // footer: the brand
     const fy = H - 110;
     ctx.strokeStyle = INK; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(gx, fy - 50); ctx.lineTo(gx + G, fy - 50); ctx.stroke();
@@ -410,7 +393,6 @@
     }, 'image/png');
   });
 
-  /* ---------- start ---------- */
   S = load();
   save();
   render();

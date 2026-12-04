@@ -1,17 +1,3 @@
-/* =========================================================
-   2×2 Software — one stylesheet for every page.
-
-   Map      a slim top bar (brand, search, theme) and a dock at
-            the bottom for the five places: Work, Method, Next,
-            Maker, Studio. The hero is the whole site as a 2×2.
-   Shape    capsules for anything you press, big soft tiles for
-            anything that holds content, 2×2 wherever it fits.
-   Colour   paper, ink, black panels and one blue. No gradients.
-   Type     system sans (SF on Apple, Inter elsewhere) and a mono
-            for numbers and labels. Bifrost and Cadencely keep
-            their own typefaces in their own sections.
-   ========================================================= */
-
 :root {
   --bg: #f4f4f1;
   --surface: #ffffff;
@@ -21,7 +7,7 @@
   --line: #e0e0da;
   --line-2: #c9c9c2;
   --blue: #168bff;
-  /* the page's own colours, kept under fixed names so a box can re-colour its insides */
+
   --tone-paper: #f4f4f1; --tone-surface: #ffffff; --tone-panel: #e9e9e4;
 
   --black: #000000;
@@ -69,7 +55,6 @@
   }
 }
 
-/* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
@@ -91,7 +76,6 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .anchor { display: block; position: relative; top: -96px; }
 
-/* mono labels: indexes, steps, anything numeric */
 .idx, .n, .step, .axis, .fm-h, .readout-idea, .facts span, .spec span, .coords dt, .cmd-g, .pill, .soon, .st, .seg-s, .rail-n, .screen-bar span {
   font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase;
 }
@@ -100,7 +84,6 @@ kbd {
   padding: 3px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted);
 }
 
-/* ---------- top bar: two black capsules ---------- */
 .top {
   position: fixed; z-index: 30; top: 12px; left: 50%;
   width: min(1180px, 100% - var(--gutter) * 2);
@@ -139,7 +122,6 @@ kbd {
 .top .back { display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border: 1px solid #333; border-radius: 999px; font-size: 13px; font-weight: 500; color: #e5e5e5; transition: border-color .25s; }
 .top .back:hover { border-color: #fff; }
 
-/* ---------- dock: the five places, always in reach ---------- */
 .dock {
   position: fixed; z-index: 30; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%;
   transform: translateX(-50%);
@@ -162,7 +144,6 @@ kbd {
 }
 .dock.has-on .dk-ind { opacity: 1; }
 
-/* ---------- buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   padding: 13px 22px; border-radius: 999px;
@@ -184,7 +165,6 @@ kbd {
 .btn-static { border-color: var(--line); color: var(--muted); cursor: default; }
 .btn-static:active { transform: none; }
 
-/* ---------- type ---------- */
 .h-xl, .h-lg, h3, h4 { font-family: var(--display); font-weight: 700; }
 .h-xl { font-size: clamp(42px, 7vw, 92px); line-height: 1; letter-spacing: -.045em; }
 .h-lg { font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; letter-spacing: -.038em; }
@@ -214,7 +194,6 @@ kbd {
   padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px;
 }
 
-/* ---------- section heads ---------- */
 .section { padding-top: clamp(104px, 13vw, 184px); }
 .head {
   display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 14px 32px;
@@ -224,7 +203,6 @@ kbd {
 .head .eyebrow { margin: 6px 0 0; align-self: start; }
 .head .h-lg { max-width: 16em; }
 
-/* ---------- the 2×2 tile grid (hero index and next slots) ---------- */
 .quad {
   position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
   gap: var(--gap); aspect-ratio: 1; width: 100%;
@@ -258,7 +236,6 @@ a.t-bif:hover, a.t-cad:hover { border-color: #5a5e68; }
 .t-cad .tile-name { font-family: "Inter", var(--display); }
 .t-meth { background: var(--panel); border-color: transparent; }
 
-/* the piece in the middle where the four meet */
 .hub {
   position: absolute; z-index: 2; left: 50%; top: 50%;
   width: 78px; height: 78px; margin: -39px 0 0 -39px; border-radius: 50%;
@@ -271,7 +248,6 @@ button.hub { cursor: pointer; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hub img { filter: invert(1); } }
 .hub-more .dot { width: 14px; height: 14px; }
 
-/* ---------- hero ---------- */
 .hero {
   display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: center;
   gap: clamp(32px, 5vw, 72px);
@@ -279,8 +255,7 @@ button.hub { cursor: pointer; }
   padding: clamp(120px, 17vh, 160px) 0 clamp(56px, 8vw, 96px);
 }
 .hero .h-xl { font-size: clamp(40px, 4.9vw, 72px); }
-/* the hero diamond: the 2×2 turned 45°, like the logo. Bifrost and Cadencely
-   sit where the logo has its 2s; top and bottom are empty outlines. */
+
 .dia { position: relative; width: 100%; max-width: 560px; aspect-ratio: 1; justify-self: end; }
 .dia-quad {
   position: absolute; left: 14.645%; top: 14.645%; width: 70.71%; height: 70.71%;
@@ -302,7 +277,7 @@ button.hub { cursor: pointer; }
 }
 .dia .tile-ic { width: 46px; height: 46px; margin: 0 0 2px; }
 .dia .tile-name { font-size: clamp(20px, 2.1vw, 27px); }
-/* it turns into place as it appears; the words stay upright the whole way */
+
 .js .dia:not(.in) .dia-quad { transform: rotate(0deg) scale(.86); opacity: 0; }
 .js .dia:not(.in) .tile-in { transform: rotate(0deg); }
 .line { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
@@ -311,7 +286,6 @@ button.hub { cursor: pointer; }
 .js .line:nth-child(2) > span { animation-delay: .12s; }
 @keyframes rise { to { transform: none; } }
 
-/* the headline types itself out, with a blue cursor */
 .caret {
   display: inline-block; width: .075em; height: .8em; margin-left: .06em; vertical-align: -.05em;
   background: var(--blue); border-radius: 999px; animation: blink 1.15s steps(1) infinite;
@@ -322,7 +296,6 @@ button.hub { cursor: pointer; }
 .type .ch.on { visibility: visible; }
 .type.typing .caret { animation: none; }
 
-/* ---------- 01 work: product switcher ---------- */
 .seg {
   display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 14px; max-width: 100%; overflow-x: auto;
   border-radius: 999px; background: var(--panel); scrollbar-width: none;
@@ -341,7 +314,6 @@ button.hub { cursor: pointer; }
 .enter { animation: enter .55s var(--ease); }
 @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
 
-/* product panels */
 .product {
   background: var(--black); color: var(--on-black);
   border: 1px solid var(--on-black-line); border-radius: var(--r-l);
@@ -390,7 +362,6 @@ button.hub { cursor: pointer; }
 .feat-note { color: #9a9ea8; min-height: 3.2em; max-width: 40em; transition: opacity .25s; }
 .feat-note.swap { opacity: 0; }
 
-/* Bifrost keeps its own type: Chakra Petch, Manrope, JetBrains Mono */
 #bifrost { font-family: "Manrope", var(--sans); }
 #bifrost .h-lg, #bifrost .feat .t { font-family: "Chakra Petch", var(--sans); font-weight: 600; letter-spacing: -.01em; }
 #bifrost .h-lg { line-height: 1.08; }
@@ -398,7 +369,6 @@ button.hub { cursor: pointer; }
 #bifrost .eyebrow { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 #bifrost .btn-light { font-family: "Chakra Petch", var(--sans); font-weight: 600; letter-spacing: .02em; }
 
-/* Cadencely panel */
 .cad-prod { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4.5vw, 72px); align-items: center; }
 .cad-art {
   display: grid; place-items: center; aspect-ratio: 1; padding: 28px;
@@ -411,7 +381,6 @@ button.hub { cursor: pointer; }
 .plans-mini li { padding: 8px 14px; border: 1px solid #333; border-radius: 999px; font-size: 14px; font-weight: 600; }
 .plans-mini span { color: var(--on-black-muted); font-weight: 500; margin-right: 4px; }
 
-/* Cadencely keeps its own type: Inter, with Instrument Serif italics */
 .cad-page, #cadencely { font-family: "Inter", system-ui, sans-serif; }
 .cad-page .h-xl, .cad-page .h-lg, .cad-page h3, .cad-page .price strong, #cadencely .h-lg { font-family: "Inter", system-ui, sans-serif; }
 .cad-page .h-lg span, .cad-page .muted, #cadencely .h-lg span {
@@ -424,7 +393,6 @@ button.hub { cursor: pointer; }
 .cad-logo.big { width: min(100%, 520px); margin: 0; }
 .cad-banner { background: var(--black); border: 1px solid var(--on-black-line); border-radius: var(--r-l); padding: clamp(28px, 6vw, 64px); margin: 4px 0 40px; display: flex; justify-content: center; }
 
-/* ---------- 02 method: the sorter ---------- */
 .sorter {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center;
   padding: clamp(20px, 4.5vw, 60px);
@@ -496,7 +464,6 @@ button.hub { cursor: pointer; }
   font: 500 11px var(--mono); letter-spacing: .04em; white-space: nowrap; pointer-events: none;
 }
 
-/* the four steps, on a line that draws itself */
 .rail-h { margin: clamp(64px, 8vw, 104px) 0 28px; font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -.035em; line-height: 1.15; }
 .rail-h span { color: var(--muted); }
 .rail { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
@@ -504,11 +471,10 @@ button.hub { cursor: pointer; }
 .rail::before { right: 0; background: var(--line-2); }
 .rail::after { width: 0; background: var(--blue); transition: width 1.8s var(--ease) .3s; }
 .rail.in::after { width: 100%; }
-.rail li { position: relative; padding-top: 52px; }
+.rail li { position: relative; padding-top: 40px; }
 .rail-n {
-  position: absolute; top: 0; left: 0; height: 31px; padding: 0 12px;
-  display: inline-flex; align-items: center; border: 1px solid var(--line-2); border-radius: 999px;
-  background: var(--bg); color: var(--ink); font-variant-numeric: tabular-nums;
+  position: absolute; top: 9px; left: 0; width: 13px; height: 13px;
+  border: 1.5px solid var(--blue); border-radius: 50%; background: var(--bg);
 }
 .rail h4 { font-size: 20px; letter-spacing: -.025em; line-height: 1.2; }
 .rail p { color: var(--muted); margin-top: 8px; font-size: 15.5px; }
@@ -522,7 +488,6 @@ button.hub { cursor: pointer; }
 .maker-cta h3 { font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -.03em; line-height: 1.15; }
 .maker-cta p { color: var(--on-black-muted); margin-top: 6px; max-width: 34em; }
 
-/* ---------- 03 next: four slots as a 2×2 ---------- */
 .next { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
 .next .head { grid-template-columns: 1fr; position: sticky; top: 110px; margin: 0; }
 .next .head .eyebrow { margin: 0; }
@@ -545,7 +510,6 @@ button.hub { cursor: pointer; }
 .slot.filled:hover .tile-ic { transform: rotate(-8deg) scale(1.08); }
 .slots .tile-ic { transition: transform .6s var(--ease); }
 
-/* ---------- 04 studio ---------- */
 .studio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); }
 .spec {
   list-style: none; margin: 0; padding: clamp(20px, 3vw, 36px);
@@ -570,7 +534,6 @@ button.hub { cursor: pointer; }
 .hello-mail:hover { color: var(--blue); text-decoration-color: var(--blue); }
 .hello-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
 
-/* ---------- facts (Cadencely page) ---------- */
 .facts {
   list-style: none; padding: 0; margin-block: 0;
   display: grid; grid-template-columns: repeat(3, 1fr);
@@ -580,7 +543,6 @@ button.hub { cursor: pointer; }
 .facts li:first-child { border-left: 0; padding-left: 0; }
 .facts span { color: var(--muted); }
 
-/* ---------- grids of cells (Cadencely page, Maker page) ---------- */
 .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
 .cell {
   position: relative; text-align: left; display: flex; flex-direction: column; gap: 12px;
@@ -596,7 +558,6 @@ button.hub { cursor: pointer; }
 .g3 { grid-template-columns: repeat(3, 1fr); }
 .g3 .cell { min-height: 0; }
 
-/* ---------- Cadencely page ---------- */
 .cad-hero { padding: clamp(130px, 20vh, 180px) 0 clamp(48px, 7vw, 80px); }
 .cad-hero .h-xl { font-size: clamp(36px, 6vw, 76px); }
 .plans3 .cell { gap: 14px; }
@@ -618,7 +579,6 @@ button.hub { cursor: pointer; }
 .shots figcaption { margin-top: 14px; color: var(--muted); font-size: 15px; max-width: 28em; }
 .cad-end { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
 
-/* ---------- the 2×2 Maker ---------- */
 .maker-hero { padding: clamp(130px, 20vh, 180px) 0 clamp(36px, 5vw, 56px); }
 .maker-hero .h-xl { font-size: clamp(38px, 6.4vw, 80px); }
 .maker {
@@ -696,7 +656,6 @@ button.hub { cursor: pointer; }
 .mk-x:hover { background: var(--ink); color: var(--bg); }
 .mk-note { font-size: 13px; color: var(--muted); padding: 0 6px; }
 
-/* ---------- legal pages ---------- */
 .legal { max-width: 760px; padding-top: clamp(130px, 20vh, 180px); }
 .legal .h-lg { margin-top: 4px; }
 .legal-date { color: var(--muted); font-size: 14px; margin-top: 14px; padding-bottom: 28px; border-bottom: 1px solid var(--line-2); }
@@ -711,7 +670,6 @@ button.hub { cursor: pointer; }
 .legal a:hover { color: var(--blue); }
 .legal code { font-family: var(--mono); font-size: .9em; color: var(--ink); }
 
-/* ---------- footer ---------- */
 .foot {
   margin-top: clamp(104px, 13vw, 184px);
   padding: clamp(26px, 5vw, 64px);
@@ -731,7 +689,6 @@ button.hub { cursor: pointer; }
 .up { color: var(--on-black); font-weight: 500; transition: color .25s; }
 .up:hover { color: var(--blue); }
 
-/* ---------- jump menu (Ctrl / Cmd + K) ---------- */
 .cmd { width: min(560px, 100% - 32px); margin: 14vh auto auto; padding: 0; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; }
 .cmd::backdrop { background: rgba(0, 0, 0, .55); }
 .cmd[open] { animation: cmd-in .3s var(--ease); }
@@ -749,7 +706,6 @@ button.hub { cursor: pointer; }
 .cmd-foot { display: flex; align-items: center; gap: 6px; padding: 10px 18px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 .cmd-foot kbd + span { margin-right: 12px; }
 
-/* ---------- full-screen image viewer ---------- */
 .zoomable img { cursor: zoom-in; }
 .zoom-btn {
   margin-left: auto; display: inline-flex; align-items: center; gap: 7px;
@@ -777,7 +733,6 @@ button.hub { cursor: pointer; }
 .lb-next { right: clamp(8px, 2vw, 24px); }
 .lb-cap { padding: 14px clamp(14px, 3vw, 28px) 20px; text-align: center; color: var(--on-black-muted); font-size: 14px; max-width: 60em; margin-inline: auto; }
 
-/* ---------- reveal ---------- */
 .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .js .reveal.in { opacity: 1; transform: none; }
 .grid4 .reveal:nth-child(2) { transition-delay: .08s; }
@@ -785,9 +740,8 @@ button.hub { cursor: pointer; }
 .grid4 .reveal:nth-child(4) { transition-delay: .24s; }
 .js .cell.reveal.in { transition: opacity .9s var(--ease), transform .9s var(--ease), background .5s var(--ease), color .5s var(--ease), border-color .3s; }
 
-/* ---------- responsive ---------- */
 @media (min-width: 1021px) {
-  /* desktop: the diamond takes its half of the screen, the words take theirs */
+
   .hero {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px);
     min-height: min(100svh, 940px); padding: clamp(96px, 12vh, 128px) 0 clamp(40px, 6vh, 72px);
@@ -857,7 +811,7 @@ button.hub { cursor: pointer; }
   .feat { padding: 9px 14px; }
   .rail { grid-template-columns: 1fr; row-gap: 0; }
   .rail li { padding: 20px 0 20px 64px; border-top: 1px solid var(--line); }
-  .rail-n { top: 20px; }
+  .rail-n { top: 25px; left: 18px; }
   .facts { grid-template-columns: 1fr; }
   .facts li { grid-template-columns: 5.5em 1fr; align-items: baseline; border-left: 0; padding: 13px 0; border-top: 1px solid var(--line); }
   .facts li:first-child { border-top: 0; }
@@ -905,12 +859,11 @@ button.hub { cursor: pointer; }
   .dot, .caret { animation: none !important; }
 }
 
-/* ---------- pointer: trailing ring, tap ripple, leaning diamond (shell.js) ---------- */
 .cur {
   position: fixed; z-index: 70; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px;
   pointer-events: none; opacity: 0; transition: opacity .3s var(--ease);
 }
-/* a drop of liquid glass: it bends and sharpens whatever is under it (shell.js adds the lens filter where it can) */
+
 .cur::before {
   content: ""; position: absolute; inset: 0; border-radius: 50%;
   background: rgba(255, 255, 255, .04);
@@ -929,16 +882,19 @@ button.hub { cursor: pointer; }
   -webkit-backdrop-filter: url(#cur-lens) saturate(1.6) brightness(1.04);
   backdrop-filter: url(#cur-lens) saturate(1.6) brightness(1.04);
 }
-/* a glint that sits on the top left of the drop */
+
 .cur::after {
   content: ""; position: absolute; left: 24%; top: 17%; width: 22%; height: 11%;
   border-radius: 50%; background: rgba(255, 255, 255, .85); filter: blur(1.5px);
   transform: rotate(-30deg); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), opacity .3s;
 }
-/* the normal pointer does the work; the drop only shows over something you can use, or while you press */
-.cur.on.hot, .cur.on.down { opacity: 1; }
-.cur:not(.hot):not(.down)::before { transform: scale(.35); }
-.cur:not(.hot):not(.down)::after { opacity: 0; }
+
+.cur::before { transform: scale(.3); }
+.cur::after { transform: scale(.3) rotate(-30deg); }
+.cur.on.obj, .cur.on.hot, .cur.on.down { opacity: 1; }
+.cur.obj::before { transform: scale(.9); }
+.cur.obj::after { transform: scale(.9) rotate(-30deg); }
+.cur.on.isl { opacity: 0; }
 .cur.hot::before { transform: scale(1.45); }
 .cur.hot::after { transform: translate(-3px, -3px) scale(1.25) rotate(-30deg); }
 .cur.down::before { transform: scale(.8); }
@@ -964,7 +920,6 @@ button.hub { cursor: pointer; }
   transition: transform .8s var(--ease);
 }
 
-/* ---------- particles build the Next section as you scroll (forge.js) ---------- */
 .forge-cv { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
 .forge-on .next > .head, .forge-on .slots > * { opacity: 0; }
 .forge-measure .next > .head, .forge-measure .slots > * { opacity: 1 !important; }
@@ -976,30 +931,22 @@ button.hub { cursor: pointer; }
   .dia { transform: none; }
 }
 
-/* =========================================================
-   The dive: the home page is the 2×2, and each section is one of its boxes.
-   Boxes are solid bands of colour. Between them, a gate: a screen that stays put
-   while you scroll and shows the 2×2 pulling back, turning, and diving in (dive.js).
-   ========================================================= */
 :root { --deep: #0f5fdc; }
 .box { position: relative; overflow: clip; padding: clamp(112px, 13vw, 176px) 0 clamp(120px, 14vw, 188px); color: var(--ink); background: var(--bg); }
 .box > .wrap { position: relative; z-index: 1; }
 .box .head:first-child, .box > .wrap > .head:first-of-type { border-top-color: var(--line-2); }
 
-/* 01 Work: the dark room */
 .box-work {
   --bg: #000; --surface: #0f0f0f; --panel: #1b1b1a; --ink: #f3f3ef; --muted: #8f8f89;
   --line: #242423; --line-2: #3a3a36; color-scheme: dark;
 }
 .box-work .product { border-color: #2a2a29; }
 
-/* 02 Method: a sheet of graph paper the idea dot weighs down */
 .box-method { --bg: var(--panel); }
 .box-method .sorter { background: transparent; border-color: var(--line-2); }
 .box-method .matrix { background: transparent; }
 .box-method .q.active { background: color-mix(in srgb, var(--ink) 84%, transparent); }
 
-/* 03 Next: sealed black, and blue inside once the portal opens it */
 .box-next {
   --bg: var(--deep); --surface: transparent; --ink: #fff; --muted: rgba(255, 255, 255, .78);
   --line: rgba(255, 255, 255, .28); --line-2: rgba(255, 255, 255, .55); --blue: #fff;
@@ -1007,11 +954,9 @@ button.hub { cursor: pointer; }
 .box-next .hub-more .dot { background: #fff; }
 .box-next .slot.open:hover { color: var(--deep); }
 
-/* 04 Studio: a clean white box */
 .box-studio { --bg: var(--surface); }
 .box-studio .spec { background: var(--panel); border-color: transparent; }
 
-/* boxes on any page take one of five colours */
 .box.tone-dark {
   --bg: #000; --surface: #0f0f0f; --panel: #1b1b1a; --ink: #f3f3ef; --muted: #8f8f89;
   --line: #242423; --line-2: #3a3a36; color-scheme: dark;
@@ -1024,7 +969,6 @@ button.hub { cursor: pointer; }
 }
 .box.tone-blue .btn-solid { background: #fff; color: var(--deep); border-color: #fff; }
 
-/* the gates only exist when the dive runs (JavaScript on, motion allowed) */
 .gate { display: none; }
 .dive-on .gate { display: block; position: relative; height: calc(100vh + var(--run, 100vh)); }
 .gate-in { --run: 95vh; }
@@ -1036,7 +980,6 @@ button.hub { cursor: pointer; }
 }
 .gate-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--bg); }
 
-/* a dotted floor under the 2×2, turning more slowly than it does */
 .gs-dots {
   position: absolute; inset: -60%; pointer-events: none; will-change: transform;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='1.15' fill='%23000' fill-opacity='.17'/%3E%3C/svg%3E");
@@ -1108,7 +1051,6 @@ a.dc.tone-panel:hover, a.dc.tone-surface:hover { border-color: var(--ink); }
 .cad-page .dc-t { font-family: "Inter", system-ui, sans-serif; }
 .cad-page .dc-s { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: max(12px, calc(var(--q, 400px) * .04)); opacity: .75; }
 
-/* the little 2×2 at the side: turns as you go, lights the box you're in */
 .hud {
   position: fixed; z-index: 25; right: 14px; top: 50%; translate: 0 -50%;
   padding: 9px; border-radius: 12px; background: var(--black); border: 1px solid var(--on-black-line);
@@ -1124,26 +1066,15 @@ a.hc:hover { border-color: #fff; }
 .hud.read { pointer-events: none; }
 @media (max-width: 1099px) { .hud { display: none; } }
 
-/* ---------- 01: liquid distortion on the Bifrost screens (fx.js) ---------- */
 .liquid { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
 .liquid-on .shot { opacity: 0 !important; transition: none !important; }
 
-/* ---------- 02: the grid that warps under the idea dot and the cursor (fx.js) ---------- */
 .warp { position: sticky; top: 0; z-index: 0; display: block; width: 100%; height: 100vh; margin-bottom: -100vh; pointer-events: none; }
 
-/* ---------- 02: the rift that cracks the Method box open (fx.js) ---------- */
-.rift { position: absolute; inset: 0; z-index: 6; pointer-events: none; display: none; }
-.rift-on .rift { display: block; }
-.rift.gone { visibility: hidden; }
-.rift.whole { background: #000; }
-.rift-h { position: absolute; inset: 0; background: #000; will-change: transform; }
-.rift-h svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.rift-h path { fill: none; stroke: #fff; stroke-width: 3; vector-effect: non-scaling-stroke; }
-/* Method cracks along a blue 2×2 cross, in its own graph-paper colour */
-.rift[data-rift="cross"] .rift-h, .rift[data-rift="cross"].whole { background: var(--bg); }
-.rift[data-rift="cross"] .rift-h path { stroke: var(--blue); stroke-width: 2.5; }
+.cells { display: none; }
+.cells-on .cells { display: block; position: sticky; top: 0; z-index: 6; width: 100%; height: 100vh; margin-bottom: -100vh; pointer-events: none; }
+.cells-on .cells.gone { visibility: hidden; }
 
-/* ---------- 03: the portal, a hole in the sealed Next box that opens around the cursor (fx.js) ---------- */
 .portal, .portal-ring { display: none; }
 .portal-on .portal { display: block; position: absolute; inset: 0; z-index: 6; pointer-events: none; background: #000; }
 .portal-on .portal-ring {
@@ -1160,9 +1091,6 @@ a.hc:hover { border-color: #fff; }
 .portal-ring.open::after { opacity: 0; }
 .portal.gone, .portal-ring.gone { visibility: hidden; }
 
-/* ---------- 04: the handshake, two silhouettes on a studio lot ----------
-   Without the scroll scene (no script, or reduced motion) it is a picture above the heading.
-   With it (fx.js), it comes up to fill the screen, zooms into the hands, and the page opens inside them. */
 .shake-frame { width: min(1180px, 100% - var(--gutter) * 2); margin: 0 auto clamp(40px, 6vw, 72px); }
 .shake-card {
   position: relative; margin: 0; overflow: hidden; aspect-ratio: 8 / 5; width: 100%;
@@ -1206,13 +1134,8 @@ a.hc:hover { border-color: #fff; }
 .shake .fire .fl:nth-child(4), .shake .fire .fl:nth-child(7) { animation-delay: -.7s; }
 .shake .lb { font: 500 13px var(--mono); letter-spacing: .06em; fill: var(--muted); opacity: var(--lb, 1); }
 @keyframes flick { 0%, 100% { transform: scale(1, 1) skewX(0deg); } 50% { transform: scale(.96, 1.08) skewX(-4deg); } }
-.shake-tag {
-  position: absolute; left: 16px; top: 14px; font: 500 11px var(--mono); letter-spacing: .07em; text-transform: uppercase;
-  color: var(--muted); background: var(--surface); padding: 5px 9px; border-radius: 99px; opacity: calc(1 - var(--z, 0) * 1.6);
-}
 .shake-cap { display: none; }
 
-/* the scroll scene */
 .shake-on .box-studio { padding-top: 0; }
 .shake-on .shake { height: 440vh; }
 .shake-on .shake-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
@@ -1224,7 +1147,6 @@ a.hc:hover { border-color: #fff; }
 }
 .shake-on .shake-frame.gone { visibility: hidden; }
 .shake-on .shake-card { position: absolute; inset: 0; aspect-ratio: auto; border: 0; border-radius: 0; }
-.shake-on .shake-tag { left: max(16px, var(--gutter)); top: clamp(76px, 11vh, 96px); }
 .shake-on .shake-cap {
   display: grid; grid-template-areas: "c"; position: absolute; z-index: 2; left: var(--gutter); bottom: clamp(104px, 15vh, 140px);
   opacity: var(--capo, 1);
@@ -1237,13 +1159,11 @@ a.hc:hover { border-color: #fff; }
 .shake-on .sc.on { opacity: 1; translate: 0 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gate, .hud, .rift, .warp, .liquid, .portal, .portal-ring { display: none !important; }
+  .gate, .hud, .cells, .warp, .liquid, .portal, .portal-ring { display: none !important; }
   .shake .fl { animation: none; }
   .shake .lb { opacity: 1; }
 }
 
-/* ---------- small 2×2 turns, everywhere ---------- */
-/* every section number carries a tiny 2×2 that turns a quarter as the heading appears */
 .head .idx { display: inline-flex; align-items: center; gap: 7px; }
 .head .idx::before {
   content: ""; flex: none; width: 4px; height: 4px; margin: 0 5px 5px 0; border-radius: 1px;
@@ -1253,7 +1173,6 @@ a.hc:hover { border-color: #fff; }
 .js .head.reveal:not(.in) .idx::before { transform: rotate(-90deg); }
 .head:hover .idx::before { transform: rotate(90deg); }
 
-/* cards, screens and panels turn into place, like tiles being laid down */
 .js .grid4 .reveal:not(.in), .js .shots .reveal:not(.in), .js .studio .reveal:not(.in),
 .js .product.reveal:not(.in), .js .sorter.reveal:not(.in), .js .maker-cta.reveal:not(.in), .js .maker.reveal:not(.in), .js .cad-banner.reveal:not(.in) {
   transform: perspective(1100px) rotateX(16deg) rotate(-2.5deg) translateY(40px) scale(.97);
@@ -1265,7 +1184,6 @@ a.hc:hover { border-color: #fff; }
 .js .grid4 .reveal, .js .shots .reveal, .js .studio .reveal { transition-duration: 1.1s; }
 .shots .reveal:nth-child(2), .studio .reveal:nth-child(2) { transition-delay: .1s; }
 
-/* reading pages: the little 2×2 fills in as you read */
 .hud.read .hc.on { background: var(--blue); border-color: var(--blue); }
 
 @media (prefers-reduced-motion: reduce) {

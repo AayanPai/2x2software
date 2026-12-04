@@ -1,10 +1,3 @@
-/* One effect for each box, where it fits.
-   01 Work    liquid distortion: the Bifrost screens melt into each other, and ripple under the cursor.
-   02 Method  grid warp: the box is graph paper, and the idea dot weighs it down like a planet.
-   02 Method  also a cross rift: the box cracks into four quarters that slide away.
-   03 Next    a portal: the sealed box opens as a hole around your cursor, and grows as you scroll.
-   04 Studio  a handshake: two silhouettes on a studio lot fill the screen, the view zooms into their hands,
-              and the page opens inside the handshake. */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
@@ -18,9 +11,6 @@
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', cb);
   };
 
-  /* =========================================================
-     01  liquid distortion
-     ========================================================= */
   (function liquid() {
     const stage = document.querySelector('#bifrost .screen-stage');
     if (!stage) return;
@@ -51,11 +41,9 @@ vec3 pick(sampler2D s, vec4 f, vec2 uv){
 void main(){
   vec2 uv = v;
   vec2 q = vec2(uv.x*uAsp, uv.y);
-  // the cursor: a drop of water under the glass
   vec2 d = uv - uM; d.x *= uAsp; float r = length(d);
   float ring = uH * exp(-r*r*16.) * sin(r*48. - uT*5.) * .011;
   vec2 hv = (d / max(r, 1e-4)) * ring; hv.x /= uAsp;
-  // the change between screens: one picture melts and flows into the next
   float n = fbm(q*2.4 + vec2(uT*.06, -uT*.05));
   vec2 flow = vec2(fbm(q*3. + 4.2 + uT*.1), fbm(q*3. + 9.7 - uT*.1)) - .5;
   float k = sin(uP*3.14159);
@@ -85,7 +73,6 @@ void main(){
     gl.uniform1i(U.uA, 0);
     gl.uniform1i(U.uB, 1);
 
-    // one texture per screenshot, loaded when first needed
     const tex = shots.map(() => null);
     const want = (i) => {
       if (tex[i]) return tex[i].ready;
@@ -107,7 +94,7 @@ void main(){
       }).catch(() => {});
       return false;
     };
-    // how a picture sits in the frame: the same as object-fit cover (top) or contain
+
     const fitOf = (t) => {
       const ca = cv.width / cv.height, ia = t.w / t.h;
       if (!t.fit) return ia > ca ? [ca / ia, 1, (1 - ca / ia) / 2, 0] : [1, ia / ca, 0, 1 - ia / ca];
@@ -178,9 +165,6 @@ void main(){
     }, '300px');
   })();
 
-  /* =========================================================
-     02  grid warp
-     ========================================================= */
   (function warp() {
     const box = document.getElementById('method');
     const cv = box && box.querySelector('.warp');
@@ -234,12 +218,11 @@ void main(){
       raf = 0;
       if (!visible) return;
       const cr = cv.getBoundingClientRect(), br = box.getBoundingClientRect();
-      const off = cr.top - br.top; // how far the canvas has slid down the box
+      const off = cr.top - br.top;
       const sp = W < 700 ? 34 : 46;
       const t = now / 1000;
       mt += (mtt - mt) * 0.1;
 
-      // the idea dot is a weight on the paper
       let pxx = -1e4, pyy = -1e4;
       if (puck) {
         const p = puck.getBoundingClientRect();
@@ -254,14 +237,14 @@ void main(){
         const yy = (first + j) * sp - off;
         for (let i = 0; i < cols; i++) {
           let x = (i - 1) * sp, y = yy;
-          // a slow swell, so the paper is never quite still
+
           y += Math.sin(x * 0.012 + t * 0.8) * 1.4;
           x += Math.cos(y * 0.01 + t * 0.6) * 1.1;
-          // pulled toward the dot
+
           let dx = pxx - x, dy = pyy - y, d2 = dx * dx + dy * dy;
           const w = 0.55 * R2 / (d2 + R2);
           x += dx * w; y += dy * w;
-          // pushed away from the cursor or finger
+
           if (mt > 0.01) {
             dx = x - mx; dy = y - my; d2 = dx * dx + dy * dy;
             const d = Math.sqrt(d2) || 1, f = mt * 30 * Math.exp(-d2 / C2);
@@ -277,7 +260,7 @@ void main(){
       ctx.strokeStyle = line;
       ctx.globalAlpha = 0.75;
       draw(cols, rows, 0, 0, sp, gx, gy);
-      // the lines near the dot pick up its colour
+
       if (pxx > -1e3) {
         ctx.save();
         ctx.beginPath(); ctx.arc(pxx, pyy, 150, 0, Math.PI * 2); ctx.clip();
@@ -295,109 +278,91 @@ void main(){
     whenSeen(box, (v) => { visible = v; kick(); }, '0px');
   })();
 
-  /* =========================================================
-     the rifts
-     split (03 Next): the sealed box tears down the middle and the halves part
-     cross (02 Method): the box cracks into four along a 2×2 cross, and the quarters slide away
-     ========================================================= */
-  document.querySelectorAll('.rift').forEach((el) => {
-    const zone = el.parentElement;
-    const cross = el.dataset.rift === 'cross';
-    document.documentElement.classList.add('rift-on');
-    const mk = () => {
-      const h = document.createElement('i');
-      h.className = 'rift-h';
-      h.innerHTML = '<svg aria-hidden="true"></svg>';
-      el.appendChild(h);
-      return { el: h, svg: h.firstChild };
+  (function cells() {
+    const box = document.getElementById('method');
+    const cv = box && box.querySelector('.cells');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    document.documentElement.classList.add('cells-on');
+    let W = 0, H = 0, dpr = 1, raf = 0, seen = false, forced = false;
+    let bg = '#e9e9e4', blue = '#168bff', cur = 0, px = -1, py = -1, ox = 0, oy = 0;
+    const colors = () => {
+      bg = getComputedStyle(box).backgroundColor || bg;
+      blue = getComputedStyle(document.documentElement).getPropertyValue('--blue').trim() || blue;
     };
-    const P = cross ? [mk(), mk(), mk(), mk()] : [mk(), mk()];
-    let W = 0, H = 0, y0 = 0, lens = [], vh = innerHeight, forced = false, raf = 0, lastKey = '';
-
-    // a jagged line from a to b, the same every time for the same seed
-    function jag(ax, ay, bx, by, seed, amp, step) {
-      const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-      const L = Math.hypot(bx - ax, by - ay), n = Math.max(2, Math.round(L / step));
-      const nx = -(by - ay) / L, ny = (bx - ax) / L;
-      const pts = [];
-      for (let i = 0; i <= n; i++) {
-        const t = i / n, k = i === 0 || i === n ? 0 : Math.sin(i * 0.9) * amp * 0.45 + (rnd() - 0.5) * amp;
-        pts.push([ax + (bx - ax) * t + nx * k, ay + (by - ay) * t + ny * k]);
-      }
-      return pts;
-    }
-    const xy = (pts) => pts.map((p) => `${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(', ');
-    const dd = (pts) => 'M' + pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' L');
-
-    function shape() {
-      W = zone.offsetWidth; H = zone.offsetHeight; vh = innerHeight;
-      const amp = Math.min(cross ? 46 : 70, W * 0.08), step = W < 700 ? 46 : 64;
-      let lines;
-      if (cross) {
-        // the cross meets in the middle of the first screen of the box, where you are looking
-        const cx = W / 2; y0 = Math.min(H / 2, vh * 0.55);
-        const up = jag(cx, y0, cx, 0, 11, amp, step), down = jag(cx, y0, cx, H, 13, amp, step);
-        const left = jag(cx, y0, 0, y0, 17, amp * 0.8, step), right = jag(cx, y0, W, y0, 19, amp * 0.8, step);
-        const rv = (a) => a.slice().reverse();
-        P[0].el.style.clipPath = `polygon(0 0, ${xy(rv(up))}, ${xy(left.slice(1))})`;
-        P[1].el.style.clipPath = `polygon(${W}px 0, ${xy(rv(up))}, ${xy(right.slice(1))})`;
-        P[2].el.style.clipPath = `polygon(0 ${H}px, ${xy(rv(down))}, ${xy(left.slice(1))})`;
-        P[3].el.style.clipPath = `polygon(${W}px ${H}px, ${xy(rv(down))}, ${xy(right.slice(1))})`;
-        lines = [up, down, left, right];
-      } else {
-        const edge = jag(W / 2, 0, W / 2, H, 7, amp, step);
-        P[0].el.style.clipPath = `polygon(0 0, ${xy(edge)}, 0 ${H}px)`;
-        P[1].el.style.clipPath = `polygon(${W}px 0, ${xy(edge)}, ${W}px ${H}px)`;
-        lines = [edge];
-      }
-      // every piece draws all the cracks; its clip shows the ones on its own edges
-      P.forEach((h) => {
-        h.svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-        h.svg.innerHTML = lines.map((l) => `<path d="${dd(l)}"/>`).join('');
-      });
-      lens = lines.map((l, i) => {
-        const p = P[0].svg.children[i];
-        return p.getTotalLength ? p.getTotalLength() : H;
-      });
-      P.forEach((h) => [...h.svg.children].forEach((p, i) => { p.style.strokeDasharray = `${lens[i]}`; }));
-      lastKey = '';
-      frame();
-    }
+    const size = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      colors(); ask();
+    };
+    addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { px = e.clientX; py = e.clientY; } }, { passive: true });
+    const jit = (i, j) => { const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return v - Math.floor(v); };
 
     function frame() {
       raf = 0;
-      const top = zone.getBoundingClientRect().top;
-      const r = forced ? 1 : clamp(-top / (vh * 0.6));
-      // first the crack runs, then the pieces pull apart
-      const crack = clamp((r + 0.02) / 0.22);
-      const open = ease(clamp((r - 0.14) / 0.86));
-      const key = crack.toFixed(3) + open.toFixed(4);
-      if (key === lastKey) return;
-      lastKey = key;
-      P.forEach((h) => [...h.svg.children].forEach((p, i) => { p.style.strokeDashoffset = (lens[i] * (1 - crack)).toFixed(1); }));
-      const sx = open * (W / 2 + Math.min(90, W * 0.1));
-      if (cross) {
-        const sy = open * Math.min(y0, vh * 0.4);
-        const d = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
-        P.forEach((h, i) => { h.el.style.transform = `translate3d(${(d[i][0] * sx).toFixed(1)}px, ${(d[i][1] * sy).toFixed(1)}px, 0)`; });
-      } else {
-        P[0].el.style.transform = `translate3d(${(-sx).toFixed(1)}px, 0, 0)`;
-        P[1].el.style.transform = `translate3d(${sx.toFixed(1)}px, 0, 0)`;
+      const br = box.getBoundingClientRect(), cr = cv.getBoundingClientRect(), vh = innerHeight;
+      const goal = forced ? 1 : clamp((-br.top + vh * 0.05) / (vh * 0.8));
+      cur += (goal - cur) * 0.16;
+      if (Math.abs(goal - cur) < 0.001) cur = goal;
+      const done = cur >= 0.999;
+      cv.classList.toggle('gone', done);
+      if (!done) {
+        if (cur < 0.02) { ox = px < 0 ? W / 2 : px - cr.left; oy = py < 0 ? H * 0.4 : py - cr.top; }
+        const sp = W < 700 ? 34 : 46, off = cr.top - br.top;
+        const far = Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) || 1;
+        const P = cur * 1.5;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+        const first = Math.floor(off / sp);
+        const cols = Math.ceil(W / sp) + 1, rows = Math.ceil(H / sp) + 2;
+        const open = [], dots = [];
+        for (let j = 0; j < rows; j++) {
+          const y = (first + j) * sp - off;
+          for (let i = 0; i < cols; i++) {
+            const x = i * sp, cx = x + sp / 2, cy = y + sp / 2;
+            const d = Math.hypot(cx - ox, cy - oy) / far;
+            const t = clamp((P - d * 0.9 - jit(i, first + j) * 0.12) / 0.38);
+            if (t <= 0) dots.push(cx, cy);
+            else open.push(cx, cy, t);
+          }
+        }
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = '#000';
+        for (let k = 0; k < open.length; k += 3) {
+          const e = ease(open[k + 2]), s = e * (sp + 1.5), r = (sp / 2) * Math.pow(1 - e, 1.4);
+          ctx.beginPath(); ctx.roundRect(open[k] - s / 2, open[k + 1] - s / 2, s, s, r); ctx.fill();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = blue; ctx.lineWidth = 1.5;
+        for (let k = 0; k < open.length; k += 3) {
+          const e = ease(open[k + 2]);
+          if (e >= 1) continue;
+          const s = e * (sp + 1.5), r = (sp / 2) * Math.pow(1 - e, 1.4);
+          ctx.globalAlpha = 1 - e;
+          ctx.beginPath(); ctx.roundRect(open[k] - s / 2, open[k + 1] - s / 2, s, s, r); ctx.stroke();
+        }
+        ctx.globalAlpha = 0.55;
+        ctx.fillStyle = blue;
+        for (let k = 0; k < dots.length; k += 2) {
+          ctx.beginPath(); ctx.arc(dots[k], dots[k + 1], 1.6, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
       }
-      el.classList.toggle('whole', open <= 0); // a solid backing hides the hairline seams until the pieces move
-      el.classList.toggle('gone', open >= 1);
-      zone.style.setProperty('--rift', open.toFixed(3));
+      if (seen && cur !== goal) ask();
     }
-    const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
-    addEventListener('scroll', ask, { passive: true });
-    new ResizeObserver(() => requestAnimationFrame(shape)).observe(zone);
-    zone.addEventListener('focusin', () => { forced = true; ask(); });
-    zone.addEventListener('focusout', (e) => { if (!zone.contains(e.relatedTarget)) { forced = false; ask(); } });
-    shape();
-  });
-  /* =========================================================
-     03  the portal: a hole opens in the sealed box where your cursor is
-     ========================================================= */
+    function ask() { if (!raf) raf = requestAnimationFrame(frame); }
+    whenSeen(box, (v) => { seen = v; if (v) ask(); }, '0px');
+    addEventListener('scroll', () => { if (seen) ask(); }, { passive: true });
+    new ResizeObserver(size).observe(cv);
+    onTheme(() => setTimeout(() => { colors(); ask(); }, 50));
+    box.addEventListener('focusin', () => { forced = true; ask(); });
+    box.addEventListener('focusout', (e) => { if (!box.contains(e.relatedTarget)) { forced = false; ask(); } });
+    size();
+  })();
+
   (function portal() {
     const el = document.querySelector('.portal');
     if (!el) return;
@@ -413,14 +378,14 @@ void main(){
     function frame() {
       raf = 0;
       const b = zone.getBoundingClientRect();
-      // a mouse leads the hole; without one it opens from the middle of the screen
+
       const tx = px < 0 ? innerWidth / 2 : px, ty = py < 0 ? vh / 2 : py;
       if (cx < 0) { cx = tx; cy = ty; }
       cx += (tx - cx) * 0.16; cy += (ty - cy) * 0.16;
       const r = forced ? 1 : clamp((-b.top + vh * 0.12) / (vh * 0.85));
       const open = ease(r);
       const far = Math.hypot(Math.max(cx, W - cx), Math.max(cy, vh - cy)) + 60;
-      const peep = 22; // before it opens, a small glass peephole follows the cursor
+      const peep = 22;
       const R = peep + open * (far - peep);
       const x = cx - b.left, y = cy - b.top;
       const gone = open >= 1;
@@ -444,10 +409,6 @@ void main(){
     shape();
   })();
 
-  /* =========================================================
-     04  the handshake: the picture comes up to fill the screen, zooms into the
-         two hands, and the page opens inside the handshake
-     ========================================================= */
   (function shake() {
     const sec = document.querySelector('.shake');
     if (!sec) return;
@@ -455,7 +416,7 @@ void main(){
     const svg = sec.querySelector('.shake-svg'), caps = [...sec.querySelectorAll('.sc')];
     document.documentElement.classList.add('shake-on');
     const VW = 800, VH = 500, HX = 400, HY = 301, ZMAX = 22;
-    let raf = 0, lastI = -1, seen = false;
+    let raf = 0, lastI = -1, seen = false, zNow = 0;
 
     function draw() {
       raf = 0;
@@ -463,14 +424,14 @@ void main(){
       const W = card.offsetWidth, H = card.offsetHeight;
       const p = clamp(-b.top / Math.max(1, b.height - vh));
 
-      // 1. the picture rises up the screen and grows until it fills it
       const a = ease(clamp((vh * 0.6 - b.top) / (vh * 0.95)));
       const k = 0.6 + 0.4 * a;
       sec.style.setProperty('--k', k.toFixed(4));
       sec.style.setProperty('--kr', ((30 * (1 - a)) / k).toFixed(2) + 'px');
 
-      // 2. then the view zooms into the hands, at an even pace, drifting them to the middle
       const z = ease(clamp((p - 0.09) / 0.66));
+      zNow = z;
+      startPump();
       const s = Math.pow(ZMAX, z);
       const w = VW / s, h = VH / s;
       const fy = (HY / VH) * (1 - z) + 0.5 * z;
@@ -479,9 +440,8 @@ void main(){
       sec.style.setProperty('--lb', (1 - clamp(z / 0.16)).toFixed(3));
       sec.style.setProperty('--z', z.toFixed(3));
 
-      // 3. and inside the handshake, a hole opens onto the page
       const o = ease(clamp((p - 0.4) / 0.44));
-      const sc = Math.max(W / w, H / h); // the svg is drawn with "slice"
+      const sc = Math.max(W / w, H / h);
       const cx = (HX - vx) * sc + (W - w * sc) / 2, cy = (HY - vy) * sc + (H - h * sc) / 2;
       const R = o * (Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 4);
       frame.classList.toggle('gone', o >= 1);
@@ -495,7 +455,25 @@ void main(){
       if (i !== lastI) { lastI = i; caps.forEach((c, n) => c.classList.toggle('on', n === i)); }
     }
     const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
-    whenSeen(sec, (v) => { seen = v; if (v) ask(); });
+
+    const arms = [...sec.querySelectorAll('.fa')], cuffs = [...sec.querySelectorAll('.cu')];
+    const clasp = sec.querySelector('.clasp');
+    let pumping = 0, t0 = performance.now();
+    function pump(now) {
+      pumping = 0;
+      const t = ((now - t0) / 1000) % 2.4;
+      const amp = 4.5 * clamp(1 - zNow / 0.5);
+      const dy = t < 1.35 ? amp * Math.sin((t / 0.45) * Math.PI * 2) : 0;
+      const ey = 278 + dy * 0.35, hx = 394, hy = 298 + dy;
+      const at = (k) => [376 + (hx - 376) * k, ey + (hy - ey) * k];
+      const c0 = at(0.53), c1 = at(0.76);
+      arms.forEach((el) => el.setAttribute('d', `M356 238 376 ${ey.toFixed(2)}L${hx} ${hy.toFixed(2)}`));
+      cuffs.forEach((el) => el.setAttribute('d', `M${c0[0].toFixed(2)} ${c0[1].toFixed(2)}L${c1[0].toFixed(2)} ${c1[1].toFixed(2)}`));
+      clasp.setAttribute('transform', `translate(0 ${dy.toFixed(2)})`);
+      if (seen && amp > 0) pumping = requestAnimationFrame(pump);
+    }
+    const startPump = () => { if (!pumping && seen && zNow < 0.5) pumping = requestAnimationFrame(pump); };
+    whenSeen(sec, (v) => { seen = v; if (v) { ask(); startPump(); } });
     addEventListener('scroll', () => { if (seen) ask(); }, { passive: true });
     addEventListener('resize', ask);
     draw();

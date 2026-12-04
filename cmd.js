@@ -1,4 +1,3 @@
-/* Jump-to menu: Ctrl K / ⌘K, or the button in the nav. Also the menu on phones. */
 (() => {
   const opener = document.getElementById('cmd-open');
   if (!opener || typeof HTMLDialogElement !== 'function') return;
@@ -110,6 +109,6 @@
     else if (e.key === 'ArrowUp') { e.preventDefault(); at = (at - 1 + shown.length) % Math.max(shown.length, 1); mark(); }
     else if (e.key === 'Enter') { e.preventDefault(); go(at); }
   });
-  // click on the dim backdrop closes it
+
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 })();
