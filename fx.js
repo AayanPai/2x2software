@@ -3,7 +3,8 @@
    02 Method  grid warp: the box is graph paper, and the idea dot weighs it down like a planet.
    02 Method  also a cross rift: the box cracks into four quarters that slide away.
    03 Next    a portal: the sealed box opens as a hole around your cursor, and grows as you scroll.
-   04 Studio  a handshake: two silhouettes on a studio lot, and the view zooms into their hands. */
+   04 Studio  a handshake: two silhouettes on a studio lot fill the screen, the view zooms into their hands,
+              and the page opens inside the handshake. */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
@@ -444,37 +445,59 @@ void main(){
   })();
 
   /* =========================================================
-     04  the handshake: the lot, the two founders, then their hands
+     04  the handshake: the picture comes up to fill the screen, zooms into the
+         two hands, and the page opens inside the handshake
      ========================================================= */
   (function shake() {
     const sec = document.querySelector('.shake');
     if (!sec) return;
+    const frame = sec.querySelector('.shake-frame'), card = sec.querySelector('.shake-card');
     const svg = sec.querySelector('.shake-svg'), caps = [...sec.querySelectorAll('.sc')];
     document.documentElement.classList.add('shake-on');
-    const VW = 800, VH = 500, HX = 400, HY = 301;
-    let raf = 0, lastS = -1, lastI = -1;
-    function frame() {
+    const VW = 800, VH = 500, HX = 400, HY = 301, ZMAX = 22;
+    let raf = 0, lastI = -1, seen = false;
+
+    function draw() {
       raf = 0;
       const b = sec.getBoundingClientRect(), vh = innerHeight;
+      const W = card.offsetWidth, H = card.offsetHeight;
       const p = clamp(-b.top / Math.max(1, b.height - vh));
-      const z = ease(clamp((p - 0.08) / 0.7));
-      const s = Math.pow(9, z); // even zoom: each bit of scroll multiplies it by the same amount
-      if (Math.abs(s - lastS) > 1e-4) {
-        lastS = s;
-        const w = VW / s, h = VH / s;
-        const fy = (HY / VH) * (1 - z) + 0.5 * z; // and the hands drift to the middle of the frame
-        svg.setAttribute('viewBox', `${(HX - w * 0.5).toFixed(2)} ${(HY - h * fy).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`);
-        sec.style.setProperty('--lb', (1 - clamp(z / 0.18)).toFixed(3));
-        sec.style.setProperty('--z', z.toFixed(3));
-      }
-      const i = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
-      if (i !== lastI) { lastI = i; caps.forEach((c, k) => c.classList.toggle('on', k === i)); }
+
+      // 1. the picture rises up the screen and grows until it fills it
+      const a = ease(clamp((vh * 0.6 - b.top) / (vh * 0.95)));
+      const k = 0.6 + 0.4 * a;
+      sec.style.setProperty('--k', k.toFixed(4));
+      sec.style.setProperty('--kr', ((30 * (1 - a)) / k).toFixed(2) + 'px');
+
+      // 2. then the view zooms into the hands, at an even pace, drifting them to the middle
+      const z = ease(clamp((p - 0.09) / 0.66));
+      const s = Math.pow(ZMAX, z);
+      const w = VW / s, h = VH / s;
+      const fy = (HY / VH) * (1 - z) + 0.5 * z;
+      const vx = HX - w * 0.5, vy = HY - h * fy;
+      svg.setAttribute('viewBox', `${vx.toFixed(3)} ${vy.toFixed(3)} ${w.toFixed(3)} ${h.toFixed(3)}`);
+      sec.style.setProperty('--lb', (1 - clamp(z / 0.16)).toFixed(3));
+      sec.style.setProperty('--z', z.toFixed(3));
+
+      // 3. and inside the handshake, a hole opens onto the page
+      const o = ease(clamp((p - 0.4) / 0.44));
+      const sc = Math.max(W / w, H / h); // the svg is drawn with "slice"
+      const cx = (HX - vx) * sc + (W - w * sc) / 2, cy = (HY - vy) * sc + (H - h * sc) / 2;
+      const R = o * (Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 4);
+      frame.classList.toggle('gone', o >= 1);
+      sec.classList.toggle('open', o > 0);
+      frame.style.clipPath = o > 0 && o < 1
+        ? `path(evenodd, "M0 0H${W}V${H}H0Z M${(cx - R).toFixed(1)} ${cy.toFixed(1)}a${R.toFixed(1)} ${R.toFixed(1)} 0 1 0 ${(2 * R).toFixed(1)} 0a${R.toFixed(1)} ${R.toFixed(1)} 0 1 0 ${(-2 * R).toFixed(1)} 0Z")`
+        : '';
+
+      sec.style.setProperty('--capo', (1 - clamp((p - 0.4) / 0.08)).toFixed(3));
+      const i = p < 0.2 ? 0 : p < 0.34 ? 1 : 2;
+      if (i !== lastI) { lastI = i; caps.forEach((c, n) => c.classList.toggle('on', n === i)); }
     }
-    const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
-    let seen = false;
+    const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
     whenSeen(sec, (v) => { seen = v; if (v) ask(); });
     addEventListener('scroll', () => { if (seen) ask(); }, { passive: true });
     addEventListener('resize', ask);
-    frame();
+    draw();
   })();
 })();
