@@ -2,7 +2,8 @@
    01 Work    liquid distortion: the Bifrost screens melt into each other, and ripple under the cursor.
    02 Method  grid warp: the box is graph paper, and the idea dot weighs it down like a planet.
    02 Method  also a cross rift: the box cracks into four quarters that slide away.
-   03 Next    a rift: the sealed box tears open down the middle as you scroll into it. */
+   03 Next    a portal: the sealed box opens as a hole around your cursor, and grows as you scroll.
+   04 Studio  a handshake: two silhouettes on a studio lot, and the view zooms into their hands. */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
@@ -393,4 +394,87 @@ void main(){
     zone.addEventListener('focusout', (e) => { if (!zone.contains(e.relatedTarget)) { forced = false; ask(); } });
     shape();
   });
+  /* =========================================================
+     03  the portal: a hole opens in the sealed box where your cursor is
+     ========================================================= */
+  (function portal() {
+    const el = document.querySelector('.portal');
+    if (!el) return;
+    const zone = el.parentElement, ring = zone.querySelector('.portal-ring');
+    document.documentElement.classList.add('portal-on');
+    let W = 0, H = 0, vh = innerHeight, px = -1, py = -1, cx = -1, cy = -1, forced = false, raf = 0, seen = false;
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      px = e.clientX; py = e.clientY;
+      if (seen) ask();
+    }, { passive: true });
+
+    function frame() {
+      raf = 0;
+      const b = zone.getBoundingClientRect();
+      // a mouse leads the hole; without one it opens from the middle of the screen
+      const tx = px < 0 ? innerWidth / 2 : px, ty = py < 0 ? vh / 2 : py;
+      if (cx < 0) { cx = tx; cy = ty; }
+      cx += (tx - cx) * 0.16; cy += (ty - cy) * 0.16;
+      const r = forced ? 1 : clamp((-b.top + vh * 0.12) / (vh * 0.85));
+      const open = ease(r);
+      const far = Math.hypot(Math.max(cx, W - cx), Math.max(cy, vh - cy)) + 60;
+      const peep = 22; // before it opens, a small glass peephole follows the cursor
+      const R = peep + open * (far - peep);
+      const x = cx - b.left, y = cy - b.top;
+      const gone = open >= 1;
+      el.classList.toggle('gone', gone);
+      ring.classList.toggle('gone', gone);
+      ring.classList.toggle('open', r > 0.02);
+      if (!gone) {
+        el.style.clipPath = `path(evenodd, "M0 0H${W}V${H}H0Z M${(x - R).toFixed(1)} ${y.toFixed(1)}a${R.toFixed(1)} ${R.toFixed(1)} 0 1 0 ${(2 * R).toFixed(1)} 0a${R.toFixed(1)} ${R.toFixed(1)} 0 1 0 ${(-2 * R).toFixed(1)} 0Z")`;
+        ring.style.transform = `translate3d(${(x - R).toFixed(1)}px, ${(y - R).toFixed(1)}px, 0)`;
+        ring.style.width = ring.style.height = (2 * R).toFixed(1) + 'px';
+      }
+      if (seen && Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3) ask();
+    }
+    const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    const shape = () => { W = zone.offsetWidth; H = zone.offsetHeight; vh = innerHeight; ask(); };
+    whenSeen(zone, (v) => { seen = v; if (v) ask(); }, '0px');
+    addEventListener('scroll', () => { if (seen) ask(); }, { passive: true });
+    new ResizeObserver(shape).observe(zone);
+    zone.addEventListener('focusin', () => { forced = true; ask(); });
+    zone.addEventListener('focusout', (e) => { if (!zone.contains(e.relatedTarget)) { forced = false; ask(); } });
+    shape();
+  })();
+
+  /* =========================================================
+     04  the handshake: the lot, the two founders, then their hands
+     ========================================================= */
+  (function shake() {
+    const sec = document.querySelector('.shake');
+    if (!sec) return;
+    const svg = sec.querySelector('.shake-svg'), caps = [...sec.querySelectorAll('.sc')];
+    document.documentElement.classList.add('shake-on');
+    const VW = 800, VH = 500, HX = 400, HY = 301;
+    let raf = 0, lastS = -1, lastI = -1;
+    function frame() {
+      raf = 0;
+      const b = sec.getBoundingClientRect(), vh = innerHeight;
+      const p = clamp(-b.top / Math.max(1, b.height - vh));
+      const z = ease(clamp((p - 0.08) / 0.7));
+      const s = Math.pow(9, z); // even zoom: each bit of scroll multiplies it by the same amount
+      if (Math.abs(s - lastS) > 1e-4) {
+        lastS = s;
+        const w = VW / s, h = VH / s;
+        const fy = (HY / VH) * (1 - z) + 0.5 * z; // and the hands drift to the middle of the frame
+        svg.setAttribute('viewBox', `${(HX - w * 0.5).toFixed(2)} ${(HY - h * fy).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`);
+        sec.style.setProperty('--lb', (1 - clamp(z / 0.18)).toFixed(3));
+        sec.style.setProperty('--z', z.toFixed(3));
+      }
+      const i = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
+      if (i !== lastI) { lastI = i; caps.forEach((c, k) => c.classList.toggle('on', k === i)); }
+    }
+    const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    let seen = false;
+    whenSeen(sec, (v) => { seen = v; if (v) ask(); });
+    addEventListener('scroll', () => { if (seen) ask(); }, { passive: true });
+    addEventListener('resize', ask);
+    frame();
+  })();
 })();

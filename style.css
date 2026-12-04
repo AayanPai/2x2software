@@ -935,7 +935,10 @@ button.hub { cursor: pointer; }
   border-radius: 50%; background: rgba(255, 255, 255, .85); filter: blur(1.5px);
   transform: rotate(-30deg); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), opacity .3s;
 }
-.cur.on { opacity: 1; }
+/* the normal pointer does the work; the drop only shows over something you can use, or while you press */
+.cur.on.hot, .cur.on.down { opacity: 1; }
+.cur:not(.hot):not(.down)::before { transform: scale(.35); }
+.cur:not(.hot):not(.down)::after { opacity: 0; }
 .cur.hot::before { transform: scale(1.45); }
 .cur.hot::after { transform: translate(-3px, -3px) scale(1.25) rotate(-30deg); }
 .cur.down::before { transform: scale(.8); }
@@ -947,7 +950,7 @@ button.hub { cursor: pointer; }
     inset -2px -3px 5px -2px rgba(58, 155, 255, .7),
     0 6px 18px -6px rgba(0, 0, 0, .6);
 }
-.cur.txt { opacity: 0; }
+.cur.on.txt { opacity: 0; }
 @media (hover: none), (pointer: coarse) { .cur { display: none; } }
 
 .tap {
@@ -996,7 +999,7 @@ button.hub { cursor: pointer; }
 .box-method .matrix { background: transparent; }
 .box-method .q.active { background: color-mix(in srgb, var(--ink) 84%, transparent); }
 
-/* 03 Next: sealed black, and blue inside once the rift opens it */
+/* 03 Next: sealed black, and blue inside once the portal opens it */
 .box-next {
   --bg: var(--deep); --surface: transparent; --ink: #fff; --muted: rgba(255, 255, 255, .78);
   --line: rgba(255, 255, 255, .28); --line-2: rgba(255, 255, 255, .55); --blue: #fff;
@@ -1128,7 +1131,7 @@ a.hc:hover { border-color: #fff; }
 /* ---------- 02: the grid that warps under the idea dot and the cursor (fx.js) ---------- */
 .warp { position: sticky; top: 0; z-index: 0; display: block; width: 100%; height: 100vh; margin-bottom: -100vh; pointer-events: none; }
 
-/* ---------- 03: the rift that tears the Next box open (fx.js) ---------- */
+/* ---------- 02: the rift that cracks the Method box open (fx.js) ---------- */
 .rift { position: absolute; inset: 0; z-index: 6; pointer-events: none; display: none; }
 .rift-on .rift { display: block; }
 .rift.gone { visibility: hidden; }
@@ -1140,8 +1143,70 @@ a.hc:hover { border-color: #fff; }
 .rift[data-rift="cross"] .rift-h, .rift[data-rift="cross"].whole { background: var(--bg); }
 .rift[data-rift="cross"] .rift-h path { stroke: var(--blue); stroke-width: 2.5; }
 
+/* ---------- 03: the portal, a hole in the sealed Next box that opens around the cursor (fx.js) ---------- */
+.portal, .portal-ring { display: none; }
+.portal-on .portal { display: block; position: absolute; inset: 0; z-index: 6; pointer-events: none; background: #000; }
+.portal-on .portal-ring {
+  display: block; position: absolute; left: 0; top: 0; z-index: 7; width: 44px; height: 44px; border-radius: 50%; pointer-events: none;
+  border: 1.5px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, .07), inset 0 0 0 1px rgba(22, 139, 255, .7), 0 0 34px 4px rgba(22, 139, 255, .45);
+  will-change: transform;
+}
+.portal-ring::after {
+  content: attr(data-hint); position: absolute; left: 50%; top: calc(100% + 14px); translate: -50% 0; white-space: nowrap;
+  font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .7);
+  transition: opacity .4s var(--ease);
+}
+.portal-ring.open::after { opacity: 0; }
+.portal.gone, .portal-ring.gone { visibility: hidden; }
+
+/* ---------- 04: the handshake, two silhouettes on a studio lot (fx.js zooms into the hands) ---------- */
+.shake { margin: clamp(28px, 5vw, 64px) 0 clamp(40px, 6vw, 80px); }
+.shake-stage { display: grid; gap: 22px; }
+.shake-card {
+  position: relative; margin: 0; overflow: hidden; aspect-ratio: 8 / 5; width: 100%;
+  border-radius: var(--r-l); background: var(--panel); border: 1px solid var(--line);
+}
+.shake-svg { display: block; width: 100%; height: 100%; }
+.shake-card { --sky: #e9e9e4; --hang: #d3d3cd; --far: #c4c4be; --lot: #dfdfd9; --rule: #b9b9b2; --fig: #0f0f0f; --cuff: #fff; }
+:root[data-theme="dark"] .shake-card { --sky: #34342f; --hang: #44443e; --far: #50504a; --lot: #3b3b36; --rule: #5c5c55; --fig: #050505; --cuff: #f3f3ef; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .shake-card { --sky: #34342f; --hang: #44443e; --far: #50504a; --lot: #3b3b36; --rule: #5c5c55; --fig: #050505; --cuff: #f3f3ef; }
+}
+.shake-card { background: var(--sky); }
+.shake .sk { fill: var(--sky); }
+.shake .b1 { fill: var(--hang); }
+.shake .b2 { fill: var(--far); }
+.shake .g { fill: var(--lot); }
+.shake .dl, .shake .ln { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+.shake .m { fill: var(--fig); }
+.shake .mk { fill: none; stroke: var(--fig); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+.shake .mk.th { stroke-width: 4.5; }
+.shake .cf { fill: none; stroke: var(--cuff); stroke-width: 16; }
+.shake .cf-f { fill: var(--cuff); }
+.shake .fl { fill: var(--blue); transform-box: fill-box; transform-origin: 50% 100%; animation: flick 1.6s ease-in-out infinite; }
+.shake .fl2 { fill: color-mix(in srgb, var(--blue) 40%, #fff); animation-duration: 1.1s; animation-delay: -.4s; }
+.shake .lb { font: 500 13px var(--mono); letter-spacing: .06em; fill: var(--muted); opacity: var(--lb, 1); }
+@keyframes flick { 0%, 100% { transform: scale(1, 1) skewX(0deg); } 50% { transform: scale(.96, 1.08) skewX(-4deg); } }
+.shake-tag {
+  position: absolute; left: 16px; top: 14px; font: 500 11px var(--mono); letter-spacing: .07em; text-transform: uppercase;
+  color: var(--muted); background: var(--surface); padding: 5px 9px; border-radius: 99px; opacity: calc(1 - var(--z, 0) * 1.6);
+}
+.shake-cap { display: grid; gap: 14px; }
+.sc { margin: 0; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.45; color: var(--muted); max-width: 40ch; }
+.sc b { display: block; color: var(--ink); font: 700 clamp(26px, 3.2vw, 40px)/1.1 var(--display); letter-spacing: -.02em; margin-bottom: 6px; }
+
+/* with the scroll scene on, the stage stays put while the view zooms in */
+.shake-on .shake { height: 320vh; margin: 0; }
+.shake-on .shake-stage { position: sticky; top: 0; height: 100vh; align-content: center; justify-items: center; gap: clamp(16px, 3vh, 30px); }
+.shake-on .shake-card { width: min(100%, 58vh * 1.6); }
+.shake-on .shake-cap { width: min(100%, 58vh * 1.6); grid-template-areas: "c"; min-height: 7.2em; }
+.shake-on .sc { grid-area: c; opacity: 0; translate: 0 14px; transition: opacity .5s var(--ease), translate .6s var(--ease); }
+.shake-on .sc.on { opacity: 1; translate: 0 0; }
+
 @media (prefers-reduced-motion: reduce) {
-  .gate, .hud, .rift, .warp, .liquid { display: none !important; }
+  .gate, .hud, .rift, .warp, .liquid, .portal, .portal-ring { display: none !important; }
+  .shake .fl { animation: none; }
 }
 
 /* ---------- small 2×2 turns, everywhere ---------- */

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=54">
+  <link rel="stylesheet" href="style.css?v=55">
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -260,7 +260,7 @@
 
   <!-- 03 NEXT: the four slots, as a 2×2 -->
   <section class="box box-next forge" id="next" data-spy="next" data-forge-start=".32" data-box="Next" data-box-s="Two of four slots taken" data-box-tone="sealed" data-box-art="slots">
-   <div class="rift" aria-hidden="true"></div>
+   <div class="portal" aria-hidden="true"></div><i class="portal-ring" aria-hidden="true" data-hint="scroll to open"></i>
    <div class="wrap">
     <div class="forge-pin">
     <div class="next">
@@ -318,6 +318,64 @@
       </div>
     </div>
 
+    <!-- Two founders, one handshake: an original silhouette scene that zooms into the hands as you scroll (fx.js) -->
+    <div class="shake">
+     <div class="shake-stage">
+      <figure class="shake-card">
+       <svg class="shake-svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Two figures in suits shake hands on an empty studio lot. One of them is on fire.">
+        <rect class="sk" width="800" height="500"/>
+        <path class="b2" d="M296 246h208v90H296z"/>
+        <path class="b1" d="M0 36 300 226v110L0 382z"/>
+        <path class="b1" d="M800 36 500 226v110l300 46z"/>
+        <path class="dl" d="M60 74v297M120 112v288M180 150v203M240 188v156M740 74v297M680 112v288M620 150v203M560 188v156M296 266h208"/>
+        <path class="g" d="M0 382 300 336h200l300 46v118H0z"/>
+        <path class="ln" d="M338 336 170 500M462 336l168 164M400 336v164"/>
+        <g class="man">
+         <path class="mk" d="M312 238 304 290l3 36"/>
+         <path class="m" d="M308 228c10-8 44-9 54-2l6 36-4 76h-58l-6-70z"/>
+         <path class="m" d="M310 334l8 116h13l4-96 4 96h13l8-116z"/>
+         <rect class="m" x="311" y="446" width="25" height="10" rx="5"/>
+         <rect class="m" x="336" y="446" width="25" height="10" rx="5"/>
+         <rect class="m" x="330" y="206" width="12" height="16"/>
+         <circle class="m" cx="336" cy="194" r="16"/>
+         <path class="cf-f" d="M330 222l7 15 7-15z"/>
+         <path class="m" d="M335.5 225h3l1.5 21-3 5-3-5z"/>
+         <path class="mk" d="M356 238 376 278l18 20"/>
+         <path class="cf" d="M385.6 287.6l4 4.5"/>
+         <circle class="m" cx="398" cy="301" r="8.5"/>
+         <path class="mk th" d="M394 295.5 402 292"/>
+        </g>
+        <g class="man" transform="translate(800 0) scale(-1 1)">
+         <path class="mk" d="M312 238 304 290l3 36"/>
+         <path class="m" d="M308 228c10-8 44-9 54-2l6 36-4 76h-58l-6-70z"/>
+         <path class="m" d="M310 334l8 116h13l4-96 4 96h13l8-116z"/>
+         <rect class="m" x="311" y="446" width="25" height="10" rx="5"/>
+         <rect class="m" x="336" y="446" width="25" height="10" rx="5"/>
+         <rect class="m" x="330" y="206" width="12" height="16"/>
+         <circle class="m" cx="336" cy="194" r="16"/>
+         <path class="cf-f" d="M330 222l7 15 7-15z"/>
+         <path class="m" d="M335.5 225h3l1.5 21-3 5-3-5z"/>
+         <path class="mk" d="M356 238 376 278l18 20"/>
+         <path class="cf" d="M385.6 287.6l4 4.5"/>
+         <circle class="m" cx="398" cy="301" r="8.5"/>
+         <path class="mk th" d="M394 295.5 402 292"/>
+        </g>
+        <path class="fl" d="M496 342c26-30 2-52 16-80 10-20-6-40 4-62-20 14-22 36-28 52-8-22-2-46-12-64-8 26-4 52-6 74-4 38 8 60 26 80z"/>
+        <path class="fl fl2" d="M494 330c14-20 0-36 8-54-12 10-14 24-16 34-6-12-4-26-10-36-4 22 0 42 18 56z"/>
+        <path class="fl" d="M472 184c-6-12 2-22-2-36 14 12 16 26 10 38z"/>
+        <text class="lb" x="336" y="152" text-anchor="middle">founder 01</text>
+        <text class="lb" x="446" y="132" text-anchor="middle">founder 02</text>
+       </svg>
+       <figcaption class="shake-tag">fig. 01 · the handshake</figcaption>
+      </figure>
+      <div class="shake-cap">
+       <p class="sc on"><b>Two founders.</b> <span>Two people, one small studio.</span></p>
+       <p class="sc"><b>One handshake.</b> <span>We shook on building our own software, and putting it in front of people early.</span></p>
+       <p class="sc"><b>Still shaking on it.</b> <span>We keep looking after what we ship. Faces and names coming soon.</span></p>
+      </div>
+     </div>
+    </div>
+
     <!-- The founders go here once their photos and answers arrive. -->
     <div class="people" id="people" hidden></div>
 
@@ -371,6 +429,6 @@
 <script src="script.js?v=10"></script>
 <script src="forge.js?v=4"></script>
 <script src="dive.js?v=7"></script>
-<script src="fx.js?v=3"></script>
+<script src="fx.js?v=4"></script>
 </body>
 </html>
