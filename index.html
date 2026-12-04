@@ -40,10 +40,10 @@
 
 <nav class="dock" id="dock" aria-label="Main">
   <a class="dk" href="#work" data-s="work"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"/></svg><span>Work</span></a>
-  <a class="dk" href="#method" data-s="method"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4v16h16"/><circle cx="15" cy="9" r="2.6" fill="currentColor" stroke="none"/></svg><span>Method</span></a>
   <a class="dk" href="#next" data-s="next"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></svg><span>Next</span></a>
   <a class="dk" href="maker.html" data-s="maker"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5h4l10-10-4-4-10 10z"/><path d="m12.5 7.5 4 4"/></svg><span>Maker</span></a>
   <a class="dk" href="#studio" data-s="studio"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M15.2 14.6c2.5-.2 4.6 1.1 5.3 3.9"/></svg><span>Studio</span></a>
+  <a class="dk" href="#method" data-s="method"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4v16h16"/><circle cx="15" cy="9" r="2.6" fill="currentColor" stroke="none"/></svg><span>Method</span></a>
   <i class="dk-ind" aria-hidden="true"></i>
 </nav>
 
@@ -171,79 +171,6 @@
         </ul>
         <a class="btn btn-light" href="cadencely.html">See Cadencely <span aria-hidden="true">→</span></a>
       </div>
-    </div>
-   </div>
-  </section>
-
-  <div class="gate" aria-hidden="true"></div>
-
-  <section class="box box-method" id="method" data-spy="method" data-box="Method" data-box-s="How we decide what to build" data-box-tone="panel" data-box-art="matrix">
-   <canvas class="warp" aria-hidden="true"></canvas><canvas class="cells" aria-hidden="true"></canvas>
-   <div class="wrap">
-    <span id="idea" class="anchor" aria-hidden="true"></span>
-    <div class="head reveal">
-      <p class="eyebrow">Method</p>
-      <div>
-        <h2 class="h-lg">Two questions<br><span>before we build anything.</span></h2>
-        <p class="body"><strong>Is it worth it? Is it a lot of work?</strong> Where an idea lands on this grid decides what happens next. Pick one, or drag the dot anywhere.</p>
-      </div>
-    </div>
-
-    <div class="sorter reveal">
-      <div class="split-copy">
-        <p class="step">Pick an idea</p>
-        <div class="chips" id="chips" role="radiogroup" aria-label="Example ideas">
-          <button type="button" role="radio" aria-checked="true"  data-x="80" data-y="68" data-name="A gaming journal">A gaming journal</button>
-          <button type="button" role="radio" aria-checked="false" data-x="24" data-y="70" data-name="A tool we'd use daily">A tool we'd use daily</button>
-          <button type="button" role="radio" aria-checked="false" data-x="26" data-y="30" data-name="Another to-do app">Another to-do app</button>
-          <button type="button" role="radio" aria-checked="false" data-x="80" data-y="32" data-name="A feature nobody asked for">A feature nobody asked for</button>
-        </div>
-
-        <div class="readout" aria-live="polite">
-          <p class="readout-idea" id="ro-idea">A gaming journal</p>
-          <p class="step">What we'd do with it</p>
-          <p class="readout-verdict" id="ro-verdict">Build it properly</p>
-          <p class="readout-note" id="ro-note">A lot of work, worth it. This is how Bifrost started.</p>
-        </div>
-
-        <dl class="coords" aria-hidden="true">
-          <div><dt>Payoff</dt><dd id="c-y">68</dd><dd class="meter"><i id="m-y"></i></dd></div>
-          <div><dt>Work</dt><dd id="c-x">80</dd><dd class="meter"><i id="m-x"></i></dd></div>
-        </dl>
-        <p class="hint">Or select the dot and use <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></p>
-      </div>
-
-      <div class="matrix-wrap">
-        <span class="axis ay-t">More valuable ↑</span>
-        <span class="axis ay-b">Less valuable</span>
-        <div class="matrix" id="matrix">
-          <div class="q" data-q="hl"><b>Do it this week</b><span>Little work, big payoff</span></div>
-          <div class="q" data-q="hh"><b>Build it properly</b><span>Lots of work, big payoff</span></div>
-          <div class="q" data-q="ll"><b>Weekend experiment</b><span>Little work, little payoff</span></div>
-          <div class="q" data-q="lh"><b>Politely pass</b><span>Lots of work, little payoff</span></div>
-          <button class="puck" id="puck" type="button" aria-label="Idea marker. Use arrow keys to move it."><span>2</span></button>
-        </div>
-        <span class="axis ax-l">← Less work</span>
-        <span class="axis ax-r">More work →</span>
-      </div>
-    </div>
-
-    <span id="how" class="anchor" aria-hidden="true"></span>
-    <h3 class="rail-h reveal">Then four steps. <span>No skipping.</span></h3>
-    <ol class="rail reveal">
-      <li><span class="rail-n" aria-hidden="true"></span><h4>Start with an idea</h4><p>A problem we noticed, or a cool idea we can't shake. Either way, it has to be worth building.</p></li>
-      <li><span class="rail-n" aria-hidden="true"></span><h4>Keep it simple</h4><p>Build the smallest version that works, then cut anything that gets in the way.</p></li>
-      <li><span class="rail-n" aria-hidden="true"></span><h4>Ship it early</h4><p>Put it in front of real people before it's perfect, and listen to what they say.</p></li>
-      <li><span class="rail-n" aria-hidden="true"></span><h4>Keep improving</h4><p>Fix what's rough and build on what works. Most of the work happens after launch.</p></li>
-    </ol>
-
-    <div class="maker-cta reveal">
-      <div>
-        <span class="pill"><i class="dot"></i> Free tool</span>
-        <h3>Make your own 2×2.</h3>
-        <p>Sort your ideas, your backlog or your next posts. Download a clean image or share a link. No sign-up.</p>
-      </div>
-      <a class="btn btn-light" href="maker.html">Open the 2×2 Maker <span aria-hidden="true">→</span></a>
     </div>
    </div>
   </section>
@@ -426,6 +353,79 @@
    </div>
   </section>
 
+  <div class="gate" aria-hidden="true"></div>
+
+  <section class="box box-method" id="method" data-spy="method" data-box="Method" data-box-s="How we decide what to build" data-box-tone="panel" data-box-art="matrix">
+   <canvas class="warp" aria-hidden="true"></canvas><canvas class="cells" aria-hidden="true"></canvas>
+   <div class="wrap">
+    <span id="idea" class="anchor" aria-hidden="true"></span>
+    <div class="head reveal">
+      <p class="eyebrow">Method</p>
+      <div>
+        <h2 class="h-lg">Two questions<br><span>before we build anything.</span></h2>
+        <p class="body"><strong>Is it worth it? Is it a lot of work?</strong> Where an idea lands on this grid decides what happens next. Pick one, or drag the dot anywhere.</p>
+      </div>
+    </div>
+
+    <div class="sorter reveal">
+      <div class="split-copy">
+        <p class="step">Pick an idea</p>
+        <div class="chips" id="chips" role="radiogroup" aria-label="Example ideas">
+          <button type="button" role="radio" aria-checked="true"  data-x="80" data-y="68" data-name="A gaming journal">A gaming journal</button>
+          <button type="button" role="radio" aria-checked="false" data-x="24" data-y="70" data-name="A tool we'd use daily">A tool we'd use daily</button>
+          <button type="button" role="radio" aria-checked="false" data-x="26" data-y="30" data-name="Another to-do app">Another to-do app</button>
+          <button type="button" role="radio" aria-checked="false" data-x="80" data-y="32" data-name="A feature nobody asked for">A feature nobody asked for</button>
+        </div>
+
+        <div class="readout" aria-live="polite">
+          <p class="readout-idea" id="ro-idea">A gaming journal</p>
+          <p class="step">What we'd do with it</p>
+          <p class="readout-verdict" id="ro-verdict">Build it properly</p>
+          <p class="readout-note" id="ro-note">A lot of work, worth it. This is how Bifrost started.</p>
+        </div>
+
+        <dl class="coords" aria-hidden="true">
+          <div><dt>Payoff</dt><dd id="c-y">68</dd><dd class="meter"><i id="m-y"></i></dd></div>
+          <div><dt>Work</dt><dd id="c-x">80</dd><dd class="meter"><i id="m-x"></i></dd></div>
+        </dl>
+        <p class="hint">Or select the dot and use <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></p>
+      </div>
+
+      <div class="matrix-wrap">
+        <span class="axis ay-t">More valuable ↑</span>
+        <span class="axis ay-b">Less valuable</span>
+        <div class="matrix" id="matrix">
+          <div class="q" data-q="hl"><b>Do it this week</b><span>Little work, big payoff</span></div>
+          <div class="q" data-q="hh"><b>Build it properly</b><span>Lots of work, big payoff</span></div>
+          <div class="q" data-q="ll"><b>Weekend experiment</b><span>Little work, little payoff</span></div>
+          <div class="q" data-q="lh"><b>Politely pass</b><span>Lots of work, little payoff</span></div>
+          <button class="puck" id="puck" type="button" aria-label="Idea marker. Use arrow keys to move it."><span>2</span></button>
+        </div>
+        <span class="axis ax-l">← Less work</span>
+        <span class="axis ax-r">More work →</span>
+      </div>
+    </div>
+
+    <span id="how" class="anchor" aria-hidden="true"></span>
+    <h3 class="rail-h reveal">Then four steps. <span>No skipping.</span></h3>
+    <ol class="rail reveal">
+      <li><span class="rail-n" aria-hidden="true"></span><h4>Start with an idea</h4><p>A problem we noticed, or a cool idea we can't shake. Either way, it has to be worth building.</p></li>
+      <li><span class="rail-n" aria-hidden="true"></span><h4>Keep it simple</h4><p>Build the smallest version that works, then cut anything that gets in the way.</p></li>
+      <li><span class="rail-n" aria-hidden="true"></span><h4>Ship it early</h4><p>Put it in front of real people before it's perfect, and listen to what they say.</p></li>
+      <li><span class="rail-n" aria-hidden="true"></span><h4>Keep improving</h4><p>Fix what's rough and build on what works. Most of the work happens after launch.</p></li>
+    </ol>
+
+    <div class="maker-cta reveal">
+      <div>
+        <span class="pill"><i class="dot"></i> Free tool</span>
+        <h3>Make your own 2×2.</h3>
+        <p>Sort your ideas, your backlog or your next posts. Download a clean image or share a link. No sign-up.</p>
+      </div>
+      <a class="btn btn-light" href="maker.html">Open the 2×2 Maker <span aria-hidden="true">→</span></a>
+    </div>
+   </div>
+  </section>
+
   <div class="gate gate-out" aria-hidden="true"></div>
 </main>
 
@@ -440,7 +440,7 @@
     </div>
     <nav class="foot-map" aria-label="Site map">
       <div><p class="fm-h">Products</p><a href="#bifrost">Bifrost</a><a href="cadencely.html">Cadencely</a><a href="maker.html">2×2 Maker</a></div>
-      <div><p class="fm-h">Studio</p><a href="#method">Method</a><a href="#next">What's next</a><a href="#studio">Contact</a></div>
+      <div><p class="fm-h">Studio</p><a href="#next">What's next</a><a href="#studio">Contact</a><a href="#method">Method</a></div>
       <div><p class="fm-h">Legal</p><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></div>
     </nav>
   </div>
@@ -451,7 +451,7 @@
 </footer>
 
 <script src="shell.js?v=10"></script>
-<script src="cmd.js?v=4"></script>
+<script src="cmd.js?v=5"></script>
 <script src="lightbox.js?v=3"></script>
 <script src="script.js?v=11"></script>
 <script src="forge.js?v=5"></script>
