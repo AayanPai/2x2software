@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=44">
+  <link rel="stylesheet" href="style.css?v=54">
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -72,7 +72,10 @@
     <li><span>To book</span> About 2 minutes, no payment</li>
   </ul>
 
-  <section class="section wrap" id="how">
+  <div class="gate" aria-hidden="true"></div>
+
+  <section class="box tone-surface" id="how" data-box="How it works" data-box-s="Three steps, then it runs itself" data-box-art="steps">
+   <div class="wrap">
     <div class="head reveal">
       <p class="eyebrow"><span class="idx">01</span>How it works</p>
       <h2 class="h-lg">Three steps. Then your feed runs itself.</h2>
@@ -82,9 +85,13 @@
       <article class="cell reveal"><span class="n">Step 02</span><h3>Tell us about your business</h3><p>A short form: your brand, your platforms, your budget. Two minutes, tops.</p></article>
       <article class="cell reveal"><span class="n">Step 03</span><h3>We make and publish</h3><p>We plan, design and publish on a calendar. Nothing is charged at booking. Payment comes before work starts.</p></article>
     </div>
+   </div>
   </section>
 
-  <section class="section wrap" id="plans">
+  <div class="gate" aria-hidden="true"></div>
+
+  <section class="box tone-dark" id="plans" data-box="Plans" data-box-s="From ₹499 a month" data-box-art="plans">
+   <div class="wrap">
     <div class="head reveal">
       <p class="eyebrow"><span class="idx">02</span>Plans</p>
       <h2 class="h-lg">Three plans.<br><span>Priced per month.</span></h2>
@@ -110,9 +117,13 @@
       </article>
     </div>
     <p class="fine reveal">Add-ons are optional and priced per piece: bundles, social media, branding, print and marketing, and industry packs. Prices may change before launch.</p>
+   </div>
   </section>
 
-  <section class="section wrap" id="inside">
+  <div class="gate" aria-hidden="true"></div>
+
+  <section class="box tone-panel" id="inside" data-box="Inside" data-box-s="Booking takes two minutes" data-box-art="screens">
+   <div class="wrap">
     <div class="head reveal">
       <p class="eyebrow"><span class="idx">03</span>Inside Cadencely</p>
       <h2 class="h-lg">Booking takes two minutes.</h2>
@@ -127,9 +138,13 @@
         <figcaption>Optional extras picked for your kind of business, with the total always visible.</figcaption>
       </figure>
     </div>
+   </div>
   </section>
 
-  <section class="section wrap">
+  <div class="gate" aria-hidden="true"></div>
+
+  <section class="box tone-blue" id="status" data-box="Status" data-box-s="Coming soon" data-box-art="status">
+   <div class="wrap">
     <div class="product reveal cad-end">
       <div>
         <p class="eyebrow light">Status</p>
@@ -137,7 +152,10 @@
       </div>
       <a class="btn btn-light" href="index.html#next">Back to 2×2 Software <span aria-hidden="true">→</span></a>
     </div>
+   </div>
   </section>
+
+  <div class="gate gate-out" aria-hidden="true"></div>
 </main>
 
 <footer class="foot wrap">
@@ -161,7 +179,8 @@
   </div>
 </footer>
 
-<script src="shell.js?v=1"></script>
+<script src="shell.js?v=7"></script>
+<script src="dive.js?v=7"></script>
 <script src="cmd.js?v=3"></script>
 <script src="lightbox.js?v=2"></script>
 </body>

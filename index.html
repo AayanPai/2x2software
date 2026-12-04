@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=44">
+  <link rel="stylesheet" href="style.css?v=54">
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -90,8 +90,12 @@
     </nav>
   </section>
 
+  <!-- the dive: scrolling takes you inside the 2×2, one box at a time -->
+  <div class="gate" aria-hidden="true"></div>
+
   <!-- 01 WORK -->
-  <section class="section wrap" id="work" data-spy="work">
+  <section class="box box-work" id="work" data-spy="work" data-box="Work" data-box-s="Bifrost and Cadencely" data-box-tone="dark" data-box-art="products">
+   <div class="wrap">
     <div class="head reveal">
       <p class="eyebrow"><span class="idx">01</span>Work</p>
       <div>
@@ -175,10 +179,15 @@
         <a class="btn btn-light" href="cadencely.html">See Cadencely <span aria-hidden="true">→</span></a>
       </div>
     </div>
+   </div>
   </section>
 
+  <div class="gate" aria-hidden="true"></div>
+
   <!-- 02 METHOD -->
-  <section class="section wrap" id="method" data-spy="method">
+  <section class="box box-method" id="method" data-spy="method" data-box="Method" data-box-s="How we decide what to build" data-box-tone="panel" data-box-art="matrix">
+   <canvas class="warp" aria-hidden="true"></canvas><div class="rift" data-rift="cross" aria-hidden="true"></div>
+   <div class="wrap">
     <span id="idea" class="anchor" aria-hidden="true"></span>
     <div class="head reveal">
       <p class="eyebrow"><span class="idx">02</span>Method</p>
@@ -244,12 +253,18 @@
       </div>
       <a class="btn btn-light" href="maker.html">Open the 2×2 Maker <span aria-hidden="true">→</span></a>
     </div>
+   </div>
   </section>
 
+  <div class="gate" aria-hidden="true"></div>
+
   <!-- 03 NEXT: the four slots, as a 2×2 -->
-  <section class="section wrap" id="next" data-spy="next">
+  <section class="box box-next forge" id="next" data-spy="next" data-forge-start=".32" data-box="Next" data-box-s="Two of four slots taken" data-box-tone="sealed" data-box-art="slots">
+   <div class="rift" aria-hidden="true"></div>
+   <div class="wrap">
+    <div class="forge-pin">
     <div class="next">
-      <div class="head reveal">
+      <div class="head">
         <p class="eyebrow"><span class="idx">03</span>Next</p>
         <div>
           <h2 class="h-lg">Two products so far.<br><span>More coming.</span></h2>
@@ -257,7 +272,7 @@
         </div>
       </div>
 
-      <div class="quad slots reveal">
+      <div class="quad slots">
         <a class="tile slot filled t-bif" href="#bifrost">
           <span class="tile-top"><span class="n">001</span><span class="st">Live</span></span>
           <span class="tile-foot">
@@ -285,10 +300,16 @@
         <span class="hub hub-more" aria-hidden="true"><i class="dot"></i></span>
       </div>
     </div>
+    </div>
+    <div class="forge-run" aria-hidden="true"></div>
+   </div>
   </section>
 
+  <div class="gate" aria-hidden="true"></div>
+
   <!-- 04 STUDIO -->
-  <section class="section wrap" id="studio" data-spy="studio">
+  <section class="box box-studio" id="studio" data-spy="studio" data-box="Studio" data-box-s="Who we are. Say hello." data-box-tone="surface" data-box-art="hello">
+   <div class="wrap">
     <div class="head reveal">
       <p class="eyebrow"><span class="idx">04</span>Studio</p>
       <div>
@@ -317,7 +338,10 @@
         </div>
       </div>
     </div>
+   </div>
   </section>
+
+  <div class="gate gate-out" aria-hidden="true"></div>
 </main>
 
 <footer class="foot wrap">
@@ -341,9 +365,12 @@
   </div>
 </footer>
 
-<script src="shell.js?v=1"></script>
+<script src="shell.js?v=7"></script>
 <script src="cmd.js?v=3"></script>
 <script src="lightbox.js?v=2"></script>
 <script src="script.js?v=10"></script>
+<script src="forge.js?v=4"></script>
+<script src="dive.js?v=7"></script>
+<script src="fx.js?v=3"></script>
 </body>
 </html>
