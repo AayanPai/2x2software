@@ -425,10 +425,12 @@ body[data-home] .btn { border-radius: 999px; }
   position: absolute; left: -32px; top: -32px; width: 64px; height: 64px; padding: 4px;
   background: #111; border-radius: 9px; backface-visibility: hidden;
 }
-.st { display: block; width: 100%; height: 100%; border-radius: 6px; background-size: 200% 200%; background-repeat: no-repeat; }
-.st-w { background-color: #f4f4f2; background-image: url(assets/cube-mark-black.png); }
-.st-k { background-color: #161616; background-image: url(assets/cube-mark-white.png); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
-.cf { background: #050505; }
+.st { display: block; width: 100%; height: 100%; border-radius: 6px; background-size: 100% 100%; background-repeat: no-repeat; }
+.st-w { background-color: #ececea; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='11' y='11' width='78' height='78' rx='11' fill='none' stroke='%23111' stroke-width='6'/%3E%3C/svg%3E"); }
+.st-k { background-color: #121212; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='11' y='11' width='78' height='78' rx='11' fill='none' stroke='%23f4f4f2' stroke-width='6'/%3E%3C/svg%3E"); }
+.st-w.st-2 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='11' y='11' width='78' height='78' rx='11' fill='none' stroke='%23111' stroke-width='6'/%3E%3Cpath transform='rotate(-45 50 50)' d='M37 32h26v18H37v18h26' fill='none' stroke='%23111' stroke-width='7' stroke-linecap='square'/%3E%3C/svg%3E"); }
+.st-k.st-2 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='11' y='11' width='78' height='78' rx='11' fill='none' stroke='%23f4f4f2' stroke-width='6'/%3E%3Cpath transform='rotate(-45 50 50)' d='M37 32h26v18H37v18h26' fill='none' stroke='%23f4f4f2' stroke-width='7' stroke-linecap='square'/%3E%3C/svg%3E"); }
+.cf { background: #fff; }
 .cube-stage:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 20px; }
 
 .cube-ui { display: grid; gap: 12px; width: 250px; margin-top: 6px; }

@@ -209,10 +209,10 @@
     // face: transform, outward normal, the face's own x and y axes in cube space, tone
     const FACES = [
       ['translateZ(32px)', [0, 0, 1], [1, 0, 0], [0, 1, 0], 'w'],
-      ['rotateY(180deg) translateZ(32px)', [0, 0, -1], [-1, 0, 0], [0, 1, 0], 'k'],
+      ['rotateY(180deg) translateZ(32px)', [0, 0, -1], [-1, 0, 0], [0, 1, 0], 'w'],
       ['rotateY(90deg) translateZ(32px)', [1, 0, 0], [0, 0, -1], [0, 1, 0], 'k'],
-      ['rotateY(-90deg) translateZ(32px)', [-1, 0, 0], [0, 0, 1], [0, 1, 0], 'w'],
-      ['rotateX(90deg) translateZ(32px)', [0, -1, 0], [1, 0, 0], [0, 0, 1], 'w'],
+      ['rotateY(-90deg) translateZ(32px)', [-1, 0, 0], [0, 0, 1], [0, 1, 0], 'k'],
+      ['rotateX(90deg) translateZ(32px)', [0, -1, 0], [1, 0, 0], [0, 0, 1], 'k'],
       ['rotateX(-90deg) translateZ(32px)', [0, 1, 0], [1, 0, 0], [0, 0, -1], 'k'],
     ];
     const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -231,24 +231,30 @@
       const el = document.createElement('div');
       el.className = 'cb';
       const p0 = [x, y, z];
+      const stickers = [];
       FACES.forEach(([tf, n, fx, fy, tone]) => {
         const f = document.createElement('i');
         f.className = 'cf';
         f.style.transform = tf;
         if (dot(n, p0) > 0) {
           const st = document.createElement('b');
-          st.className = `st st-${tone}`;
-          st.style.backgroundPosition = `${dot(fx, p0) < 0 ? 0 : 100}% ${dot(fy, p0) < 0 ? 0 : 100}%`;
+          const qx = Math.sign(dot(fx, p0)), qy = Math.sign(dot(fy, p0));
+          const two = qx !== qy; // top-right and bottom-left: two 2s on opposite corners of every side
+          st.className = `st st-${tone}${two ? ' st-2' : ''}`;
           f.appendChild(st);
+          stickers.push({ n, fx, fy, tone, two });
         }
         el.appendChild(f);
       });
       cube.appendChild(el);
-      cubies.push({ el, M: I(), p: p0.slice(), p0 });
+      cubies.push({ el, M: I(), p: p0.slice(), p0, stickers });
     }
 
-    let rx = -26, ry = 38, explode = 1, explodeTo = 1, twist = null, queue = [], drag = null, vy = 0;
-    let on = false, raf = 0, touched = false, moves = 0, counting = false;
+    // Stood on a corner at 45°, the front side reads like the 2×2 mark: four diamonds, a 2 in the left and right ones.
+    // A little tilt back and to the side shows the two upper faces, so it still reads as a cube.
+    const TILT = 45, REST_X = -16, REST_Y = 16;
+    let rx = REST_X, ry = REST_Y, explode = 1, explodeTo = 1, twist = null, queue = [], drag = null, vy = 0;
+    let on = false, raf = 0, moves = 0, poked = 0, intro = false;
 
     function settle(t) {
       const R = round(rot(t.ax, t.dir * Math.PI / 2));
@@ -256,21 +262,33 @@
         if (Math.sign(c.p[t.ax]) === t.side) { c.M = round(mul(R, c.M)); c.p = app(R, c.p).map(Math.round); }
       });
     }
+    // Solved means every side is one tone, with its two 2s upright, turned the same way, on opposite corners.
+    // Blank stickers can face any way. Opposite sides share a tone, so this checks the picture, not piece positions.
     const solved = () => {
-      const G = cubies[0].M;
-      return cubies.every((c) => same(c.M, G) && app(G, c.p0).every((v, i) => v === c.p[i]));
+      const sides = {};
+      for (const c of cubies) for (const st of c.stickers) {
+        const key = app(c.M, st.n).join(',');
+        const side = sides[key] || (sides[key] = { tone: st.tone, twos: [] });
+        if (side.tone !== st.tone) return false;
+        if (st.two) {
+          const fx = app(c.M, st.fx), fy = app(c.M, st.fy);
+          side.twos.push({ o: `${fx.join(',')}|${fy.join(',')}`, a: Math.sign(dot(fx, c.p)), b: Math.sign(dot(fy, c.p)) });
+        }
+      }
+      return Object.values(sides).every(({ twos }) => twos.length === 2 && twos[0].o === twos[1].o
+        && twos.every((t) => t.a * t.b === -1) && twos[0].a !== twos[1].a);
     };
     function say(text) { if (status) status.textContent = text; }
     function count() { if (counter) counter.textContent = `${moves} ${moves === 1 ? 'move' : 'moves'}`; }
 
-    // Which cube face is on top, on the right and at the front, from where you're looking now
+    // Which cube face sits on the upper-left edge, the upper-right edge and the front, from where you're looking now
     function facing(which) {
-      const V = mul(rot(0, rx * Math.PI / 180), rot(1, ry * Math.PI / 180));
+      const V = mul(rot(2, TILT * Math.PI / 180), mul(rot(0, rx * Math.PI / 180), rot(1, ry * Math.PI / 180)));
       let best = null, score = -Infinity;
       for (let ax = 0; ax < 3; ax++) for (const side of [-1, 1]) {
         const d = [0, 0, 0]; d[ax] = side;
         const w = app(V, d);
-        const sc = which === 'front' ? w[2] : which === 'right' ? w[0] : -w[1];
+        const sc = which === 'front' ? w[2] : which === 'ur' ? w[0] - w[1] : -w[0] - w[1];
         if (sc > score) { score = sc; best = { ax, side }; }
       }
       return best;
@@ -278,7 +296,7 @@
     function turn(which, cw) {
       const f = facing(which);
       queue.push({ ax: f.ax, side: f.side, dir: f.side * (cw ? 1 : -1), ms: 420, user: true });
-      touched = true;
+      poked = performance.now();
       kick();
     }
     function scramble(animated) {
@@ -293,12 +311,12 @@
       if (animated && !reduced) { queue.push(...list); }
       else { list.forEach(settle); if (solved()) settle(list[0]); }
       moves = 0; count();
-      say('Solve it: get the 2×2 mark on every side.');
+      say('Solve it: one colour per side, with its two 2s on opposite corners.');
       kick();
     }
 
     function draw() {
-      cube.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      cube.style.transform = `rotateZ(${TILT}deg) rotateX(${rx}deg) rotateY(${ry}deg)`;
       cubies.forEach((c) => {
         const inLayer = twist && Math.sign(c.p[twist.ax]) === twist.side;
         const R = inLayer ? rot(twist.ax, twist.t) : I();
@@ -313,7 +331,12 @@
       if (!drag) {
         ry += vy; vy *= 0.92;
         if (Math.abs(vy) > 0.02) busy = true;
-        if (!touched && !reduced) { ry += 0.12; busy = true; }
+        // Left alone, it settles back into the logo pose with whichever side is facing you
+        const ty = Math.round((ry - REST_Y) / 90) * 90 + REST_Y;
+        if (Math.abs(rx - REST_X) > 0.05 || Math.abs(ry - ty) > 0.05) {
+          busy = true;
+          if (now - poked > 1600) { rx += (REST_X - rx) * 0.07; ry += (ty - ry) * 0.07; }
+        }
       }
       explode += (explodeTo - explode) * 0.14;
       if (Math.abs(explodeTo - explode) > 0.001) busy = true;
@@ -328,7 +351,7 @@
           settle(t);
           if (t.user) { moves += 1; count(); }
           if (!queue.length && t.user && solved()) {
-            say(`Solved in ${moves} ${moves === 1 ? 'move' : 'moves'}. That's a 2×2 from every side.`);
+            say(`Solved in ${moves} ${moves === 1 ? 'move' : 'moves'}. Two 2s on every side.`);
             explodeTo = 1.32;
             setTimeout(() => { explodeTo = 1; kick(); }, 520);
           }
@@ -341,7 +364,7 @@
 
     stage.addEventListener('pointerdown', (e) => {
       drag = { x: e.clientX, y: e.clientY };
-      touched = true;
+      poked = performance.now();
       stage.setPointerCapture(e.pointerId);
       stage.classList.add('grab');
       kick();
@@ -351,25 +374,26 @@
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       drag.x = e.clientX; drag.y = e.clientY;
       ry += dx * 0.6; rx = Math.max(-80, Math.min(80, rx - dy * 0.6)); vy = dx * 0.4;
+      poked = performance.now();
       draw();
     });
-    const end = () => { drag = null; stage.classList.remove('grab'); kick(); };
+    const end = () => { drag = null; poked = performance.now(); stage.classList.remove('grab'); kick(); };
     stage.addEventListener('pointerup', end);
     stage.addEventListener('pointercancel', end);
 
-    // Keyboard on the cube: T, R, F turn clockwise (Shift for the other way); arrows look around
+    // Keyboard on the cube: L, R, F turn the upper-left, upper-right and front layers (Shift for the other way); arrows look around
     stage.addEventListener('keydown', (e) => {
       const k = e.key.toLowerCase();
-      const map = { t: 'top', u: 'top', r: 'right', f: 'front' };
+      const map = { l: 'ul', r: 'ur', f: 'front' };
       if (map[k]) { e.preventDefault(); turn(map[k], !e.shiftKey); return; }
       const look = { arrowleft: [0, -20], arrowright: [0, 20], arrowup: [12, 0], arrowdown: [-12, 0] }[k];
-      if (look) { e.preventDefault(); touched = true; rx = Math.max(-80, Math.min(80, rx + look[0])); ry += look[1]; kick(); }
+      if (look) { e.preventDefault(); poked = performance.now(); rx = Math.max(-80, Math.min(80, rx + look[0])); ry += look[1]; kick(); }
     });
 
     if (ui) {
       ui.querySelectorAll('[data-face]').forEach((b) => b.addEventListener('click', () => turn(b.dataset.face, b.dataset.cw === '1')));
       const mix = ui.querySelector('.cube-mix'), reset = ui.querySelector('.cube-reset');
-      mix && mix.addEventListener('click', () => { touched = true; scramble(true); });
+      mix && mix.addEventListener('click', () => { intro = true; scramble(true); });
       reset && reset.addEventListener('click', () => {
         queue = []; twist = null;
         cubies.forEach((c) => { c.M = I(); c.p = c.p0.slice(); });
@@ -380,9 +404,15 @@
       });
     }
 
-    scramble(false);
+    // It arrives solved, showing the mark, then mixes itself up the first time you see it
+    if (reduced) scramble(false);
+    else say('This is the 2×2 mark on a cube. Watch.');
     draw();
-    watch(stage, (v) => { on = v; if (v) kick(); });
+    watch(stage, (v) => {
+      on = v;
+      if (v && !intro && !reduced) { intro = true; setTimeout(() => { if (!moves && !queue.length) scramble(true); }, 1800); }
+      if (v) kick();
+    });
   })();
 
   /* ---------- Links and headings decode from scrambled letters ---------- */
