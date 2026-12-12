@@ -166,7 +166,7 @@ void main(){
   })();
 
   (function warp() {
-    const box = document.getElementById('method');
+    const box = document.getElementById('faq');
     const cv = box && box.querySelector('.warp');
     if (!cv) return;
     const ctx = cv.getContext('2d');
@@ -279,7 +279,7 @@ void main(){
   })();
 
   (function cells() {
-    const box = document.getElementById('method');
+    const box = document.getElementById('faq');
     const cv = box && box.querySelector('.cells');
     if (!cv) return;
     const ctx = cv.getContext('2d');

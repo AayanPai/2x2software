@@ -10,6 +10,8 @@
 
   const wins = $$('.win img');
   wins.forEach((img, n) => sets.push({ box: img.closest('.win'), imgs: wins, start: () => n }));
+  const ff = $$('.ff-grid img');
+  ff.forEach((img, n) => sets.push({ box: img, imgs: ff, start: () => n }));
   if (!sets.length) return;
 
   const dlg = document.createElement('dialog');

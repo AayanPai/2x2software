@@ -99,6 +99,7 @@
   if (panels[location.hash.slice(1)]) requestAnimationFrame(() => route(location.hash.slice(1), false));
 
   const matrix = $('#matrix'), puck = $('#puck');
+  if (matrix && puck) {
   const chips = $$('#chips button');
   const ro = { box: $('.readout'), idea: $('#ro-idea'), verdict: $('#ro-verdict'), note: $('#ro-note') };
   const co = { x: $('#c-x'), y: $('#c-y'), mx: $('#m-x'), my: $('#m-y') };
@@ -180,6 +181,7 @@
     render(true);
   });
   render(false);
+  }
 
   const feats = $('#feats'), ftabs = $$('.feat', feats), shots = $$('#bifrost .shot');
   const note = $('#feat-note'), body = $('#bifrost .product-body');
@@ -224,7 +226,7 @@
     body.addEventListener('pointerleave', () => feats.classList.remove('paused'));
   }
 
-  $$('.slot.open').forEach((s) => s.addEventListener('click', () => s.classList.toggle('flip')));
+  $$('.slot.open, .bn-open').forEach((s) => s.addEventListener('click', () => s.classList.toggle('flip')));
 
   const copy = $('#copy-mail');
   if (copy) copy.addEventListener('click', async () => {

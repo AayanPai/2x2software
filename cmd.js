@@ -11,12 +11,12 @@
     ['Go to', 'Home', home + '#top', ''],
     ['Go to', 'Work', home + '#work', ''],
     ['Go to', 'Bifrost', home + '#bifrost', ''],
-    ['Go to', 'Cadencely', home + '#cadencely', ''],
+    ['Go to', 'Frostfeed', home + '#frostfeed', ''],
     ['Go to', "Next: what's coming", home + '#next', ''],
     ['Go to', 'Studio and contact', home + '#studio', ''],
-    ['Go to', 'Method: how we decide', home + '#method', ''],
-    ['Products', 'Open Bifrost', 'https://bifrostd.netlify.app', 'New tab ↗'],
-    ['Products', 'Cadencely page', 'cadencely.html', 'Page'],
+    ['Go to', 'FAQ: questions and answers', home + '#faq', ''],
+    ['Products', 'Open Bifrost', 'https://bifrostd.netlify.app', 'New tab'],
+    ['Products', 'Frostfeed page', 'frostfeed.html', 'Page'],
     ['Free tools', 'The 2×2 Maker', 'maker.html', 'Free'],
     ['Studio', 'Switch light or dark', '#theme', 'Theme'],
     ['Studio', 'Email us', 'mailto:2x2software.com@gmail.com', 'Mail'],
@@ -33,8 +33,7 @@
       <input type="text" placeholder="Jump to…" autocomplete="off" spellcheck="false" aria-label="Search" role="combobox" aria-expanded="true" aria-controls="cmd-list">
       <kbd>Esc</kbd>
     </div>
-    <div class="cmd-list" id="cmd-list" role="listbox"></div>
-    <div class="cmd-foot"><kbd>↑</kbd><kbd>↓</kbd><span>to move</span><kbd>↵</kbd><span>to open</span><kbd>Esc</kbd><span>to close</span></div>`;
+    <div class="cmd-list" id="cmd-list" role="listbox"></div>`;
   document.body.appendChild(dlg);
 
   const input = dlg.querySelector('input'), list = dlg.querySelector('.cmd-list');

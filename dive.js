@@ -42,7 +42,7 @@
 
   const img = (src, cls = '') => `<img class="${cls}" src="${src}" alt="" width="40" height="40" loading="lazy" decoding="async">`;
   const ART = {
-    products: () => `<span class="art-pair"><span class="art-chip a-bif">${img('assets/bifrost-mark.png')}</span><span class="art-chip a-cad">${img('assets/cadencely-mark.webp', 'round')}</span></span>`,
+    products: () => `<span class="art-pair"><span class="art-chip a-bif">${img('assets/bifrost-mark.png')}</span><span class="art-chip a-cad">${img('assets/frostfeed-icon-white.png')}</span></span>`,
     matrix: () => '<svg viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="6" class="s"/><path d="M20 1v38M1 20h38" class="s"/><rect x="21" y="2" width="17" height="17" rx="4" class="f2"/><circle cx="29" cy="11" r="4.2" class="acc"/></svg>',
     slots: () => '<svg viewBox="0 0 40 40"><rect x="1" y="1" width="18" height="18" rx="4" class="f"/><rect x="21" y="1" width="18" height="18" rx="4" class="f"/><rect x="1.5" y="21.5" width="17" height="17" rx="4" class="d"/><rect x="21.5" y="21.5" width="17" height="17" rx="4" class="d"/><circle cx="20" cy="20" r="3" class="acc"/></svg>',
     hello: () => '<svg viewBox="0 0 40 40"><rect x="2" y="7" width="36" height="26" rx="6" class="s"/><path d="M4 10l16 12 16-12" class="s"/><circle cx="34" cy="8" r="4.5" class="acc"/></svg>',
@@ -51,9 +51,10 @@
     screens: () => '<svg viewBox="0 0 40 40"><rect x="2" y="4" width="26" height="20" rx="4" class="s"/><rect x="12" y="15" width="26" height="20" rx="4" class="f2 s"/><circle cx="17" cy="20" r="1.6" class="acc"/></svg>',
     status: () => '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" class="s"/><path d="M20 9v11l7 5" class="s"/><circle cx="20" cy="20" r="2.6" class="acc"/></svg>',
     board: () => '<svg viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="6" class="s"/><path d="M20 1v38M1 20h38" class="s"/><rect x="5" y="7" width="11" height="5" rx="2.5" class="f"/><rect x="24" y="26" width="12" height="5" rx="2.5" class="acc"/><rect x="23" y="8" width="9" height="5" rx="2.5" class="f"/></svg>',
+    faq: () => '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" class="s"/><path d="M15 15.5a5 5 0 1 1 7 4.6c-1.3.6-2 1.6-2 3v1.4" class="s"/><circle cx="20" cy="29.5" r="1.8" class="f"/></svg>',
     mark: () => img('assets/2x2-mark.png', 'art-mark'),
     bifrost: () => `<span class="art-chip a-bif">${img('assets/bifrost-mark.png')}</span>`,
-    cadencely: () => `<span class="art-chip a-cad">${img('assets/cadencely-mark.webp', 'round')}</span>`,
+    frostfeed: () => `<span class="art-chip a-cad">${img('assets/frostfeed-icon-white.png')}</span>`,
   };
 
   let vw = innerWidth, vh = innerHeight;

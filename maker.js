@@ -17,14 +17,14 @@
       by: 'Bifrost', t: 'What should I play next?',
       x: ['Short', 'Long'], y: ['Meh', 'Hyped'],
       q: { hl: 'Play tonight', hh: 'Clear a weekend', ll: 'Palate cleanser', lh: 'Backlog forever' },
-      from: 'For your backlog. Bifrost does this with your real library.',
+      from: 'For your backlog. Bifrost does this with your library.',
       ex: [['Hades', 30, 82], ['Elden Ring', 84, 78], ['Undertale', 22, 38], ['That 200-hour RPG', 86, 22]],
     },
     post: {
-      by: 'Cadencely', t: 'What should we post?',
+      by: 'Frostfeed', t: 'What should we post?',
       x: ['Quick to make', 'Takes work'], y: ['Low reach', 'High reach'],
       q: { hl: 'Post it today', hh: 'Plan a campaign', ll: 'Filler', lh: 'Skip it' },
-      from: 'For your feed. Cadencely plans, makes and posts it for you.',
+      from: 'For your feed. Frostfeed designs it for you, every week.',
       ex: [['Behind-the-scenes reel', 26, 78], ['Launch video', 80, 84], ['Festive greeting', 22, 34], ['Stock-photo quote', 74, 20]],
     },
     blank: {
@@ -317,14 +317,14 @@
     const W = 1600, H = 1900, G = 1240, gx = 240, gy = 300;
     const INK = '#111111', MUTED = '#6d6d68', LINE = '#dadad5', BLUE = '#168bff', BG = '#f7f7f5';
     const F = 'Inter, -apple-system, "Segoe UI", system-ui, sans-serif';
-    const M = '"DM Mono", ui-monospace, Consolas, monospace';
+    const M = '-apple-system, "Segoe UI", Inter, system-ui, sans-serif';
     const c = document.createElement('canvas');
     c.width = W; c.height = H;
     const ctx = c.getContext('2d');
     ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
 
     ctx.fillStyle = MUTED; ctx.font = `500 26px ${M}`;
-    ctx.fillText((PRESETS[S.p].by ? PRESETS[S.p].by.toUpperCase() + ' TEMPLATE' : 'A 2×2'), gx, 150);
+    ctx.fillText((PRESETS[S.p].by ? PRESETS[S.p].by + ' template' : 'A 2×2'), gx, 150);
     ctx.fillStyle = INK; ctx.font = `700 76px ${F}`;
     ctx.fillText(fit(ctx, label(S.t, 'My 2×2'), W - gx - 120), gx, 236);
 
@@ -347,15 +347,15 @@
     ctx.fillText(fit(ctx, S.q.lh, half - pad * 2), gx + half + pad, gy + G - pad);
 
     ctx.fillStyle = INK; ctx.font = `500 26px ${M}`;
-    ctx.fillText(('← ' + label(S.x[0], 'Low')).toUpperCase(), gx, gy + G + 60);
-    const xr = (label(S.x[1], 'High') + ' →').toUpperCase();
+    ctx.fillText(('← ' + label(S.x[0], 'Low')), gx, gy + G + 60);
+    const xr = label(S.x[1], 'High') + ' →';
     ctx.fillText(xr, gx + G - ctx.measureText(xr).width, gy + G + 60);
     ctx.save();
     ctx.translate(gx - 44, gy);
     ctx.rotate(-Math.PI / 2);
-    const yt = (label(S.y[1], 'High') + ' ↑').toUpperCase();
+    const yt = label(S.y[1], 'High') + ' ↑';
     ctx.fillText(yt, -ctx.measureText(yt).width, 0);
-    ctx.fillText(label(S.y[0], 'Low').toUpperCase(), -G, 0);
+    ctx.fillText(label(S.y[0], 'Low'), -G, 0);
     ctx.restore();
 
     ctx.font = `600 28px ${F}`;
@@ -376,7 +376,7 @@
     ctx.fillStyle = INK; ctx.font = `700 32px ${F}`;
     ctx.fillText('2×2 Software', gx + 70, fy + 14);
     ctx.fillStyle = MUTED; ctx.font = `500 24px ${M}`;
-    const site = 'MADE WITH THE 2×2 MAKER · 2X2SOFTWARE.COM';
+    const site = 'Made with the 2×2 Maker at 2x2software.com';
     ctx.fillText(site, gx + G - ctx.measureText(site).width, fy + 12);
 
     const slug = label(S.t, '2x2').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || '2x2';

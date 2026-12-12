@@ -8,7 +8,7 @@
     return set ? set === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   };
   const meta = $('meta[name="theme-color"]');
-  const syncMeta = () => meta && meta.setAttribute('content', isDark() ? '#0e0e0e' : '#f4f4f1');
+  const syncMeta = () => meta && meta.setAttribute('content', isDark() ? '#0e0e0e' : '#ffffff');
   syncMeta();
   const themeBtn = $('#theme');
   if (themeBtn) themeBtn.addEventListener('click', () => {
@@ -57,7 +57,8 @@
         let dx = 0, dy = 0;
         if (d < 1) {
 
-          const f = -0.84 * (1 - d * d);
+          // smooth falloff to zero at the rim, so there's no visible edge: only the text bends
+          const q = 1 - d * d, f = -0.95 * q * q;
           dx = nx * f; dy = ny * f;
         }
         const o = (y * S + x) * 4;
@@ -72,7 +73,7 @@
       box.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
       box.innerHTML = `<svg width="0" height="0"><filter id="cur-lens" x="0" y="0" width="${S}" height="${S}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">` +
         `<feImage href="${map}" x="0" y="0" width="${S}" height="${S}" preserveAspectRatio="none" result="map"/>` +
-        ch('r', 30) + ch('g', 34) + ch('b', 38) +
+        ch('r', 34) + ch('g', 34) + ch('b', 34) +
         `<feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/></filter></svg>`;
       document.body.appendChild(box);
       document.documentElement.classList.add('lens');
@@ -111,9 +112,7 @@
     const release = () => { if (magEl) { const m = mags.get(magEl); if (m) { m.tx = 0; m.ty = 0; } magEl = null; } };
 
     const ISLAND = '.dock, .top';
-    const MEDIA = 'img, svg, video, picture, canvas:not(.warp):not(.cells):not(.forge-cv)';
-    const STOP = new Set(['BODY', 'HTML', 'MAIN', 'SECTION', 'FOOTER']);
-    const textAt = (x, y) => {
+        const textAt = (x, y) => {
       let node = null, off = 0;
       if (document.caretPositionFromPoint) {
         const p = document.caretPositionFromPoint(x, y);
@@ -132,16 +131,7 @@
       }
       return false;
     };
-    const solid = (el) => {
-      for (; el && !STOP.has(el.tagName) && !el.classList.contains('box') && !el.classList.contains('wrap') && !el.classList.contains('gate'); el = el.parentElement) {
-        const cs = getComputedStyle(el);
-        const bg = cs.backgroundColor;
-        if ((bg && bg !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(bg)) || cs.backgroundImage !== 'none') return true;
-        if (parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none' && !/rgba\([^)]*,\s*0\)$/.test(cs.borderTopColor)) return true;
-      }
-      return false;
-    };
-    const touching = (t, x, y) => !!t && (t.closest(HOT) || t.closest(MEDIA) || textAt(x, y) || solid(t));
+    const touching = (t, x, y) => !!t && (!!t.closest(HOT) || textAt(x, y));
     const sense = (t, x, y) => {
       const island = !!(t && t.closest(ISLAND));
       ring.classList.toggle('isl', island);
@@ -225,6 +215,13 @@
       else a.removeAttribute('aria-current');
     });
     dock.classList.toggle('has-on', !!el);
+    const strip = (h) => (h || '').replace(/^index\.html/, '');
+    $$('.top-links a').forEach((a) => {
+      const on = !!el && strip(a.getAttribute('href')) === strip(el.getAttribute('href'));
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', document.body.dataset.home ? 'location' : 'page');
+      else a.removeAttribute('aria-current');
+    });
     if (el) place(el);
   }
   function place(el) {

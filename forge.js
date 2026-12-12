@@ -150,7 +150,7 @@
     pin.style.position = '';
 
     zone.classList.add('forge-measure');
-    pieces = [...page.querySelectorAll(':scope > .head, .slots > .hub, .slots > .tile')];
+    pieces = [...page.querySelectorAll(':scope > .head, .slots > .hub, .slots > .tile, :scope > .bn-head, .bn-pair > .bn-tile')];
     pieces.forEach((el) => { el.style.opacity = ''; });
     const rect = page.getBoundingClientRect();
     boxes = pieces.map((el) => {
