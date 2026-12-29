@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found · 2×2 Software</title>
+  <meta name="description" content="This page doesn't exist on 2×2 Software.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/2x2-mark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=90">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('2x2-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+  <style>
+    .nf { min-height: calc(100svh - 120px); display: flex; flex-direction: column; align-items: center; justify-content: center;
+          text-align: center; padding-top: clamp(120px, 18vh, 170px); padding-bottom: 80px; }
+    .nf-mark { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 2.4vw, 30px); margin: 0; }
+    .nf-mark svg { width: clamp(84px, 17vw, 188px); height: auto; overflow: visible; color: var(--ink); }
+    .nf-sq { fill: none; stroke: currentColor; stroke-width: 11; stroke-linejoin: miter; }
+    .nf-osq { stroke-width: 14; }
+    .nf-2 { fill: none; stroke: currentColor; stroke-width: 10; stroke-linecap: square; stroke-linejoin: miter; }
+    /* the middle 0 is the 2x2 mark: the same grid turned 45 degrees, no 2s */
+    .nf-o { transform-box: view-box; transform-origin: 50% 50%; transform: rotate(45deg) scale(.72);
+            transition: transform .8s cubic-bezier(.34, 1.4, .64, 1); }
+    .nf-zero:hover .nf-o { transform: rotate(135deg) scale(.72); }
+    .nf-sum { margin: 26px 0 0; color: var(--muted); font-size: 13px; letter-spacing: .02em; }
+    .nf-title { margin: 30px 0 0; font-size: clamp(26px, 3.4vw, 40px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+    .nf-body { margin: 12px 0 0; max-width: 440px; color: var(--muted); font-size: 16px; line-height: 1.55; }
+    .nf-path { padding: 2px 7px; border-radius: 7px; background: var(--line); color: var(--ink);
+               font: 500 .9em ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+    .nf-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
+
+    /* build-up: squares land, the 2s get written in, then the middle grid turns into the mark */
+    @media (prefers-reduced-motion: no-preference) {
+      .nf-four .nf-sq, .nf-osq { transform-box: fill-box; transform-origin: center; animation: nf-land .55s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+      .nf-four .nf-sq { animation-delay: calc(var(--i) * 70ms + 80ms); }
+      .nf-four:last-child .nf-sq { animation-delay: calc(var(--i) * 70ms + 380ms); }
+      .nf-osq { animation-delay: calc(var(--i) * 70ms + 230ms); }
+      .nf-2 { stroke-dasharray: 1; animation: nf-write .5s ease-out backwards; animation-delay: calc(var(--i) * 140ms + 720ms); }
+      .nf-four:last-child .nf-2 { animation-delay: calc(var(--i) * 140ms + 980ms); }
+      .nf-o { animation: nf-turn 1s cubic-bezier(.34, 1.3, .64, 1) 1.25s backwards; }
+      .nf-sum, .nf-title, .nf-body, .nf-acts { animation: nf-rise .6s cubic-bezier(.2, .8, .2, 1) backwards; }
+      .nf-sum { animation-delay: 1.5s; } .nf-title { animation-delay: .5s; } .nf-body { animation-delay: .6s; } .nf-acts { animation-delay: .7s; }
+    }
+    @keyframes nf-land { from { opacity: 0; transform: scale(.4); } }
+    @keyframes nf-write { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes nf-turn { from { transform: rotate(0deg) scale(.72); } }
+    @keyframes nf-rise { from { opacity: 0; transform: translateY(14px); } }
+  </style>
+</head>
+<body data-read class="nf-page">
+
+<header class="top" id="nav">
+  <a class="brand" href="index.html" aria-label="2×2 Software, home">
+    <img class="mark" src="assets/2x2-mark.png" alt="" width="26" height="26">
+    <span>2×2 <em>Software</em></span>
+  </a>
+  <nav class="top-links" aria-label="Sections">
+    <a href="index.html#work">Work</a>
+    <a href="index.html#next">Next</a>
+    <a href="maker.html">Maker</a>
+    <a href="index.html#studio">Studio</a>
+    <a href="index.html#faq">FAQ</a>
+  </nav>
+  <div class="top-end">
+    <a class="back" href="index.html">Home</a>
+    <button class="cmd-open" id="cmd-open" type="button" aria-label="Jump to a section" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      <span class="w">Jump to</span><span class="m">Search</span>
+    </button>
+    <button class="theme" id="theme" type="button" aria-label="Switch colour theme">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav class="dock" id="dock" aria-label="Main">
+  <a class="dk" href="index.html#work" data-s="work"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"/></svg><span>Work</span></a>
+  <a class="dk" href="index.html#next" data-s="next"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></svg><span>Next</span></a>
+  <a class="dk" href="maker.html" data-s="maker"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5h4l10-10-4-4-10 10z"/><path d="m12.5 7.5 4 4"/></svg><span>Maker</span></a>
+  <a class="dk" href="index.html#studio" data-s="studio"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M15.2 14.6c2.5-.2 4.6 1.1 5.3 3.9"/></svg><span>Studio</span></a>
+  <a class="dk" href="index.html#faq" data-s="faq"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.5"/><circle cx="12" cy="16.6" r=".4" fill="currentColor"/></svg><span>FAQ</span></a>
+  <i class="dk-ind" aria-hidden="true"></i>
+</nav>
+
+<main id="top" class="wrap nf">
+  <h1 class="nf-mark" aria-label="404">
+    <svg class="nf-four" viewBox="0 0 200 200" aria-hidden="true"><rect class="nf-sq" style="--i:0" x="10" y="10" width="78" height="78"/><rect class="nf-sq" style="--i:1" x="112" y="10" width="78" height="78"/><rect class="nf-sq" style="--i:2" x="10" y="112" width="78" height="78"/><rect class="nf-sq" style="--i:3" x="112" y="112" width="78" height="78"/><path class="nf-2" style="--i:0" pathLength="1" d="M136 29h30v20h-30v20h30"/><path class="nf-2" style="--i:1" pathLength="1" d="M34 131h30v20h-30v20h30"/></svg>
+    <svg class="nf-zero" viewBox="0 0 200 200" aria-hidden="true"><g class="nf-o"><rect class="nf-sq nf-osq" style="--i:0" x="10" y="10" width="78" height="78"/><rect class="nf-sq nf-osq" style="--i:1" x="112" y="10" width="78" height="78"/><rect class="nf-sq nf-osq" style="--i:2" x="10" y="112" width="78" height="78"/><rect class="nf-sq nf-osq" style="--i:3" x="112" y="112" width="78" height="78"/></g></svg>
+    <svg class="nf-four" viewBox="0 0 200 200" aria-hidden="true"><rect class="nf-sq" style="--i:0" x="10" y="10" width="78" height="78"/><rect class="nf-sq" style="--i:1" x="112" y="10" width="78" height="78"/><rect class="nf-sq" style="--i:2" x="10" y="112" width="78" height="78"/><rect class="nf-sq" style="--i:3" x="112" y="112" width="78" height="78"/><path class="nf-2" style="--i:0" pathLength="1" d="M136 29h30v20h-30v20h30"/><path class="nf-2" style="--i:1" pathLength="1" d="M34 131h30v20h-30v20h30"/></svg>
+  </h1>
+  <p class="nf-sum" aria-hidden="true">2 + 2 = 4. The page, though, is nowhere.</p>
+  <h2 class="nf-title">This page doesn't exist</h2>
+  <p class="nf-body">Nothing lives at <code class="nf-path">this address</code>. It may have moved, or the link has a typo.</p>
+  <div class="nf-acts">
+    <a class="btn btn-solid" href="index.html">Go home <span aria-hidden="true">&rarr;</span></a>
+    <a class="btn btn-ghost" href="index.html#work">See our work</a>
+    <a class="btn btn-ghost" href="index.html#faq">Questions</a>
+  </div>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot-top">
+    <div>
+      <a class="brand" href="index.html">
+        <img class="mark" src="assets/2x2-mark.png" alt="" width="26" height="26">
+        <span>2×2 <em>Software</em></span>
+      </a>
+      <p class="foot-line">A small studio making its own software</p>
+    </div>
+    <nav class="foot-map" aria-label="Site map">
+      <div><p class="fm-h">Products</p><a href="index.html#bifrost">Bifrost</a><a href="frostfeed.html">Frostfeed</a><a href="maker.html">2×2 Maker</a></div>
+      <div><p class="fm-h">Studio</p><a href="index.html#next">What's next</a><a href="index.html#studio">Contact</a><a href="index.html#faq">FAQ</a></div>
+      <div><p class="fm-h">Legal</p><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></div>
+    </nav>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 2×2 Software</span>
+  </div>
+</footer>
+
+<script>
+  // show the address people tried, as plain text
+  (function () {
+    var el = document.querySelector('.nf-path');
+    var p = decodeURIComponent(location.pathname || '/');
+    if (el && p && p !== '/404.html') el.textContent = p.length > 60 ? p.slice(0, 57) + '...' : p;
+  })();
+</script>
+<script src="shell.js?v=15"></script>
+<script src="quad.js?v=4"></script>
+<script src="glass.js?v=1"></script>
+<script src="dive.js?v=12"></script>
+<script src="cmd.js?v=9"></script>
+</body>
+</html>

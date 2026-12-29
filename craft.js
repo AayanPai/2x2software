@@ -81,7 +81,7 @@
     watch(hero, (v) => { on = v; if (v && !raf) raf = requestAnimationFrame(frame); });
   })();
 
-  /* ---------- Next: rain made of 2×2 quadrant blocks. It clears a pocket around the pointer ---------- */
+  /* ---------- Next: rain made of 2×2 quadrant blocks. Click and it blows away from where you clicked ---------- */
   (function rain() {
     const sec = document.querySelector('#next');
     if (!sec || reduced) return;
@@ -90,43 +90,97 @@
     cv.setAttribute('aria-hidden', 'true');
     sec.prepend(cv);
     const g = cv.getContext('2d'), F = 16;
-    let W = 0, H = 0, cols = [], on = false, raf = 0, last = 0;
+    let W = 0, H = 0, streams = [], sparks = [], on = false, raf = 0, last = 0;
+    let ang = Math.PI / 2, aim = ang, gust = 1; // straight down to start
     const pick = () => QUAD[(Math.random() * QUAD.length) | 0];
+    const snap = (v) => Math.round(v / F) * F;
+
+    // Put a stream somewhere on the screen (fresh) or just upwind of it, so it flows in
+    function spawn(st, fresh) {
+      const dx = Math.cos(ang), dy = Math.sin(ang);
+      let x = Math.random() * W, y = Math.random() * H;
+      if (!fresh) {
+        const tx = dx > 0.01 ? x / dx : dx < -0.01 ? (W - x) / -dx : Infinity;
+        const ty = dy > 0.01 ? y / dy : dy < -0.01 ? (H - y) / -dy : Infinity;
+        const t = Math.min(tx, ty) + Math.random() * 220;
+        x -= dx * t; y -= dy * t;
+      }
+      st.x = x; st.y = y; st.tr = 0;
+      st.sp = 0.4 + Math.random() * 0.9;
+      st.len = 6 + ((Math.random() * 20) | 0);
+    }
     function size() {
       W = cv.offsetWidth; H = cv.offsetHeight;
       cv.width = W * dpr; cv.height = H * dpr;
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.font = `${F - 3}px ui-monospace, Menlo, Consolas, monospace`;
       g.textBaseline = 'top';
-      cols = Array.from({ length: Math.ceil(W / F) }, () => ({
-        y: Math.random() * H * 1.6 - H * 0.6, sp: 0.4 + Math.random() * 0.9, len: 6 + ((Math.random() * 20) | 0),
-        gl: Array.from({ length: 40 }, pick),
-      }));
+      streams = Array.from({ length: Math.ceil(Math.max(W, H) / F) }, () => {
+        const st = { gl: Array.from({ length: 40 }, pick) };
+        spawn(st, true);
+        return st;
+      });
     }
     function frame(t) {
       raf = on ? requestAnimationFrame(frame) : 0;
       if (t - last < 60) return; // a stepped, terminal-like frame rate
       last = t;
+      // swing toward the new direction the short way round, and let the gust die down
+      let turn = aim - ang;
+      turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+      ang += turn * 0.22;
+      gust += (1 - gust) * 0.08;
+      const dx = Math.cos(ang), dy = Math.sin(ang);
+      const far = Math.max(0, W * dx) + Math.max(0, H * dy); // furthest corner along the flow
       g.clearRect(0, 0, W, H);
+      g.fillStyle = '#fff';
       const r = cv.getBoundingClientRect(), px = mx - r.left, py = my - r.top;
-      cols.forEach((c, i) => {
-        c.y += c.sp * F * 0.5;
-        if (c.y - c.len * F > H) { c.y = -Math.random() * 240; c.sp = 0.4 + Math.random() * 0.9; c.len = 6 + ((Math.random() * 20) | 0); }
-        if (Math.random() < 0.3) c.gl[(Math.random() * 40) | 0] = pick();
-        const x = i * F, head = Math.floor(c.y / F);
-        for (let k = 0; k < c.len; k++) {
-          const y = (head - k) * F;
-          if (y < -F || y > H) continue;
+      for (const st of streams) {
+        const step = st.sp * F * 0.5 * gust;
+        st.x += dx * step; st.y += dy * step; st.tr += step;
+        // done once the tail is past the far edge, measured along the direction of travel
+        if ((st.x - dx * st.len * F) * dx + (st.y - dy * st.len * F) * dy > far + F) spawn(st, false);
+        if (Math.random() < 0.3) st.gl[(Math.random() * 40) | 0] = pick();
+        const head = Math.floor(st.tr / F);
+        let lx = NaN, ly = NaN;
+        for (let k = 0; k < st.len; k++) {
+          const x = snap(st.x - dx * k * F), y = snap(st.y - dy * k * F);
+          if (x === lx && y === ly) continue;
+          lx = x; ly = y;
+          if (x < -F || x > W || y < -F || y > H) continue;
           const d = Math.hypot(x + F / 2 - px, y + F / 2 - py);
           if (d < 80) continue;
           const fade = d < 130 ? (d - 80) / 50 : 1;
-          g.globalAlpha = (k === 0 ? 0.85 : (1 - k / c.len) * 0.3) * fade;
-          g.fillStyle = '#fff';
-          g.fillText(c.gl[(head - k + 4000) % 40], x, y);
+          g.globalAlpha = (k === 0 ? 0.85 : (1 - k / st.len) * 0.3) * fade;
+          g.fillText(st.gl[(head - k + 4000) % 40], x, y);
         }
+      }
+      // the little burst where you clicked
+      sparks = sparks.filter((p) => {
+        p.x += p.vx; p.y += p.vy; p.vx *= 0.86; p.vy *= 0.86; p.a *= 0.8;
+        g.globalAlpha = p.a;
+        g.fillText(p.ch, snap(p.x), snap(p.y));
+        return p.a > 0.04;
       });
       g.globalAlpha = 1;
     }
+
+    // Click anywhere in the section (not on a link or button) and the rain heads the other way
+    sec.addEventListener('pointerdown', (e) => {
+      if (e.button || e.target.closest('a, button, input, textarea, select, summary, label')) return;
+      const r = cv.getBoundingClientRect();
+      const cx = e.clientX - r.left, cy = e.clientY - r.top;
+      // compare with the middle of what's on screen, so a click on the left always sends it right
+      const vis = sec.getBoundingClientRect();
+      const midX = W / 2, midY = (Math.max(0, -vis.top) + Math.min(H, innerHeight - vis.top)) / 2;
+      const vx = midX - cx, vy = midY - cy;
+      aim = Math.hypot(vx, vy) < 40 ? aim + Math.PI : Math.atan2(vy, vx);
+      gust = 2.6;
+      for (let i = 0; i < 14; i++) {
+        const a = aim + (Math.random() - 0.5) * 1.6, sp = 6 + Math.random() * 10;
+        sparks.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, a: 0.9, ch: pick() });
+      }
+    });
     size();
     new ResizeObserver(size).observe(sec);
     watch(sec, (v) => { on = v; if (v && !raf) raf = requestAnimationFrame(frame); });
